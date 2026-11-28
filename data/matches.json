@@ -12,7 +12,11 @@
     "2026-11-28-bordeaux-montpellier",
     "2026-11-28-bayonne-castres",
     "2026-11-28-england-new-zealand",
-    "2026-11-28-lyon-toulouse"
+    "2026-11-28-lyon-toulouse",
+    "2026-11-29-dubai-svns-session-1",
+    "2026-11-29-dubai-svns-session-2",
+    "2026-11-29-dubai-svns-session-3",
+    "2026-11-29-dubai-svns-session-4"
   ],
   "matches": [
     {
@@ -4819,6 +4823,208 @@
               "time": "19:22",
               "teams": "Новая Зеландия — Франция",
               "category": "Мужчины"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-dubai-svns-session-1",
+      "sessionTitle": "Регби-7 · Дубай · Сессия 1",
+      "competition": "Мировая серия по регби-7",
+      "season": "2026/27",
+      "stage": "День 2 · Полуфиналы за 5–8-е места",
+      "start": "2026-11-29T09:48:00+03:00",
+      "status": "scheduled",
+      "city": "Дубай",
+      "country": "AE",
+      "venue": "The Sevens",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241279&hash=23d8db659fa9032e&hd=3",
+      "introTitle": "Полуфиналы за 5–8-е места",
+      "intro": "Франция и Канада откроют женскую сетку за пятое место. В мужской части программы первыми сыграют Австралия и Новая Зеландия.",
+      "sources": [
+        {
+          "label": "Dubai 7s",
+          "url": "https://www.emiratesdubai7s.com/news/svns-schedule-2026/"
+        }
+      ],
+      "scheduleBlocks": [
+        {
+          "label": "Полуфиналы за 5–8-е места",
+          "games": [
+            {
+              "time": "09:48",
+              "category": "Женщины",
+              "teams": "Франция — Канада"
+            },
+            {
+              "time": "10:10",
+              "category": "Женщины",
+              "teams": "Фиджи — Испания"
+            },
+            {
+              "time": "10:32",
+              "category": "Мужчины",
+              "teams": "Австралия — Новая Зеландия"
+            },
+            {
+              "time": "10:54",
+              "category": "Мужчины",
+              "teams": "Испания — США"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-dubai-svns-session-2",
+      "sessionTitle": "Регби-7 · Дубай · Сессия 2",
+      "competition": "Мировая серия по регби-7",
+      "season": "2026/27",
+      "stage": "День 2 · Полуфиналы и матчи за 7-е место",
+      "start": "2026-11-29T12:12:00+03:00",
+      "status": "scheduled",
+      "city": "Дубай",
+      "country": "AE",
+      "venue": "The Sevens",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241280&hash=c354a856cfc65794&hd=3",
+      "introTitle": "Полуфиналы и матчи за 7-е место",
+      "intro": "Австралия и Япония откроют борьбу за выход в женский финал. После четырёх полуфиналов пройдут две встречи за седьмое место.",
+      "sources": [
+        {
+          "label": "Dubai 7s",
+          "url": "https://www.emiratesdubai7s.com/news/svns-schedule-2026/"
+        }
+      ],
+      "scheduleBlocks": [
+        {
+          "label": "Полуфиналы",
+          "games": [
+            {
+              "time": "12:12",
+              "category": "Женщины",
+              "teams": "Австралия — Япония"
+            },
+            {
+              "time": "12:34",
+              "category": "Женщины",
+              "teams": "Новая Зеландия — США"
+            },
+            {
+              "time": "13:06",
+              "category": "Мужчины",
+              "teams": "Аргентина — Франция"
+            },
+            {
+              "time": "13:28",
+              "category": "Мужчины",
+              "teams": "Фиджи — ЮАР"
+            }
+          ]
+        },
+        {
+          "label": "Матчи за 7-е место",
+          "games": [
+            {
+              "time": "13:58",
+              "category": "Мужчины",
+              "teams": "Участники определятся позже"
+            },
+            {
+              "time": "14:20",
+              "category": "Женщины",
+              "teams": "Участники определятся позже"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-dubai-svns-session-3",
+      "sessionTitle": "Регби-7 · Дубай · Сессия 3",
+      "competition": "Мировая серия по регби-7",
+      "season": "2026/27",
+      "stage": "День 2 · Матчи за 5-е место",
+      "start": "2026-11-29T15:44:00+03:00",
+      "status": "scheduled",
+      "city": "Дубай",
+      "country": "AE",
+      "venue": "The Sevens",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241281&hash=0448b5279c0ae864&hd=3",
+      "introTitle": "Матчи за 5-е место",
+      "intro": "Пятое место сначала разыграют женщины, затем мужчины. Соперники определятся по результатам утренней сессии.",
+      "sources": [
+        {
+          "label": "Dubai 7s",
+          "url": "https://www.emiratesdubai7s.com/news/svns-schedule-2026/"
+        }
+      ],
+      "scheduleBlocks": [
+        {
+          "label": "Матчи за 5-е место",
+          "games": [
+            {
+              "time": "15:44",
+              "category": "Женщины",
+              "teams": "Участники определятся позже"
+            },
+            {
+              "time": "16:06",
+              "category": "Мужчины",
+              "teams": "Участники определятся позже"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-dubai-svns-session-4",
+      "sessionTitle": "Регби-7 · Дубай · Сессия 4",
+      "competition": "Мировая серия по регби-7",
+      "season": "2026/27",
+      "stage": "День 2 · Матчи за бронзу и финалы",
+      "start": "2026-11-29T17:35:00+03:00",
+      "status": "scheduled",
+      "city": "Дубай",
+      "country": "AE",
+      "venue": "The Sevens",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241284&hash=d21e429755d5762e&hd=3",
+      "introTitle": "Матчи за бронзу и финалы",
+      "intro": "Вечер начнётся с двух матчей за бронзу. Женский финал назначен на 18:35 МСК, мужской — на 19:11 МСК.",
+      "sources": [
+        {
+          "label": "Dubai 7s",
+          "url": "https://www.emiratesdubai7s.com/news/svns-schedule-2026/"
+        }
+      ],
+      "scheduleBlocks": [
+        {
+          "label": "Матчи за 3-е место",
+          "games": [
+            {
+              "time": "17:35",
+              "category": "Женщины",
+              "teams": "Участники определятся позже"
+            },
+            {
+              "time": "18:03",
+              "category": "Мужчины",
+              "teams": "Участники определятся позже"
+            }
+          ]
+        },
+        {
+          "label": "Финалы",
+          "games": [
+            {
+              "time": "18:35",
+              "category": "Женщины",
+              "teams": "Участники определятся позже"
+            },
+            {
+              "time": "19:11",
+              "category": "Мужчины",
+              "teams": "Участники определятся позже"
             }
           ]
         }
