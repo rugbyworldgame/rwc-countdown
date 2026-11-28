@@ -19,6 +19,8 @@ for path,text in outputs(data).items():
   assert links==['/match-center/'+m['id']+'/' for m in sorted(data['matches'],key=lambda m:m['start'],reverse=True) if m['id'] not in data['featured']]
   assert not any(t=='iframe' for t,a in p.tags)
   continue
+ wide_links={a['href'] for t,a in p.tags if t=='a' and a.get('class')=='session-card'}
+ assert wide_links=={'/match-center/'+m['id']+'/' for m in data['matches'] if m.get('wideCard') and m['id'] in data['featured']}
  frames=[a for t,a in p.tags if t=='iframe'];assert len(frames)==1
  ids=[a['id'] for t,a in p.tags if 'id' in a];assert len(ids)==len(set(ids))
  assert len([1 for t,a in p.tags if t=='h1'])==1
@@ -29,7 +31,7 @@ for path,text in outputs(data).items():
  assert event['startDate']==match['start'] 
  if match.get('sessionTitle'):
   assert 'homeTeam' not in event and 'awayTeam' not in event and event['sport']=='Регби-7'
-  assert 'class="lineups"' not in text and 'class="session-card"' in text
+  assert 'class="lineups"' not in text
  else:
   assert all(event[k+'Team']['name']==match[k]['name'] for k in ('home','away'))
  lists=re.findall(r'<ol(?: start="16")?>(.*?)</ol>',text,re.S)

@@ -48,7 +48,7 @@ def selector(featured,current,collapsed_days):
   for m in matches:
    selected=' aria-current="page"' if m['id']==current['id'] else ''
    session=m.get('sessionTitle')
-   style=' class="session-card"' if session else ''
+   style=' class="session-card"' if m.get('wideCard') else ''
    subtitle=m['stage']+' · Оригинальный звук' if session else m['competition']
    cards.append(f'<a{style} href="{url(m)}"{selected}><small>{time(m)} МСК · {e(subtitle)}</small><strong>{e(name(m))}</strong>{live(m)}</a>')
   links=''.join(cards)
