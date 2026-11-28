@@ -1,6 +1,9 @@
 {
   "version": 1,
-  "collapsedDays": ["2026-11-27", "2026-11-28"],
+  "collapsedDays": [
+    "2026-11-27",
+    "2026-11-28"
+  ],
   "featured": [
     "2026-11-26-brive-biarritz",
     "2026-11-27-italy-fiji",
@@ -17,7 +20,10 @@
     "2026-11-29-dubai-svns-session-1",
     "2026-11-29-dubai-svns-session-2",
     "2026-11-29-dubai-svns-session-3",
-    "2026-11-29-dubai-svns-session-4"
+    "2026-11-29-dubai-svns-session-4",
+    "2026-11-29-scotland-argentina",
+    "2026-11-29-france-south-africa",
+    "2026-11-29-clermont-toulon"
   ],
   "matches": [
     {
@@ -4876,7 +4882,8 @@
             }
           ]
         }
-      ]
+      ],
+      "selectorPriority": 1
     },
     {
       "id": "2026-11-29-dubai-svns-session-2",
@@ -4939,7 +4946,8 @@
             }
           ]
         }
-      ]
+      ],
+      "selectorPriority": 1
     },
     {
       "id": "2026-11-29-dubai-svns-session-3",
@@ -4977,7 +4985,8 @@
             }
           ]
         }
-      ]
+      ],
+      "selectorPriority": 1
     },
     {
       "id": "2026-11-29-dubai-svns-session-4",
@@ -5029,6 +5038,307 @@
               "teams": "Участники определятся позже"
             }
           ]
+        }
+      ],
+      "selectorPriority": 1
+    },
+    {
+      "id": "2026-11-29-scotland-argentina",
+      "start": "2026-11-29T16:10:00+03:00",
+      "international": true,
+      "competition": "Чемпионат наций",
+      "season": "2026",
+      "stage": "Матч за 7-е место",
+      "status": "scheduled",
+      "venue": "Альянц Стэдиум, Туикенем",
+      "city": "Лондон",
+      "country": "GB",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241283&hash=a9e0d0f83be26a93&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "Шотландию в матче за седьмое место поведёт капитан Рори Дардж. У аргентинцев за игру в полузащите отвечают Гонсало Гарсия и Томас Альборнос. Эфир с оригинальным звуком.",
+      "home": {
+        "name": "Шотландия",
+        "badge": "SCO",
+        "color": "#183456",
+        "players": [
+          "Rory Sutherland",
+          "Ewan Ashman",
+          "D’arcy Rae",
+          "Gregor Brown",
+          "Jonny Gray",
+          "Josh Bayliss",
+          "Rory Darge (c)",
+          "Magnus Bradbury",
+          "Jamie Dobie",
+          {
+            "name": "Finn Russell",
+            "playerId": "finn-russell"
+          },
+          "Darcy Graham",
+          "Rory Hutchinson",
+          "Huw Jones",
+          "Kyle Steyn",
+          "Blair Kinghorn",
+          "Seb Stephen",
+          "Nathan McBeth",
+          "Zander Fagerson",
+          "Max Williamson",
+          "Liam McConnell",
+          "Ollie Leatherbarrow",
+          "George Horne",
+          "Tom Jordan"
+        ]
+      },
+      "away": {
+        "name": "Аргентина",
+        "badge": "ARG",
+        "color": "#317897",
+        "players": [
+          "Rodrigo Martínez",
+          {
+            "name": "Julián Montoya (c)",
+            "playerId": "julian-montoya"
+          },
+          "Francisco Moreno",
+          "Guido Petti",
+          "Pedro Rubiolo",
+          "Juan Martín González",
+          "Joaquín Moro",
+          "Juan Martín Scelzo",
+          "Gonzalo García",
+          "Tomás Albornoz",
+          "Ignacio Mendy",
+          "Faustino Sánchez Valarolo",
+          "Lucio Cinti",
+          "Rodrigo Isgró",
+          "Gerónimo Prisciantelli",
+          "Facundo Bosch",
+          "Joel Sclavi",
+          "Tomás Rapetti",
+          "Efraín Elías",
+          "Santiago Grondona",
+          "Agustín Moyano",
+          "Justo Piccardo",
+          "Tobías Wade"
+        ]
+      },
+      "officials": {
+        "referee": "Pierre Brousset",
+        "assistants": "Christophe Ridley и Luc Ramos",
+        "tmo": "Eric Gauzins"
+      },
+      "sources": [
+        {
+          "label": "Заявки команд",
+          "url": "https://www.planetrugby.com/news/nations-championship-finals-weekend-teams-global-tv-channels-referees-and-more"
+        },
+        {
+          "label": "Судьи — World Rugby",
+          "url": "https://www.world.rugby/the-game/high-performance/officiating/1048137"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-france-south-africa",
+      "start": "2026-11-29T19:40:00+03:00",
+      "international": true,
+      "competition": "Чемпионат наций",
+      "season": "2026",
+      "stage": "Финал",
+      "status": "scheduled",
+      "venue": "Альянц Стэдиум, Туикенем",
+      "city": "Лондон",
+      "country": "GB",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241285&hash=021a111c7550e128&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "Франция и ЮАР разыграют первый титул Чемпионата наций. В третьей линии южноафриканцев Пол де Вильерс выйдет под восьмым номером, а Кэмерон Ханеком займёт место на фланге. Эфир с оригинальным звуком.",
+      "home": {
+        "name": "Франция",
+        "badge": "FRA",
+        "color": "#233f79",
+        "players": [
+          "Jefferson Poirot",
+          "Maxime Lamothe",
+          "Sipili Falatea",
+          "Florian Verhaeghe",
+          "Mickaël Guillard",
+          "François Cros",
+          "Cameron Woki",
+          "Anthony Jelonch",
+          {
+            "name": "Antoine Dupont (c)",
+            "playerId": "antoine-dupont"
+          },
+          "Matthieu Jalibert",
+          "Louis Bielle-Biarrey",
+          "Yoram Moefana",
+          "Kalvin Gourgues",
+          "Théo Attissogbe",
+          {
+            "name": "Thomas Ramos",
+            "playerId": "thomas-ramos"
+          },
+          "Peato Mauvaka",
+          "Jean-Baptiste Gros",
+          "Régis Montagne",
+          "Charles Ollivon",
+          "Tyler Duguid",
+          "Oscar Jégou",
+          "Maxime Lucu",
+          "Emilien Gailleton"
+        ]
+      },
+      "away": {
+        "name": "ЮАР",
+        "badge": "RSA",
+        "color": "#21523f",
+        "players": [
+          "Gerhard Steenekamp",
+          "Jan-Hendrik Wessels",
+          "Thomas du Toit",
+          "Salmaan Moerat",
+          {
+            "name": "Lood de Jager",
+            "playerId": "lood-de-jager"
+          },
+          "Siya Kolisi (c)",
+          "Cameron Hanekom",
+          {
+            "name": "Paul de Villiers",
+            "playerId": "paul-de-villiers"
+          },
+          "Cobus Reinach",
+          "Manie Libbok",
+          "Ethan Hooker",
+          "Damian de Allende",
+          "Jesse Kriel",
+          "Kurt-Lee Arendse",
+          {
+            "name": "Sacha Feinberg-Mngomezulu",
+            "playerId": "sacha-feinberg-mngomezulu"
+          },
+          {
+            "name": "Malcolm Marx",
+            "playerId": "malcolm-marx"
+          },
+          {
+            "name": "Ox Nche",
+            "playerId": "ox-nche"
+          },
+          "Wilco Louw",
+          "Eben Etzebeth",
+          "Franco Mostert",
+          "Emmanuel Tshituka",
+          {
+            "name": "Morne van den Berg",
+            "playerId": "morne-van-den-berg"
+          },
+          "Canan Moodie"
+        ]
+      },
+      "officials": {
+        "referee": "Karl Dickson",
+        "assistants": "Andrew Brace и James Doleman",
+        "tmo": "Andrew Jackson"
+      },
+      "sources": [
+        {
+          "label": "Заявки команд",
+          "url": "https://www.planetrugby.com/news/nations-championship-finals-weekend-teams-global-tv-channels-referees-and-more"
+        },
+        {
+          "label": "Судьи — World Rugby",
+          "url": "https://www.world.rugby/the-game/high-performance/officiating/1048137"
+        },
+        {
+          "label": "Обновлённая заявка ЮАР",
+          "url": "https://springboks.rugby/news-features/articles/2026/11/28/de-villiers-to-start-against-france-mostert-drafted-onto-bench"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-clermont-toulon",
+      "start": "2026-11-29T23:05:00+03:00",
+      "international": false,
+      "competition": "Top 14",
+      "season": "2026/27",
+      "stage": "10-й тур",
+      "status": "scheduled",
+      "venue": "Стад Марсель-Мишлен",
+      "city": "Клермон-Ферран",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241282&hash=393a6d50f5d861bd&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "Десятый тур завершится на поле «Клермона». У хозяев схватку с задней линией свяжет Батист Жоно, у «Тулона» под девятым номером выйдет Батист Серен. Эфир с оригинальным звуком.",
+      "home": {
+        "name": "Клермон",
+        "badge": "ASM",
+        "color": "#796413",
+        "players": [
+          "Giorgi AKHALADZE",
+          "Barnabé MASSA",
+          "Giorgi DZMANASHVILI",
+          "Thibaud LANEN",
+          "Thomas CEYTE",
+          "Killian TIXERONT",
+          "Anthime HEMERY",
+          "Pita-gus SOWAKULA",
+          "Baptiste JAUNEAU",
+          "Harrison PLUMMER",
+          "Timéo FRIER",
+          "Mathys BELAUBRE",
+          "Alivereti LOALOA",
+          "Yerim FALL",
+          "Kylan HAMDAOUI",
+          "Etienne FOURCADE",
+          "Mathéo FRISACH",
+          "Léo MICHAUX VARGAS",
+          "Pio MUARUA",
+          "Baptiste GERMAIN",
+          "Justin BOURAUX",
+          "Léon DARRICARRERE",
+          "Aniseto Ofa He Mooni TUUNGAFASI"
+        ]
+      },
+      "away": {
+        "name": "Тулон",
+        "badge": "RCT",
+        "color": "#912736",
+        "players": [
+          "Léo AMETLLA",
+          "Teddy BAUBIGNY",
+          "Kyle SINCKLER",
+          "Swan REBBADJ",
+          "David George RIBBANS",
+          "Zach Yvan MERCER",
+          "Esteban ABADIE",
+          "Lewis Wesley LUDLAM",
+          "Baptiste SERIN",
+          "Mateo GARCIA",
+          "Mathis FERTE",
+          "Oliver COWIE",
+          "Antoine FRISCH",
+          "Gaël DREAN",
+          "Melvyn JAMINET",
+          "Pierre DAMOND",
+          "Samuel JEAN CHRISTOPHE",
+          "Corentin MEZOU",
+          "José Junior K'POKU",
+          "Noam MOREAU",
+          "Jérémy SINZELLE",
+          "Setariki TUICUVU",
+          "Rabah SLIMANI"
+        ]
+      },
+      "officials": {
+        "referee": "Pierre Bru",
+        "assistants": "Christophe Bultet и Evan Urruzmendi",
+        "tmo": "Julien Castaignede"
+      },
+      "sources": [
+        {
+          "label": "Заявки и судьи — LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11884-clermont-toulon/compositions"
         }
       ]
     }

@@ -45,7 +45,7 @@ def selector(featured,current,collapsed_days):
  weekdays=('Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье')
  for day,matches in days.items():
   cards=[]
-  for m in matches:
+  for m in sorted(matches,key=lambda item: -item.get('selectorPriority',0)):
    selected=' aria-current="page"' if m['id']==current['id'] else ''
    session=m.get('sessionTitle')
    style=' class="session-card"' if m.get('wideCard') else ''
