@@ -38,7 +38,7 @@
 .gift-actions > :hover { background: #f2d8a6; }
 .gift-actions > :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .gift-actions small { font-size: .8em; font-weight: 500; }
-.gift-actions a:last-child { flex-direction: row; gap: .4em; }
+.gift-actions .gift-sber { flex-direction: row; gap: .4em; }
 @media (max-width: 640px) {
   .match-gift { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "card" "qr" "actions"; }
   .gift-desktop { display: none; }
