@@ -35,7 +35,7 @@ def validate(data):
   for source in m['sources']:assert source['url'].startswith('https://')
  assert data['featured'] and len(set(data['featured']))==len(data['featured']) and set(data['featured'])<=ids
 
-def selector(featured,current):
+def selector(featured,current,collapsed_days):
  if len(featured)<2:return ''
  def live(m):return '<small class="confirmed-live">В эфире</small>' if m['status']=='live' else ''
  days={}
@@ -58,11 +58,11 @@ def selector(featured,current):
    groups.append(f'<div><strong>{heading}</strong>{grid}</div>')
   else:
    active=any(m['status'] not in ('finished','cancelled') for m in matches)
-   expanded=' open' if active else ''
+   expanded=' open' if active and day.isoformat() not in collapsed_days else ''
    groups.append(f'<details{expanded} data-match-day="{day.isoformat()}"><summary>{heading} · {("Эфиров" if any(m.get("sessionTitle") for m in matches) else "Матчей")}: {len(matches)}</summary>{grid}</details>')
  return '<nav class="shell match-selector" aria-label="Выбор матча">'+''.join(groups)+'</nav>'
 
-def render(m,featured,allmatches,template,entry=False):
+def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  stage=m.get('stage') or str(m['round'])+'-й тур'
  canonical=BASE+('/match-center/' if entry else url(m))
  title='Матч-центр — трансляции регби | Rugby 2027' if entry else f'{name(m)} · {shortdate(m)} {date(m).year} | Rugby 2027'
@@ -128,7 +128,7 @@ def render(m,featured,allmatches,template,entry=False):
  config=[dict(id=x['id'],start=x['start'],status=x['status'],url=url(x)) for x in featured]
  # Classic head script selects once, before any iframe is parsed. No mid-view changes.
  entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url);}</script>' if entry and len(featured)>1 else ''
- values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(start=m['start'],status=m['status']))+'</script>')
+ values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m,collapsed_days),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(start=m['start'],status=m['status']))+'</script>')
  return re.sub(r'\{\{([a-z_]+)\}\}',lambda x:values[x[1]],template)
 
 def archive_page(matches,template):
@@ -152,11 +152,12 @@ def outputs(data):
  matches=sorted(data['matches'],key=lambda m:date(m));byid={m['id']:m for m in matches}
  featured=sorted([byid[x] for x in data['featured']],key=lambda m:date(m))
  template=(ROOT/'scripts/templates/match.html').read_text()
- result={ROOT/url(m).lstrip('/')/'index.html':render(m,featured,matches,template) for m in matches}
+ collapsed_days=data.get('collapsedDays', ())
+ result={ROOT/url(m).lstrip('/')/'index.html':render(m,featured,matches,template,collapsed_days=collapsed_days) for m in matches}
  # Optional editorial entry choice; direct match pages and chronological buttons stay unchanged.
  default_id=data.get('defaultMatch')
  default=next((m for m in featured if m['id']==default_id),featured[0])
- entry_page=render(default,featured,matches,template,True)
+ entry_page=render(default,featured,matches,template,True,collapsed_days)
  if default_id and default['id']==default_id:
   entry_page=re.sub(r'<script>if\(window.RugbyMatchSelection\).*?</script>',lambda _: '<script>location.replace('+js(url(default))+');</script>',entry_page)
  result[ROOT/'match-center/index.html']=entry_page
