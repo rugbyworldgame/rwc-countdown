@@ -5006,6 +5006,10 @@
         {
           "label": "Dubai 7s",
           "url": "https://www.emiratesdubai7s.com/news/svns-schedule-2026/"
+        },
+        {
+          "label": "Женский финал — HSBC SVNS",
+          "url": "https://www.svns.com/en/match/2f2f6f4c-c8c3-4338-be61-c34d64040860"
         }
       ],
       "scheduleBlocks": [
@@ -5015,7 +5019,7 @@
             {
               "time": "17:35",
               "category": "Женщины",
-              "teams": "Участники определятся позже"
+              "teams": "Австралия — США"
             },
             {
               "time": "18:03",
@@ -5030,7 +5034,7 @@
             {
               "time": "18:35",
               "category": "Женщины",
-              "teams": "Участники определятся позже"
+              "teams": "Япония — Новая Зеландия"
             },
             {
               "time": "19:11",
