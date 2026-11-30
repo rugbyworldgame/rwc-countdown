@@ -29,3 +29,23 @@
   tick();
   if (!values.hidden) { const timer=setInterval(()=>{tick();if(values.hidden)clearInterval(timer);},1000); }
 })();
+
+(() => {
+  const link = document.getElementById('shareMatch');
+  if (!link || !navigator.clipboard?.writeText) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'share-match';
+  button.textContent = 'Скопировать ссылку на матч';
+  link.replaceWith(button);
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      document.getElementById('shareStatus').textContent = 'Ссылка скопирована';
+    } catch {
+      button.replaceWith(link);
+      document.getElementById('shareStatus').textContent = 'Скопируйте адрес ссылки вручную';
+      link.focus();
+    }
+  });
+})();

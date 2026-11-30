@@ -50,7 +50,7 @@ def selector(featured,current,collapsed_days):
    session=m.get('sessionTitle')
    style=' class="session-card"' if m.get('wideCard') else ''
    subtitle=m['stage']+' · Оригинальный звук' if session else m['competition']
-   cards.append(f'<a{style} href="{url(m)}"{selected}><small>{time(m)} МСК · {e(subtitle)}</small><strong>{e(name(m))}</strong>{live(m)}</a>')
+   cards.append(f'<a{style} href="{url(m)}"{selected}><small>{time(m)} МСК · {e(m.get('selectorSubtitle',subtitle))}</small><strong>{e(m.get('selectorTitle',name(m)))}</strong>{live(m)}</a>')
   links=''.join(cards)
   heading=f'{weekdays[day.weekday()]}, {shortdate(matches[0])}'
   grid=f'<div class="match-day-grid">{links}</div>'
@@ -81,7 +81,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  for k,v in {'type':'website','locale':'ru_RU','site_name':'Rugby 2027','title':title,'description':desc,'url':canonical}.items():metadata+=f'<meta property="og:{k}" content="{e(v)}">'
  metadata+=''.join('<script type="application/ld+json" data-seo>'+js(x)+'</script>' for x in schema)
  def badge(t):return f'<span aria-hidden="true" style="background:{t["color"]};color:#fff">{e(t["badge"])}</span>'
- initial_label={'finished':'Матч завершён','cancelled':'Матч отменён','postponed':'Матч перенесён','live':'В эфире'}.get(m['status'],f'По расписанию — {time(m)} МСК')
+ initial_label={'finished':('Сессия завершена' if m.get('sessionTitle') else 'Матч завершён'),'cancelled':'Матч отменён','postponed':'Матч перенесён','live':'В эфире'}.get(m['status'],f'По расписанию — {time(m)} МСК')
  if m.get('sessionTitle'):
   scoreboard=f'<section class="match-scoreboard"><div class="shell"><div class="match-competition">{e(m["competition"])} · {e(stage)}</div><p>{shortdate(m)} · {time(m)} МСК · {e(m["venue"])}</p></div></section>'
  else:
@@ -91,8 +91,9 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  <div class="match-teams" aria-label="{e(name(m))}"><div class="match-team">{badge(home)}<strong>{e(teamname(m,home))}</strong></div><div class="match-versus"><b>VS</b><small>{shortdate(m)} · {time(m)} МСК</small></div><div class="match-team">{badge(away)}<strong>{e(teamname(m,away))}</strong></div></div>
  <div class="match-venue">Стадион «{e(m['venue'])}» · {e(m['city'])}</div>
  <div class="match-countdown-wrap" id="matchCountdown" data-state="{e(m['status'])}"><span class="live-dot" aria-hidden="true"></span><span id="countdownLabel">{e(initial_label)}</span><div class="match-countdown" id="countdownValues" hidden>'''+''.join(f'<b><strong id="match{k}">—</strong><small>{v}</small></b>' for k,v in [('Days','дн.'),('Hours','ч.'),('Minutes','мин.'),('Seconds','сек.')])+'''</div></div></div></section>'''
- stream=f'''<div class="stream-heading"><div><span class="match-kicker">Трансляция матча</span><h1 id="stream-title">{e(name(m))}</h1></div><span class="stream-time">{e(initial_label)}</span></div><div class="responsive-video"><iframe src="{e(m['video'])}" title="Трансляция матча {e(name(m))}" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen></iframe></div>'''
- stream_after=f'''<p class="stream-help">Если эфир не запустился автоматически, нажмите кнопку воспроизведения в центре окна.</p><p class="stream-help"><a href="{url(m)}">Постоянная ссылка на этот матч</a></p>'''
+ lineup_jump='<a class="lineup-jump" href="#lineups-title">К составам команд ↓</a>' if any(m.get(side,{}).get('players') for side in ('home','away')) else ''
+ stream=f'''<div class="stream-heading"><div><span class="match-kicker">Трансляция матча</span><h1 id="stream-title">{e(name(m))}</h1>{lineup_jump}</div><span class="stream-time">{e(initial_label)}</span></div><div class="responsive-video"><iframe src="{e(m['video'])}" title="Трансляция матча {e(name(m))}" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen></iframe></div>'''
+ stream_after=f'''<p class="stream-help">Если эфир не запустился автоматически, нажмите кнопку воспроизведения в центре окна.</p><p class="stream-help"><a id="shareMatch" href="{url(m)}">Постоянная ссылка на матч</a> <span id="shareStatus" role="status"></span></p>'''
  players=json.loads((ROOT/'assets/players/players.json').read_text())['players']
  aliases={n.lower().replace('ё','е'):p['id'] for p in players for n in [p['name'],*p.get('aliases',[])]}
  def li(p):
@@ -169,6 +170,10 @@ def outputs(data):
 
 def main():
  data=json.loads((ROOT/'data/matches.json').read_text());result=outputs(data)
+ today=datetime.now(ZoneInfo('Europe/Moscow')).date()
+ for match in data['matches']:
+  if match['id'] in data['featured'] and match['status']=='scheduled' and date(match).date()<today:
+   print('Сверить итог по источнику:',match['id'])
  for p,s in result.items():
   if '--check' in sys.argv:
    assert p.exists() and p.read_text()==s, f'Regenerate: {p.relative_to(ROOT)}'

@@ -42,8 +42,9 @@ for path,text in outputs(data).items():
   if t=='a' and a.get('href','').startswith('/match-center/2026-'):
    assert (ROOT/urlsplit(a['href']).path.lstrip('/')/'index.html').exists()
  if match['status']=='finished':
-  assert '<span class="stream-time">Матч завершён</span>' in text
-  assert 'data-state="finished"' in text
+  label='Сессия завершена' if match.get('sessionTitle') else 'Матч завершён'
+  assert f'<span class="stream-time">{label}</span>' in text
+  if not match.get('sessionTitle'):assert 'data-state="finished"' in text
  assert text.count('id="project-support"')==1
  assert text.index('</iframe>') < text.index('id="project-support"') < text.index('id="copySupportCard"')
  assert text.index('/assets/support/sber-qr.png') < text.index('class="session-schedule"') if match.get('scheduleBlocks') else True

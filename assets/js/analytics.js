@@ -35,10 +35,12 @@
     if (target.matches('a')) {
       const url = new URL(target.href, location.href);
       if (url.hostname === 'danilexpert.taplink.ws' && url.pathname === '/p/1105f4c/' && url.searchParams.get('refLinkId') === '246672') goal('balance_click', match);
+      if (target.matches('.gift-sber')) goal('support_click', {...match, action: 'sber_transfer'});
+      if (target.matches('.gift-donate')) goal('support_click', {...match, action: 'donation_alerts'});
       if (target.getAttribute('href') === '#project-support') goal('support_click', {action: 'open_link'});
     }
     if (target.matches('#project-support summary') && !target.closest('details').open) goal('support_click', {action: 'open_details'});
     if (target.matches('#supportCard')) goal('support_click', {action: 'requisites'});
-    if (target.matches('#copySupportCard')) goal('support_click', {action: 'copy_attempt'});
+    if (target.matches('#copySupportCard')) goal('support_click', {...match, action: 'copy_attempt'});
   });
 })();

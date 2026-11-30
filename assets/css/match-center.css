@@ -23,3 +23,13 @@ body.match-page{background:#070908}
 .match-content>*,.lineup-grid>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.match-team strong{font-size:1.2rem}.match-teams{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr)}}
 @media(max-width:620px){.match-teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.match-team{min-width:0;grid-row:1}.match-team:last-child{grid-column:2}.match-team strong{font-size:clamp(1rem,4.4vw,1.45rem);max-width:100%;overflow-wrap:anywhere}.match-versus{grid-row:2;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px}.match-versus small{font-size:.72rem}}
+
+.match-page .match-intro h2, .match-page .match-section-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin: .4em 0 .55em;
+}
+.match-page .match-content { gap: clamp(2rem, 5vw, 4rem); }
+.lineup-jump, .share-match { color: #ebcb8f; text-decoration: underline; }
+.lineup-jump { display: inline-flex; align-items: center; min-height: 44px; }
+.share-match { background: transparent; border: 0; padding: 8px 0; font: inherit; cursor: pointer; }
+#lineups-title { scroll-margin-top: 6rem; }
