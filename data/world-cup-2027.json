@@ -1,0 +1,533 @@
+{
+  "source": "https://experiences.rugbyworldcup.com/rwc2027/match-schedule",
+  "teams": {
+    "australia": "Австралия",
+    "hong-kong": "Гонконг",
+    "new-zealand": "Новая Зеландия",
+    "chile": "Чили",
+    "south-africa": "ЮАР",
+    "italy": "Италия",
+    "georgia": "Грузия",
+    "romania": "Румыния",
+    "fiji": "Фиджи",
+    "spain": "Испания",
+    "argentina": "Аргентина",
+    "canada": "Канада",
+    "scotland": "Шотландия",
+    "uruguay": "Уругвай",
+    "ireland": "Ирландия",
+    "portugal": "Португалия",
+    "france": "Франция",
+    "usa": "США",
+    "japan": "Япония",
+    "samoa": "Самоа",
+    "wales": "Уэльс",
+    "zimbabwe": "Зимбабве",
+    "england": "Англия",
+    "tonga": "Тонга"
+  },
+  "venues": {
+    "Perth Stadium": {
+      "city": "Перт",
+      "zone": "Australia/Perth"
+    },
+    "Stadium Australia": {
+      "city": "Сидней",
+      "zone": "Australia/Sydney"
+    },
+    "North Queensland Stadium": {
+      "city": "Таунсвилл",
+      "zone": "Australia/Brisbane"
+    },
+    "Docklands Stadium": {
+      "city": "Мельбурн",
+      "zone": "Australia/Melbourne"
+    },
+    "Brisbane Stadium": {
+      "city": "Брисбен",
+      "zone": "Australia/Brisbane"
+    },
+    "Adelaide Oval": {
+      "city": "Аделаида",
+      "zone": "Australia/Adelaide"
+    },
+    "Sydney Football Stadium": {
+      "city": "Сидней",
+      "zone": "Australia/Sydney"
+    },
+    "Newcastle Stadium": {
+      "city": "Ньюкасл",
+      "zone": "Australia/Sydney"
+    }
+  },
+  "matches": [
+    {
+      "local": "2027-10-01T18:45",
+      "venue": "Perth Stadium",
+      "stage": "Группа A",
+      "teams": [
+        "Австралия",
+        "Гонконг"
+      ]
+    },
+    {
+      "local": "2027-10-02T13:15",
+      "venue": "Perth Stadium",
+      "stage": "Группа A",
+      "teams": [
+        "Новая Зеландия",
+        "Чили"
+      ]
+    },
+    {
+      "local": "2027-10-09T17:10",
+      "venue": "Stadium Australia",
+      "stage": "Группа A",
+      "teams": [
+        "Новая Зеландия",
+        "Австралия"
+      ]
+    },
+    {
+      "local": "2027-10-09T20:15",
+      "venue": "North Queensland Stadium",
+      "stage": "Группа A",
+      "teams": [
+        "Чили",
+        "Гонконг"
+      ]
+    },
+    {
+      "local": "2027-10-15T17:15",
+      "venue": "Docklands Stadium",
+      "stage": "Группа A",
+      "teams": [
+        "Новая Зеландия",
+        "Гонконг"
+      ]
+    },
+    {
+      "local": "2027-10-16T15:10",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа A",
+      "teams": [
+        "Австралия",
+        "Чили"
+      ]
+    },
+    {
+      "local": "2027-10-03T14:15",
+      "venue": "Adelaide Oval",
+      "stage": "Группа B",
+      "teams": [
+        "ЮАР",
+        "Италия"
+      ]
+    },
+    {
+      "local": "2027-10-03T20:15",
+      "venue": "North Queensland Stadium",
+      "stage": "Группа B",
+      "teams": [
+        "Грузия",
+        "Румыния"
+      ]
+    },
+    {
+      "local": "2027-10-10T16:45",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа B",
+      "teams": [
+        "ЮАР",
+        "Грузия"
+      ]
+    },
+    {
+      "local": "2027-10-11T19:45",
+      "venue": "Sydney Football Stadium",
+      "stage": "Группа B",
+      "teams": [
+        "Италия",
+        "Румыния"
+      ]
+    },
+    {
+      "local": "2027-10-17T12:15",
+      "venue": "Newcastle Stadium",
+      "stage": "Группа B",
+      "teams": [
+        "Италия",
+        "Грузия"
+      ]
+    },
+    {
+      "local": "2027-10-17T19:15",
+      "venue": "Perth Stadium",
+      "stage": "Группа B",
+      "teams": [
+        "ЮАР",
+        "Румыния"
+      ]
+    },
+    {
+      "local": "2027-10-04T14:15",
+      "venue": "Newcastle Stadium",
+      "stage": "Группа C",
+      "teams": [
+        "Фиджи",
+        "Испания"
+      ]
+    },
+    {
+      "local": "2027-10-04T18:45",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа C",
+      "teams": [
+        "Аргентина",
+        "Канада"
+      ]
+    },
+    {
+      "local": "2027-10-10T12:15",
+      "venue": "Adelaide Oval",
+      "stage": "Группа C",
+      "teams": [
+        "Фиджи",
+        "Канада"
+      ]
+    },
+    {
+      "local": "2027-10-10T15:15",
+      "venue": "Docklands Stadium",
+      "stage": "Группа C",
+      "teams": [
+        "Аргентина",
+        "Испания"
+      ]
+    },
+    {
+      "local": "2027-10-16T13:15",
+      "venue": "Adelaide Oval",
+      "stage": "Группа C",
+      "teams": [
+        "Аргентина",
+        "Фиджи"
+      ]
+    },
+    {
+      "local": "2027-10-16T20:15",
+      "venue": "North Queensland Stadium",
+      "stage": "Группа C",
+      "teams": [
+        "Испания",
+        "Канада"
+      ]
+    },
+    {
+      "local": "2027-10-03T17:15",
+      "venue": "Docklands Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Шотландия",
+        "Уругвай"
+      ]
+    },
+    {
+      "local": "2027-10-04T17:15",
+      "venue": "Sydney Football Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Ирландия",
+        "Португалия"
+      ]
+    },
+    {
+      "local": "2027-10-10T17:45",
+      "venue": "Perth Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Ирландия",
+        "Шотландия"
+      ]
+    },
+    {
+      "local": "2027-10-11T17:15",
+      "venue": "Newcastle Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Уругвай",
+        "Португалия"
+      ]
+    },
+    {
+      "local": "2027-10-17T14:45",
+      "venue": "Docklands Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Ирландия",
+        "Уругвай"
+      ]
+    },
+    {
+      "local": "2027-10-17T16:15",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа D",
+      "teams": [
+        "Шотландия",
+        "Португалия"
+      ]
+    },
+    {
+      "local": "2027-10-02T17:45",
+      "venue": "Docklands Stadium",
+      "stage": "Группа E",
+      "teams": [
+        "Франция",
+        "США"
+      ]
+    },
+    {
+      "local": "2027-10-03T12:15",
+      "venue": "Newcastle Stadium",
+      "stage": "Группа E",
+      "teams": [
+        "Япония",
+        "Самоа"
+      ]
+    },
+    {
+      "local": "2027-10-09T12:15",
+      "venue": "Perth Stadium",
+      "stage": "Группа E",
+      "teams": [
+        "США",
+        "Самоа"
+      ]
+    },
+    {
+      "local": "2027-10-09T18:45",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа E",
+      "teams": [
+        "Франция",
+        "Япония"
+      ]
+    },
+    {
+      "local": "2027-10-15T20:00",
+      "venue": "Adelaide Oval",
+      "stage": "Группа E",
+      "teams": [
+        "Япония",
+        "США"
+      ]
+    },
+    {
+      "local": "2027-10-17T19:45",
+      "venue": "Sydney Football Stadium",
+      "stage": "Группа E",
+      "teams": [
+        "Франция",
+        "Самоа"
+      ]
+    },
+    {
+      "local": "2027-10-02T12:15",
+      "venue": "Adelaide Oval",
+      "stage": "Группа F",
+      "teams": [
+        "Уэльс",
+        "Зимбабве"
+      ]
+    },
+    {
+      "local": "2027-10-02T20:15",
+      "venue": "Brisbane Stadium",
+      "stage": "Группа F",
+      "teams": [
+        "Англия",
+        "Тонга"
+      ]
+    },
+    {
+      "local": "2027-10-08T18:15",
+      "venue": "Docklands Stadium",
+      "stage": "Группа F",
+      "teams": [
+        "Уэльс",
+        "Тонга"
+      ]
+    },
+    {
+      "local": "2027-10-08T20:15",
+      "venue": "Adelaide Oval",
+      "stage": "Группа F",
+      "teams": [
+        "Англия",
+        "Зимбабве"
+      ]
+    },
+    {
+      "local": "2027-10-15T20:15",
+      "venue": "North Queensland Stadium",
+      "stage": "Группа F",
+      "teams": [
+        "Тонга",
+        "Зимбабве"
+      ]
+    },
+    {
+      "local": "2027-10-16T19:45",
+      "venue": "Stadium Australia",
+      "stage": "Группа F",
+      "teams": [
+        "Англия",
+        "Уэльс"
+      ]
+    },
+    {
+      "local": "2027-10-23T14:15",
+      "venue": "Sydney Football Stadium",
+      "stage": "1/8 финала №1",
+      "teams": [
+        "2-е место · группа C",
+        "2-е место · группа F"
+      ]
+    },
+    {
+      "local": "2027-10-23T15:45",
+      "venue": "Brisbane Stadium",
+      "stage": "1/8 финала №2",
+      "teams": [
+        "1-е место · группа A",
+        "3-е место · группы C/E/F"
+      ]
+    },
+    {
+      "local": "2027-10-23T19:15",
+      "venue": "Docklands Stadium",
+      "stage": "1/8 финала №3",
+      "teams": [
+        "1-е место · группа E",
+        "2-е место · группа D"
+      ]
+    },
+    {
+      "local": "2027-10-23T18:45",
+      "venue": "Perth Stadium",
+      "stage": "1/8 финала №4",
+      "teams": [
+        "1-е место · группа B",
+        "3-е место · группы D/E/F"
+      ]
+    },
+    {
+      "local": "2027-10-24T14:15",
+      "venue": "Sydney Football Stadium",
+      "stage": "1/8 финала №5",
+      "teams": [
+        "1-е место · группа C",
+        "3-е место · группы A/E/F"
+      ]
+    },
+    {
+      "local": "2027-10-24T16:45",
+      "venue": "Docklands Stadium",
+      "stage": "1/8 финала №6",
+      "teams": [
+        "1-е место · группа D",
+        "3-е место · группы B/E/F"
+      ]
+    },
+    {
+      "local": "2027-10-24T18:15",
+      "venue": "Brisbane Stadium",
+      "stage": "1/8 финала №7",
+      "teams": [
+        "2-е место · группа A",
+        "2-е место · группа E"
+      ]
+    },
+    {
+      "local": "2027-10-24T18:45",
+      "venue": "Perth Stadium",
+      "stage": "1/8 финала №8",
+      "teams": [
+        "1-е место · группа F",
+        "2-е место · группа B"
+      ]
+    },
+    {
+      "local": "2027-10-30T16:45",
+      "venue": "Stadium Australia",
+      "stage": "Четвертьфинал №1",
+      "teams": [
+        "Победитель 1/8 №2",
+        "Победитель 1/8 №4"
+      ]
+    },
+    {
+      "local": "2027-10-30T18:45",
+      "venue": "Brisbane Stadium",
+      "stage": "Четвертьфинал №2",
+      "teams": [
+        "Победитель 1/8 №1",
+        "Победитель 1/8 №3"
+      ]
+    },
+    {
+      "local": "2027-10-31T16:00",
+      "venue": "Brisbane Stadium",
+      "stage": "Четвертьфинал №3",
+      "teams": [
+        "Победитель 1/8 №5",
+        "Победитель 1/8 №6"
+      ]
+    },
+    {
+      "local": "2027-10-31T20:00",
+      "venue": "Stadium Australia",
+      "stage": "Четвертьфинал №4",
+      "teams": [
+        "Победитель 1/8 №7",
+        "Победитель 1/8 №8"
+      ]
+    },
+    {
+      "local": "2027-11-05T20:00",
+      "venue": "Stadium Australia",
+      "stage": "Полуфинал №1",
+      "teams": [
+        "Победитель 1/4 №1",
+        "Победитель 1/4 №2"
+      ]
+    },
+    {
+      "local": "2027-11-06T20:00",
+      "venue": "Stadium Australia",
+      "stage": "Полуфинал №2",
+      "teams": [
+        "Победитель 1/4 №3",
+        "Победитель 1/4 №4"
+      ]
+    },
+    {
+      "local": "2027-11-12T19:45",
+      "venue": "Stadium Australia",
+      "stage": "Матч за бронзу",
+      "teams": [
+        "Проигравший полуфинала №1",
+        "Проигравший полуфинала №2"
+      ]
+    },
+    {
+      "local": "2027-11-13T20:00",
+      "venue": "Stadium Australia",
+      "stage": "Финал",
+      "teams": [
+        "Победитель полуфинала №1",
+        "Победитель полуфинала №2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+#calendar-filters {display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin-bottom:2rem}
+#calendar-filters label {display:grid;gap:.35rem;max-width:100%}
+#calendar-filters select, #calendar-filters button {font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);color:inherit}
+.fixture-list small {color:var(--muted)}
+.fixture-list a {text-decoration:underline}
+.fixture-list + h2 {margin-top:2rem}
+#calendar-filters[hidden], .fixture-list[hidden], .fixture-list article[hidden] {display:none}
