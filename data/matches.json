@@ -1,29 +1,13 @@
 {
   "version": 1,
-  "collapsedDays": [
-    "2026-11-27",
-    "2026-11-28"
-  ],
+  "collapsedDays": [],
   "featured": [
-    "2026-11-26-brive-biarritz",
-    "2026-11-27-italy-fiji",
-    "2026-11-27-dax-oyonnax",
-    "2026-11-27-angouleme-nice",
-    "2026-11-27-provence-montauban",
-    "2026-11-27-ireland-australia",
-    "2026-11-28-dubai-svns-day-1",
-    "2026-11-28-wales-japan",
-    "2026-11-28-bordeaux-montpellier",
-    "2026-11-28-bayonne-castres",
-    "2026-11-28-england-new-zealand",
-    "2026-11-28-lyon-toulouse",
-    "2026-11-29-dubai-svns-session-1",
-    "2026-11-29-dubai-svns-session-2",
-    "2026-11-29-dubai-svns-session-3",
-    "2026-11-29-dubai-svns-session-4",
-    "2026-11-29-scotland-argentina",
-    "2026-11-29-france-south-africa",
-    "2026-11-29-clermont-toulon"
+    "2026-12-03-biarritz-provence",
+    "2026-12-04-beziers-brive",
+    "2026-12-04-aurillac-angouleme",
+    "2026-12-04-nice-colomiers",
+    "2026-12-04-bath-bristol",
+    "2026-12-04-oyonnax-grenoble"
   ],
   "matches": [
     {
@@ -5347,6 +5331,530 @@
           "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11884-clermont-toulon/compositions"
         }
       ]
+    },
+    {
+      "id": "2026-12-03-biarritz-provence",
+      "start": "2026-12-03T23:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "13-й тур",
+      "status": "scheduled",
+      "venue": "Парк-де-Спор д’Агилера",
+      "city": "Биарриц",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241302&hash=0e17ea91cf5070d5&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "«Прованс» приезжает в Биарриц со второго места. У гостей игру десятого номера ведёт Калеб Мунц, у хозяев девятым выйдет Ян Лесгург. Русский комментарий.",
+      "officials": {
+        "referee": "Thibault Santamaria",
+        "assistants": "Stephane Coulon и Sylvain Jaymes",
+        "tmo": "Stephane Boyer"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12105-biarritz-provence-rugby/compositions"
+        }
+      ],
+      "home": {
+        "name": "Биарриц",
+        "badge": "BO",
+        "color": "#603646",
+        "players": [
+          "Giorgi NUTSUBIDZE",
+          "Iban HIRIART URRUTY",
+          "Kakhaber DARBAIDZE",
+          "Alvaro GARCIA IANDOLINO",
+          "John DYER",
+          "Andréa SACCO",
+          "Remi BOURDEAU",
+          "Sione Langi VAILANU",
+          "Yann LESGOURGUES",
+          "Thomas DOLHAGARAY",
+          "Mathieu ACEBES",
+          "Duncan PAIA'AUA",
+          "Mosese DAWAI",
+          "Yohan TAPIE",
+          "Kylian JAMINET",
+          "Adrien SONZOGNI",
+          "François MUR",
+          "Yoni TUATAANE",
+          "Matthew Olamide Tatenda OWORU",
+          "Charlie SHIEL",
+          "Carlo MIGNOT",
+          "Baptiste FARISCOT",
+          "Hugo PIRLET"
+        ]
+      },
+      "away": {
+        "name": "Прованс",
+        "badge": "PRO",
+        "color": "#284663",
+        "players": [
+          "Andréa PONTANIER",
+          "Kapeliele PIFELETI JR",
+          "Eliott YEMSI",
+          "Yannick YOUYOUTTE",
+          "Albert TUISUE",
+          "Tyler ARDRON",
+          "Charly GAMBINI",
+          "Tornike JALAGONIA",
+          "Joris CAZENAVE",
+          "Caleb MUNTZ",
+          "Sione Feofa'aki TUI",
+          "Baptiste LENOIR",
+          "Valentin IBANEZ",
+          "Mathias COLOMBET",
+          "Manuel PORTELA MORAIS VAREIRO",
+          "Vincent GIUDICELLI",
+          "Noam PION",
+          "Izack RODDA",
+          "Bobby BISSU",
+          "Etonia WAQA",
+          "Arthur COVILLE",
+          "Thomas SALLES",
+          "Hugo NDIAYE"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04-beziers-brive",
+      "start": "2026-12-04T21:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "13-й тур",
+      "status": "scheduled",
+      "venue": "Рауль Баррьер",
+      "city": "Безье",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241305&hash=fcc8867b836ea702&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "«Брив» начинает тур четвёртым. Хозяевам очки нужны на другом конце таблицы: перед встречей «Безье» занимает пятнадцатое место. Оригинальный звук.",
+      "officials": {
+        "referee": "Remi Aiguebonne",
+        "assistants": "Ghyslain Elias и Regis Guatelli",
+        "tmo": "Patrick Dellac"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12104-beziers-brive/compositions"
+        }
+      ],
+      "home": {
+        "name": "Безье",
+        "badge": "ASBH",
+        "color": "#952335",
+        "players": [
+          "Yahnis EL MASLOUHI",
+          "Jonathan MAIAU",
+          "'oini Makamoui Teu-ki-ha'apai MAFILEO",
+          "Gillian BENOY",
+          "Willem Meyer Diesel VAN DYK",
+          "Thomas CANALETA",
+          "Malakai Fonokalafi FEKITOA",
+          "William VAN BOST",
+          "David DELARUE",
+          "Gabin KRETCHMANN",
+          "Barnabé MECHENTEL",
+          "Karl Anthony MARTIN",
+          "Job POULET",
+          "Pierre COURTAUD",
+          "Victor DREUILLE",
+          "Yanis LOCKWOOD",
+          "Aporosa Baleikasavu Bativaga MAKA",
+          "Cameron DODSON",
+          "Sias KOEN",
+          "Adrien BAU",
+          "Tanguy JAILLON",
+          "Matthieu FRERET",
+          "Julien RASAMOELINA"
+        ]
+      },
+      "away": {
+        "name": "Брив",
+        "badge": "CAB",
+        "color": "#713743",
+        "players": [
+          "Vakhtang ABDALADZE",
+          "Yanis CHARCOSSET",
+          "Christian James JUDGE",
+          "Samuel MAXIMIN",
+          "Konstantine MIKAUTADZE",
+          "Sasha GUE",
+          "Retief MARAIS",
+          "Taniela SADRUGU",
+          "Gauthier DOUBRERE",
+          "Leny BRONCAN",
+          "Gatien MASSE",
+          "Stuart OLDING",
+          "Nicolas Christian KRONE",
+          "Julien TISSERON",
+          "Aymeric LUC",
+          "Lucas DA SILVA",
+          "Louis MARY",
+          "Luke GRIFFITHS",
+          "Lucas OUDARD",
+          "Yann PEYSSON",
+          "John COONEY",
+          "Lewis NOON",
+          "Francisco CORIA MARCHETTI"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04-aurillac-angouleme",
+      "start": "2026-12-04T21:30:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "13-й тур",
+      "status": "scheduled",
+      "venue": "Жан Альрик",
+      "city": "Орийяк",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241306&hash=5bfded05753b0980&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "Перед туром команды идут рядом: «Орийяк» шестой, «Ангулем» седьмой. Их очная встреча пройдёт на поле «Орийяка». Оригинальный звук.",
+      "officials": {
+        "referee": "Adrien Marbot",
+        "assistants": "Mathieu LOZANO и Ludovic Legendre",
+        "tmo": "Baptiste ASSEMAT"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12103-aurillac-angouleme/compositions"
+        }
+      ],
+      "home": {
+        "name": "Орийяк",
+        "badge": "SA",
+        "color": "#a62226",
+        "players": [
+          "Irakli MTCHEDLIDZE",
+          "Luka NIORADZE",
+          "Giorgi KARTVELISHVILI",
+          "Martial ROLLAND",
+          "Skip JONGEJAN",
+          "Tim DE JONG",
+          "Matteo COUSTALAT",
+          "Benjamin HOUSTON",
+          "Kleo LABARBE",
+          "Jake STRACHAN",
+          "Angus STANIFORTH",
+          "Ofa-ki-muli MANUOFETOA",
+          "Benjamin O'DONNELL",
+          "Siméli Gordon YABAKI",
+          "Tedo ABZHANDADZE",
+          "Basa KHONELIDZE",
+          "Robert RODGERS",
+          "Stephan LE ROUX",
+          "Hugo HUURMAN",
+          "Boris HADINEGORO",
+          "Hugo BASTARD",
+          "Nathan AZAIS",
+          "Lasha TABIDZE"
+        ]
+      },
+      "away": {
+        "name": "Ангулем",
+        "badge": "SAXV",
+        "color": "#713743",
+        "players": [
+          "Sami ZOUHAIR",
+          "Mamoudou Alain MEITE",
+          "Yassin BOUTEMMANI",
+          "Leo MORAND BRUYAT",
+          "Enzo MORAND BRUYAT",
+          "Clement SENTUBERY",
+          "Hubert TEXIER",
+          "Samuel NOLLET",
+          "Baptiste ESCOFFRE",
+          "Benjamin BOTICA",
+          "Eoghan BARRETT",
+          "George TILSLEY",
+          "Bastien RASAL",
+          "Kaminieli RASAKU",
+          "Rémi BROSSET",
+          "Mathieu BONNOT",
+          "Georgy BALAKAREV",
+          "Richard Tamanui ARNOLD",
+          "Maxence LEMARDELET",
+          "Germain BURGAUD GRIMART",
+          "Timeo BARRET",
+          "Ledua MAU",
+          "Pone FAAMAUSILI"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04-nice-colomiers",
+      "start": "2026-12-04T21:30:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "13-й тур",
+      "status": "scheduled",
+      "venue": "Марсель Воло",
+      "city": "Ницца",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241309&hash=a03c01fe660ff03a&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "«Коломье» едет на Лазурный Берег с одиннадцатого места. У «Ниццы», тринадцатой после двенадцати туров, шанс сократить отставание в личной встрече. Русский комментарий.",
+      "officials": {
+        "referee": "Tual Trainini",
+        "assistants": "Benjamin Assie и Aurelien Laloo",
+        "tmo": "Frederic Chazal"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12109-nice-colomiers/compositions"
+        }
+      ],
+      "home": {
+        "name": "Ницца",
+        "badge": "NIS",
+        "color": "#603646",
+        "players": [
+          "Etienne FALGOUX",
+          "Clément MARTINEZ",
+          "Zinedine AOUAD",
+          "Joel KPOKU",
+          "Adrian MOTOC",
+          "Hanru SIRGEL",
+          "Enzo LABADIE",
+          "Iakopo PETELO MAPU",
+          "Guillaume ROUET",
+          "Owen WILLIAMS",
+          "Samuel BIELLE BIARREY",
+          "Bautista EZCURRA",
+          "Francis SAILI",
+          "Clément EGIZIANO",
+          "Boris GOUTARD",
+          "Leo CHAUVIN",
+          "Fabio GONZALEZ",
+          "Evan OLMSTEAD",
+          "Bastien BERENGUEL",
+          "Theo IDJELLIDAINE",
+          "Massimo ORTOLAN",
+          "Baptiste LAFOND",
+          "Beau FARRANCE"
+        ]
+      },
+      "away": {
+        "name": "Коломье",
+        "badge": "COLO",
+        "color": "#23569c",
+        "players": [
+          "Guillaume TARTAS",
+          "Theo LACHAUD",
+          "Robin BELLEMAND",
+          "Jean THOMAS",
+          "Steven Barry CUMMINS",
+          "Eliott MAUREL",
+          "Tuaina TUALIMA",
+          "Richard HARDWICK",
+          "Guillaume LAFFONT",
+          "Thibault DEBAES",
+          "Viliami 'amanaki Lelei He Lotu FINE",
+          "Lucas VIGNERES",
+          "Enzo SALLES",
+          "Vincent PINTO",
+          "Alexandre BORIE",
+          "Pablo DIMCHEFF",
+          "Elias EL ANSARI",
+          "Mathis GRANGIER",
+          "Kirill FRAINDT",
+          "Baptiste SERRANO",
+          "Natan CULINAT",
+          "Rayan HOUARI",
+          "Phillip KITE"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04-bath-bristol",
+      "start": "2026-12-04T22:45:00+03:00",
+      "international": false,
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "stage": "6-й тур",
+      "status": "scheduled",
+      "venue": "Рекриэйшн Граунд",
+      "city": "Бат",
+      "country": "GB",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241310&hash=3d78e77d64ba8b7f&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В дерби на «Рек» Финн Расселл начнёт под десятым номером у «Бата». «Бристоль» возвращает в стартовый состав Эллиса Генджа и Луи Рис-Заммита после выступлений за сборные. Оригинальный звук.",
+      "officials": {
+        "referee": "Karl Dickson",
+        "assistants": "Luke Pearce и James Clarke",
+        "tmo": "David Rose"
+      },
+      "sources": [
+        {
+          "label": "Составы — PREM Rugby",
+          "url": "https://premrugby.com/match-centre/294933/lineups"
+        },
+        {
+          "label": "Анонс и судьи — Bath Rugby",
+          "url": "https://www.bathrugby.com/content/match-preview-bath-rugby-v-bristol-bears-gp-r6"
+        },
+        {
+          "label": "Заявка гостей — Bristol Bears",
+          "url": "https://www.bristolbearsrugby.com/bristol-bears-men/team-news-bath-rugby-vs-bristol-bears-4/"
+        }
+      ],
+      "home": {
+        "name": "Бат",
+        "badge": "BAT",
+        "color": "#713743",
+        "players": [
+          "Beno Obano",
+          "Dan Frost",
+          "Archie Griffin",
+          "Will Jeanes",
+          "Charlie Ewels",
+          "Ted Hill",
+          "Miles Reid",
+          "Dan du Preez",
+          "Ben Spencer",
+          "Finn Russell",
+          "Henry Arundell",
+          "Max Ojomoh",
+          "Ollie Lawrence",
+          "Joe Cokanasiga",
+          "Ciaran Donoghue",
+          "Tom Dunn",
+          "Claudius Wheeler",
+          "Will Stuart",
+          "Ewan Richards",
+          "Sam Underhill",
+          "Bernard van der Linde",
+          "Cameron Redpath",
+          "Arthur Green"
+        ]
+      },
+      "away": {
+        "name": "Бристоль",
+        "badge": "BRI",
+        "color": "#23445a",
+        "players": [
+          "Ellis Genge",
+          "Gabriel Oghre",
+          "George Kloska",
+          "Pedro Rubiolo",
+          "Joe Batley",
+          "Steven Luatua",
+          "Fitz Harding",
+          "Luka Ivanishvili",
+          "Harry Randall",
+          "AJ MacGinty",
+          "Gabriel Ibitoye",
+          "James Williams",
+          "Benhard Janse van Rensburg",
+          "Louis Rees-Zammit",
+          "Tom Jordan",
+          "Harry Thacker",
+          "Jake Woolmore",
+          "Jimmy Halliwell",
+          "Josh Caulfield",
+          "Joe Owen",
+          "Kieran Marmion",
+          "Matias Moroni",
+          "Kalaveti Ravouvou"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-04-oyonnax-grenoble",
+      "start": "2026-12-04T23:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "13-й тур",
+      "status": "scheduled",
+      "venue": "Шарль Матон",
+      "city": "Ойонна",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241308&hash=2dca25dc38d7da03&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В Ойонна встретятся две команды из первой тройки. Хозяева подошли к туру лидерами с 47 очками, у «Гренобля» 39 и третье место. Оригинальный звук.",
+      "officials": {
+        "referee": "Jonathan Gasnier",
+        "assistants": "Damien Dauvissat и Abdjallil El Khaoulani",
+        "tmo": "Herve Lasausa Lespy Labaylette"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12110-oyonnax-grenoble/compositions"
+        }
+      ],
+      "home": {
+        "name": "Ойонна",
+        "badge": "OYO",
+        "color": "#23445a",
+        "players": [
+          "Charlie ABEL",
+          "Vano KARKADZE",
+          "Ali OZ",
+          "Koen BLOEMEN",
+          "Phoenix Damon BATTYE",
+          "Wandrille PICAULT",
+          "Cyriac GUILLY",
+          "Uzair CASSIEM",
+          "Vasil LOBZHANIDZE",
+          "Thomas VINCENT",
+          "Iñaki AYARZA",
+          "Francois JOLY",
+          "Thomas DARMON",
+          "Enzo REYBIER",
+          "Alex NEWSOME",
+          "Alifeleti Tu'ifua KAITU'U",
+          "Yannick ARROYO",
+          "Alban ROUSSEL",
+          "Hugo HERMET",
+          "Loic GODENER",
+          "Jules SOLINAS",
+          "Luka MATKAVA",
+          "Mohamed MEGHERBI"
+        ]
+      },
+      "away": {
+        "name": "Гренобль",
+        "badge": "FCG",
+        "color": "#214995",
+        "players": [
+          "Zack GAUTHIER",
+          "Bastien SOURY",
+          "Giorgi PERTAIA",
+          "Fergus LEE WARNER",
+          "Manuel LEINDEKAR VIRGINIO",
+          "Joshua John THOMPSON",
+          "Victor GUILLAUMOND",
+          "Steven DAVID",
+          "Max CLEMENT",
+          "Marc PALMIER",
+          "Aurélien CALLANDRET",
+          "Lalomilo LALOMILO",
+          "Edward Dratai SAWAILAU",
+          "Thomas ALARY",
+          "Hugo TROUILLOUD",
+          "Romain RUFFENACH",
+          "Sascha MISTRULLI",
+          "Brandon Julio Tiute NANSEN",
+          "Mathis BARET",
+          "Baptiste ABESCAT LEROY",
+          "Lucas BERTI",
+          "Gerswin MOUTON",
+          "Johannes JONKER"
+        ]
+      }
     }
   ]
 }
