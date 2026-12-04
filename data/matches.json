@@ -1,13 +1,24 @@
 {
   "version": 1,
-  "collapsedDays": [],
+  "collapsedDays": [
+    "2026-12-03"
+  ],
   "featured": [
     "2026-12-03-biarritz-provence",
     "2026-12-04-beziers-brive",
     "2026-12-04-aurillac-angouleme",
     "2026-12-04-nice-colomiers",
     "2026-12-04-bath-bristol",
-    "2026-12-04-oyonnax-grenoble"
+    "2026-12-04-oyonnax-grenoble",
+    "2026-12-05-cape-town-svns-day-1",
+    "2026-12-05-toulouse-racing-92",
+    "2026-12-05-harlequins-leicester",
+    "2026-12-05-montpellier-la-rochelle",
+    "2026-12-05-scarlets-connacht",
+    "2026-12-05-saracens-northampton",
+    "2026-12-05-glasgow-benetton",
+    "2026-12-05-zebre-munster",
+    "2026-12-05-pau-stade-francais"
   ],
   "matches": [
     {
@@ -5339,7 +5350,7 @@
       "competition": "Про Д2",
       "season": "2026/27",
       "stage": "13-й тур",
-      "status": "scheduled",
+      "status": "finished",
       "venue": "Парк-де-Спор д’Агилера",
       "city": "Биарриц",
       "country": "FR",
@@ -5855,6 +5866,853 @@
           "Johannes JONKER"
         ]
       }
+    },
+    {
+      "id": "2026-12-05-cape-town-svns-day-1",
+      "start": "2026-12-05T11:30:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241314&hash=4657768657b3b56f&hd=3",
+      "sessionTitle": "Регби-7 · Кейптаун",
+      "wideCard": true,
+      "competition": "Мировая серия по регби-7",
+      "stage": "Групповой этап · День 1",
+      "venue": "DHL Stadium",
+      "city": "Кейптаун",
+      "country": "ZA",
+      "introTitle": "Групповой этап в Кейптауне",
+      "intro": "День откроют женские сборные США и Канады. Вечером хозяева турнира встретятся с Испанией в заключительном матче мужской группы. Все 24 встречи — в одном эфире с оригинальным звуком.",
+      "scheduleBlocks": [
+        {
+          "label": "Первая серия матчей",
+          "games": [
+            {
+              "time": "11:30",
+              "teams": "США — Канада",
+              "category": "Женщины"
+            },
+            {
+              "time": "11:52",
+              "teams": "Япония — Франция",
+              "category": "Женщины"
+            },
+            {
+              "time": "12:14",
+              "teams": "Австралия — Фиджи",
+              "category": "Женщины"
+            },
+            {
+              "time": "12:36",
+              "teams": "Новая Зеландия — Испания",
+              "category": "Женщины"
+            },
+            {
+              "time": "13:08",
+              "teams": "Франция — США",
+              "category": "Мужчины"
+            },
+            {
+              "time": "13:30",
+              "teams": "Фиджи — Новая Зеландия",
+              "category": "Мужчины"
+            },
+            {
+              "time": "13:52",
+              "teams": "Аргентина — Испания",
+              "category": "Мужчины"
+            },
+            {
+              "time": "14:14",
+              "teams": "ЮАР — Австралия",
+              "category": "Мужчины"
+            }
+          ]
+        },
+        {
+          "label": "Вторая серия матчей",
+          "games": [
+            {
+              "time": "14:51",
+              "teams": "Франция — Канада",
+              "category": "Женщины"
+            },
+            {
+              "time": "15:13",
+              "teams": "Япония — США",
+              "category": "Женщины"
+            },
+            {
+              "time": "15:35",
+              "teams": "Испания — Фиджи",
+              "category": "Женщины"
+            },
+            {
+              "time": "15:57",
+              "teams": "Новая Зеландия — Австралия",
+              "category": "Женщины"
+            },
+            {
+              "time": "16:29",
+              "teams": "Новая Зеландия — США",
+              "category": "Мужчины"
+            },
+            {
+              "time": "16:51",
+              "teams": "Фиджи — Франция",
+              "category": "Мужчины"
+            },
+            {
+              "time": "17:13",
+              "teams": "Испания — Австралия",
+              "category": "Мужчины"
+            },
+            {
+              "time": "17:35",
+              "teams": "Аргентина — ЮАР",
+              "category": "Мужчины"
+            }
+          ]
+        },
+        {
+          "label": "Третья серия матчей",
+          "games": [
+            {
+              "time": "18:17",
+              "teams": "Япония — Канада",
+              "category": "Женщины"
+            },
+            {
+              "time": "18:39",
+              "teams": "США — Франция",
+              "category": "Женщины"
+            },
+            {
+              "time": "19:01",
+              "teams": "Новая Зеландия — Фиджи",
+              "category": "Женщины"
+            },
+            {
+              "time": "19:23",
+              "teams": "Австралия — Испания",
+              "category": "Женщины"
+            },
+            {
+              "time": "20:10",
+              "teams": "Фиджи — США",
+              "category": "Мужчины"
+            },
+            {
+              "time": "20:32",
+              "teams": "Франция — Новая Зеландия",
+              "category": "Мужчины"
+            },
+            {
+              "time": "20:54",
+              "teams": "Аргентина — Австралия",
+              "category": "Мужчины"
+            },
+            {
+              "time": "21:21",
+              "teams": "ЮАР — Испания",
+              "category": "Мужчины"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "HSBC SVNS — Кейптаун",
+          "url": "https://www.svns.com/en/events/cape-town"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-toulouse-racing-92",
+      "start": "2026-12-05T16:30:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241315&hash=4dd2153fac748de8&hd=3",
+      "international": false,
+      "competition": "Top 14",
+      "stage": "11-й тур",
+      "country": "FR",
+      "city": "Тулуза",
+      "venue": "Эрнест Валлон",
+      "introTitle": "Перед матчем",
+      "intro": "Тома Рамос начнёт под десятым номером у «Тулузы». Его соперником на позиции открывающего станет Антуан Жибер. Оригинальный звук.",
+      "home": {
+        "name": "Тулуза",
+        "badge": "ST",
+        "color": "#b52132",
+        "players": [
+          "Benjamin BERTRAND",
+          "Thomas LACOMBRE",
+          "Joel MERKLER PEREZ",
+          "Efrain ELIAS",
+          "Joshua BRENNAN",
+          "Jack WILLIS",
+          "Anthony JELONCH",
+          "Alexandre ROUMAT",
+          "Paul GRAOU",
+          "Thomas RAMOS",
+          "Mathis GIL",
+          "Pierre-louis BARASSI",
+          "Lukas AMATI",
+          "Celian POUZELGUES",
+          "Matthis LEBEL",
+          "Paul MALLEZ",
+          "Cyril BAILLE",
+          "Romeo BONNARD MARTIN",
+          "Mathis CASTRO FERREIRA",
+          "Theo NTAMACK MUYENGA",
+          "Nathan LLAVERIA",
+          "Jeremy NEMOR",
+          "Georges Henri COLOMBE REAZEL"
+        ]
+      },
+      "away": {
+        "name": "Расинг 92",
+        "badge": "R92",
+        "color": "#31546c",
+        "players": [
+          "Gia KHARAISHVILI",
+          "Benjamin BOUDOU",
+          "Daniel TUPOU",
+          "Jonathan HILL",
+          "Romain TAOFIFENUA",
+          "Serupepeli URU",
+          "Maxime BAUDONNE",
+          "Jordan JOSEPH",
+          "Maxime MACHENAUD",
+          "Antoine GIBERT",
+          "Arthur ROCHE",
+          "Joseph MANU",
+          "Josua TUISOVA",
+          "Selesitino RAVUTAUMADA",
+          "Max SPRING",
+          "Janick TARRIT",
+          "Edouard JABEA NJOCKE",
+          "Thomas LAINAULT",
+          "Nicolas MARTINS",
+          "Lekima Vuda TAGITAGIVALU",
+          "Ugo SEUNES",
+          "Vladi ASHVETIA",
+          "Demba BAMBA"
+        ]
+      },
+      "officials": {
+        "referee": "Pierre Brousset",
+        "assistants": "Benoit Albert Bonnafous и Thomas Charabas",
+        "tmo": "Julien Castaignede"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11895-toulouse-racing-92/compositions"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-harlequins-leicester",
+      "start": "2026-12-05T18:05:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241316&hash=5d337fe00b65d559&hd=3",
+      "international": false,
+      "competition": "Премьершип",
+      "stage": "6-й тур",
+      "country": "GB",
+      "city": "Лондон",
+      "venue": "Туикенем Ступ",
+      "introTitle": "Перед матчем",
+      "intro": "«Лестер» приезжает в Лондон лидером после пяти туров. У «Арлекинс» в первой линии с первых минут сыграет Фин Бакстер. Оригинальный звук.",
+      "home": {
+        "name": "Арлекинс",
+        "badge": "HAR",
+        "color": "#236b66",
+        "players": [
+          "Fin Baxter",
+          "Jack Walker",
+          "Titi Lamositele",
+          "James Dun",
+          "Kieran Treadwell",
+          "Jack Kenningham",
+          "Seb Driscoll",
+          "Lucas Schmid",
+          "Will Porter",
+          "Marcus Smith",
+          "Cadan Murley",
+          "Bryn Bradley",
+          "Luke Northmore",
+          "Nick David",
+          "George Furbank",
+          "Sam Riley",
+          "Will Hobson",
+          "Ollie Streeter",
+          "Harry Browne",
+          "Elliot Williams",
+          "Will Evans",
+          "Lucas Friday",
+          "Oscar Beard"
+        ]
+      },
+      "away": {
+        "name": "Лестер",
+        "badge": "LEI",
+        "color": "#176548",
+        "players": [
+          "Archie van der Flier",
+          "Jamie Blamire",
+          "Joe Heyes",
+          "Cameron Henderson",
+          "Ollie Chessum",
+          "Aaron Wainwright",
+          "Tommy Reffell",
+          "Olly Cracknell",
+          "Jack van Poortvliet",
+          "Billy Searle",
+          "Ollie Hassell-Collins",
+          "Orlando Bailey",
+          "Solomone Kata",
+          "Adam Radwan",
+          "Freddie Steward",
+          "Sam Moli",
+          "Tareq Haffar",
+          "Will Hurd",
+          "Elliott Stooke",
+          "Samuel Williams",
+          "Tom Whiteley",
+          "Will Wand",
+          "Gabriel Hamer-Webb"
+        ]
+      },
+      "officials": {
+        "referee": "Matthew Carley",
+        "assistants": "Hamish Grant и Greg MacDonald",
+        "tmo": "David Rose"
+      },
+      "sources": [
+        {
+          "label": "PREM Rugby",
+          "url": "https://premrugby.com/match-centre/294936/lineups"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-montpellier-la-rochelle",
+      "start": "2026-12-05T18:35:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241317&hash=49ee3453f325fcc7&hd=3",
+      "international": false,
+      "competition": "Top 14",
+      "stage": "11-й тур",
+      "country": "FR",
+      "city": "Монпелье",
+      "venue": "Септео",
+      "introTitle": "Перед матчем",
+      "intro": "На поле «Монпелье» встретятся два шотландских открывающих. У хозяев под десятым номером выйдет Адам Хейстингс, у гостей — Бен Хили. Оригинальный звук.",
+      "home": {
+        "name": "Монпелье",
+        "badge": "MHR",
+        "color": "#25465a",
+        "players": [
+          "Reda WARDI",
+          "Christopher TOLOFUA",
+          "Mohamed HAOUAS",
+          "Florian VERHAEGHE",
+          "Tyler DUGUID",
+          "Yacouba CAMARA",
+          "Lenni NOUCHI",
+          "Viliami VUNIPOLA",
+          "Alexis BERNADET",
+          "Adam HASTINGS",
+          "Maël MOUSTIN",
+          "Justo PICCARDO",
+          "Auguste CADOT",
+          "Dimitri DELIBES",
+          "Tom BANKS",
+          "Lyam AKRAB",
+          "Luca TABAROT",
+          "Luka JAPARIDZE",
+          "Ruben VAN HEERDEN",
+          "Raphaël AUDEBERT",
+          "Sebastien BEZY",
+          "Arthur VINCENT",
+          "Stuart HOGG"
+        ]
+      },
+      "away": {
+        "name": "Ла-Рошель",
+        "badge": "SR",
+        "color": "#cba72c",
+        "players": [
+          "Nathan FRAISSENON",
+          "Pierre BOURGARIT",
+          "Sione AHIO",
+          "Thomas ADELAIDE",
+          "Watisoni WAQANISARAVI",
+          "Andy TIMO",
+          "Théo MAC FARLAND",
+          "Samuel TUIFUA",
+          "Valentin BOUJU",
+          "Ben HEALY",
+          "Avakuki NIUSALELEKITOGA",
+          "George MOALA",
+          "David KRIEL",
+          "Jules FAVRE",
+          "Sacha ELISSALDE",
+          "Quentin LESPIAUCQ",
+          "Louis Keziah PENVERNE",
+          "Charles KANTE SAMBA",
+          "Levani Botia VEIVUKE",
+          "Matthias HADDAD",
+          "Diego JURD",
+          "Simeli DAUNIVUCU",
+          "Zak PRICE"
+        ]
+      },
+      "officials": {
+        "referee": "Benoit Rousselet",
+        "assistants": "Ludovic Carrillo и Pierre Olivier Julien",
+        "tmo": "Tual Trainini"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11892-montpellier-la-rochelle/compositions"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-scarlets-connacht",
+      "start": "2026-12-05T20:15:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241318&hash=61f10bfb94b2f6d2&hd=3",
+      "international": false,
+      "competition": "URC",
+      "stage": "6-й тур",
+      "country": "GB",
+      "city": "Лланелли",
+      "venue": "Парк-и-Скарлетс",
+      "introTitle": "Перед матчем",
+      "intro": "У «Коннахта» Банди Аки начнёт в центре поля, а капитан Киан Прендергаст выйдет на фланге третьей линии. Хозяев выведет Джош Маклауд. Оригинальный звук.",
+      "home": {
+        "name": "Скарлетс",
+        "badge": "SCA",
+        "color": "#31546c",
+        "players": [
+          "Kemsley Mathias",
+          "John McKee",
+          "Henry Thomas",
+          "Tom Allen",
+          "Alex Groves",
+          "Taine Plumtree",
+          "Josh Macleod (c)",
+          "Fletcher Anderson",
+          "Dane Blacker",
+          "Sam Costelow",
+          "Macs Page",
+          "Eddie James",
+          "Joe Roberts",
+          "Ellis Mee",
+          "Ioan Nicholas",
+          "Ryan Elias",
+          "Sam O’Connor",
+          "Gabe Hawley",
+          "Harvey Cuckson",
+          "Osian Williams",
+          "Gareth Davies",
+          "Joe Hawkins",
+          "Johnny Williams"
+        ]
+      },
+      "away": {
+        "name": "Коннахт",
+        "badge": "CON",
+        "color": "#31546c",
+        "players": [
+          "Francois van Wyk",
+          "Eoin de Buitléar",
+          "Finlay Bealham",
+          "Josh Murphy",
+          "Niall Murray",
+          "Cian Prendergast (c)",
+          "Will Connors",
+          "Shamus Hurley-Langton",
+          "Colm Reilly",
+          "Sean Naughton",
+          "Finn Treacy",
+          "Bundee Aki",
+          "Cathal Forde",
+          "Shane Jennings",
+          "Sam Gilbert",
+          "Dave Heffernan",
+          "Billy Bohan",
+          "Sam Illo",
+          "Darragh Murray",
+          "Paul Boyle",
+          "Ben Murphy",
+          "Josh Ioane",
+          "John Devine"
+        ]
+      },
+      "officials": {
+        "referee": "Federico Vedovelli",
+        "assistants": "Ben Connor и Amber Stamp-Dunstan",
+        "tmo": "Stefano Roscini"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада — Planet Rugby",
+          "url": "https://www.planetrugby.com/news/urc-2026-27-round-six-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-saracens-northampton",
+      "start": "2026-12-05T20:30:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241319&hash=1ce5ab04b7c6dcf0&hd=3",
+      "international": false,
+      "competition": "Премьершип",
+      "stage": "6-й тур",
+      "country": "GB",
+      "city": "Лондон",
+      "venue": "СтоунЭкс",
+      "introTitle": "Перед матчем",
+      "intro": "Перед шестым туром у соперников по 16 очков. «Нортхэмптон» опережает «Сарацинс» по разнице игровых очков, а теперь сыграет на их поле. Оригинальный звук.",
+      "home": {
+        "name": "Сарацинс",
+        "badge": "SAR",
+        "color": "#af253b",
+        "players": [
+          "Phil Brantingham",
+          "Jamie George",
+          "Marcus Street",
+          "George Martin",
+          "Hugh Tizard",
+          "Maro Itoje",
+          "Ben Earl",
+          "Alfie Barbeary",
+          "Charlie Bracken",
+          "Owen Farrell",
+          "Rotimi Segun",
+          "Sione Vaenuku",
+          "Nick Tompkins",
+          "Noah Caluori",
+          "Elliot Daly",
+          "Theo Dan",
+          "Alex O'Driscoll",
+          "Alec Clarey",
+          "Nick Isiekwe",
+          "Nathan Michelow",
+          "Andy Onyeama-Christie",
+          "Tomos Williams",
+          "Max Malins"
+        ]
+      },
+      "away": {
+        "name": "Нортхэмптон",
+        "badge": "NOR",
+        "color": "#257550",
+        "players": [
+          "Emmanuel Iyogun",
+          "Curtis Langdon",
+          "Luke Green",
+          "Tom Lockett",
+          "Ed Prowse",
+          "Josh Kemeny",
+          "Henry Pollock",
+          "Callum Chick",
+          "Archie McParland",
+          "Anthony Belleau",
+          "George Hendy",
+          "Fraser Dingwall",
+          "Tommy Freeman",
+          "Ollie Sleightholme",
+          "James Pater",
+          "Robbie Smith",
+          "Ollie Scola",
+          "Ion Neculai",
+          "JJ van der Mescht",
+          "Tom Pearson",
+          "Jonny Weimann",
+          "Rory Hutchinson",
+          "Edoardo Todaro"
+        ]
+      },
+      "officials": {
+        "referee": "Anthony Woodthorpe",
+        "assistants": "Jamie Parr и Neil Chivers",
+        "tmo": "Daniel Jones"
+      },
+      "sources": [
+        {
+          "label": "PREM Rugby",
+          "url": "https://premrugby.com/match-centre/294934/lineups"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-glasgow-benetton",
+      "start": "2026-12-05T22:45:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241320&hash=57acca19af126800&hd=3",
+      "international": false,
+      "competition": "URC",
+      "stage": "6-й тур",
+      "country": "GB",
+      "city": "Глазго",
+      "venue": "Скотстаун",
+      "introTitle": "Перед матчем",
+      "intro": "«Глазго» доверил капитанскую повязку центру Стаффорду Макдауэллу. У гостей из Тревизо капитаном назначен фланкер Себастьян Негри. Оригинальный звук.",
+      "home": {
+        "name": "Глазго",
+        "badge": "GLA",
+        "color": "#387eab",
+        "players": [
+          "Patrick Schickerling",
+          "Jack Singleton",
+          "Murphy Walker",
+          "Ally Miller",
+          "Jare Oguntibeju",
+          "Euan Ferrie",
+          "Macenzzie Duncan",
+          "Ruwald van der Merwe",
+          "Callum Reidy",
+          "Dan Lancaster",
+          "Fergus Watson",
+          "Stafford McDowall (c)",
+          "Ollie Smith",
+          "Kyle Rowe",
+          "Josh McKay",
+          "Ottavio Tuipulotu",
+          "Leon Lyons",
+          "Sam Talakai",
+          "Dylan Cockburn",
+          "Angus Fraser",
+          "Jack Oliver",
+          "Johnny Ventisei",
+          "Kerr Johnston"
+        ]
+      },
+      "away": {
+        "name": "Бенеттон",
+        "badge": "BEN",
+        "color": "#31546c",
+        "players": [
+          "Ivan Nemer",
+          "Valerio Pelli",
+          "Marcos Gallorini",
+          "Mattia Midena",
+          "Piero Gritti",
+          "Isaia Walker-Leawere",
+          "Sebastian Negri (c)",
+          "Onisi Ratave",
+          "Andy Uren",
+          "Jacob Umaga",
+          "Federico Zanandrea",
+          "Tomas Medina",
+          "Matt Proctor",
+          "Louis Lynagh",
+          "Matt Gallagher",
+          "Ettore Dinarte",
+          "Matias Medrano",
+          "Tiziano Pasquali",
+          "Jadin Kingi",
+          "Alessandro Izekor",
+          "Louis Werchon",
+          "Jean Smith",
+          "Lorenzo Pani"
+        ]
+      },
+      "officials": {
+        "referee": "Robbie Jenkinson",
+        "assistants": "Rob McDowell и Michael Todd",
+        "tmo": "Mark Patton"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада — Planet Rugby",
+          "url": "https://www.planetrugby.com/news/urc-2026-27-round-six-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-zebre-munster",
+      "start": "2026-12-05T22:45:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241321&hash=3bf81b60d441ece2&hd=3",
+      "international": false,
+      "competition": "URC",
+      "stage": "6-й тур",
+      "country": "IT",
+      "city": "Парма",
+      "venue": "Серджо Ланфранки",
+      "introTitle": "Перед матчем",
+      "intro": "В Парме обе команды выведут на поле полузащитники схватки: Алессандро Фуско у «Зебре» и Крейг Кейси у «Манстера». Оригинальный звук.",
+      "home": {
+        "name": "Зебре",
+        "badge": "ZEB",
+        "color": "#31546c",
+        "players": [
+          "Muhamed Hasa",
+          "Francisco Minervino",
+          "Juan Pitinari",
+          "Matteo Canali",
+          "Alex Mattioli",
+          "Bautista Stavile",
+          "Samuele Locatelli",
+          "Davide Ruggeri",
+          "Alessandro Fusco (c)",
+          "Giacomo Da Re",
+          "Simone Gesi",
+          "Damiano Mazza",
+          "Zane Bester",
+          "Jacopo Trulla",
+          "Giovanni Montemauri",
+          "Giampietro Ribaldi",
+          "Federico Pisani",
+          "Octavio Barbatti",
+          "Leonard Krumov",
+          "David Odiase",
+          "Thomas Dominguez",
+          "Riccardo Casarin",
+          "Mirko Belloni"
+        ]
+      },
+      "away": {
+        "name": "Манстер",
+        "badge": "MUN",
+        "color": "#b32135",
+        "players": [
+          "Jeremy Loughman",
+          "Lee Barron",
+          "Jack Aungier",
+          "Edwin Edogbo",
+          "Fineen Wycherley",
+          "Jack O’Donoghue",
+          "Alex Kendellen",
+          "Gavin Coombes",
+          "Craig Casey (c)",
+          "Charlie O’Shea",
+          "Shane Daly",
+          "Alex Nankivell",
+          "Seán O’Brien",
+          "Diarmuid Kilgallen",
+          "Ben O’Connor",
+          "Diarmuid Barron",
+          "Josh Wycherley",
+          "Michael Ala’alatoa",
+          "Tom Ahern",
+          "Brian Gleeson",
+          "Ben O’Donovan",
+          "JJ Hanrahan",
+          "Dan Kelly"
+        ]
+      },
+      "officials": {
+        "referee": "Mike Adamson",
+        "assistants": "Andrea Piardi и Alberto Favaro",
+        "tmo": "Finlay Brown"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада — Planet Rugby",
+          "url": "https://www.planetrugby.com/news/urc-2026-27-round-six-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-pau-stade-francais",
+      "start": "2026-12-05T23:00:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241322&hash=17eae205f2a9f268&hd=3",
+      "international": false,
+      "competition": "Top 14",
+      "stage": "11-й тур",
+      "country": "FR",
+      "city": "По",
+      "venue": "Стад дю Амо",
+      "introTitle": "Перед матчем",
+      "intro": "Вечернюю программу во Франции закроет встреча в По. Джо Симмондс выйдет у хозяев под десятым номером, у парижан игру начнёт Луи Фурсан-Бурдетт. Оригинальный звук.",
+      "home": {
+        "name": "По",
+        "badge": "PAU",
+        "color": "#286746",
+        "players": [
+          "Hugo PARROU",
+          "Juliàn Sixto MONTOYA",
+          "Thomas LACLAYAT",
+          "Hugo AURADOU",
+          "Baptiste PESENTI",
+          "Beka GORGADZE",
+          "Clement PAUL",
+          "Facundo ISA",
+          "Thibault DAUBAGNA",
+          "Joe SIMMONDS",
+          "Rodrigo DE BIVAR WEINHOLTZ CARDOSO MARTA",
+          "Tumua MANU",
+          "Emilien GAILLETON",
+          "Clément LAPORTE",
+          "Axel DESPERES RIGOU",
+          "Youri DELHOMMEL",
+          "Joseph ADAM",
+          "Thomas JOLMES",
+          "Bastien VERGNES TAILLEFER",
+          "Santiago GRONDONA",
+          "Thomas SOUVERBIE",
+          "Jack MADDOCKS",
+          "Guram PAPIDZE"
+        ]
+      },
+      "away": {
+        "name": "Стад Франсе",
+        "badge": "SFP",
+        "color": "#31546c",
+        "players": [
+          "Sergo ABRAMISHVILI",
+          "Thomas Tohi Kakai Francis MAKA",
+          "Moses Eneliko ALO EMILE",
+          "Paul GABRILLAGUES",
+          "Fabrice METZ",
+          "Tanginoa Palu HALAIFONUA",
+          "Ryan CHAPUIS",
+          "Juan Martin SCELZO",
+          "Thibaut Robert MOTASSI DIBONGUE",
+          "Louis FOURSANS BOURDETTE",
+          "Lester ETIEN",
+          "Tani VILI",
+          "Alivereti Uqueqe DUGUIVALU",
+          "Peniasi DAKUWAQA",
+          "Léo MONIN",
+          "Alvaro GARCIA ALBO",
+          "Thomas BUE",
+          "Setareki TURAGACOKE",
+          "Romain BRIATTE",
+          "Paul ABADIE",
+          "Jérémy Charles WARD",
+          "Samuel EZEALA",
+          "Paul ALO EMILE"
+        ]
+      },
+      "officials": {
+        "referee": "Evan Urruzmendi",
+        "assistants": "Cyrille Boulay и Pierre Bru",
+        "tmo": "Eric Gauzins"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11893-pau-paris/compositions"
+        }
+      ]
     }
   ]
 }
