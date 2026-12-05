@@ -6848,13 +6848,61 @@
         "name": "Сейл Шаркс",
         "badge": "SAL",
         "color": "#183654",
-        "players": []
+        "players": [
+          "Nicky Smith",
+          "Luke Cowan-Dickie",
+          "Asher Opoku-Fordjour",
+          "Ernst van Rhyn (капитан)",
+          "Ben Bamber",
+          "Christ Tshiunza",
+          "Ben Curry",
+          "Jacques Vermeulen",
+          "Xavier Roe",
+          "George Ford",
+          "Tom O’Flaherty",
+          "Alex Lozowski",
+          "Joe Marchant",
+          "Tom Roebuck",
+          "Joe Carpenter",
+          "Nathan Jibulu",
+          "Bevan Rodd",
+          "Cebo Dlamini",
+          "JJ Scheepers",
+          "Sam Dugdale",
+          "Dom Hanson",
+          "Marius Louw",
+          "Elia Canakaivata"
+        ]
       },
       "away": {
         "name": "Эксетер",
         "badge": "EXE",
         "color": "#35424b",
-        "players": []
+        "players": [
+          "Nika Abuladze",
+          "Jack Yeandle",
+          "Josh Iosefa-Scott",
+          "Dafydd Jenkins (капитан)",
+          "Andrea Zambonin",
+          "Tom Hooper",
+          "Ethan Roots",
+          "Greg Fisilau",
+          "Sam Wolstenholme",
+          "Harvey Skinner",
+          "Charlie Poynton",
+          "Zack Wimbush",
+          "Ollie Batson",
+          "Olly Woodburn",
+          "Will Haydon-Wood",
+          "Joseph Dweba",
+          "Ethan Burger",
+          "Bachuki Tchumbadze",
+          "Harry Wilson",
+          "Kane James",
+          "Jake Murray",
+          "Nick Lilley",
+          "Paul Brown-Bampoe"
+        ]
       },
       "international": false,
       "competition": "Премьершип",
@@ -6863,7 +6911,16 @@
       "venue": "Сейлфорд Коммьюнити Стэдиум",
       "country": "GB",
       "officials": {},
-      "sources": [],
+      "sources": [
+        {
+          "label": "Заявка «Сейл Шаркс»",
+          "url": "https://www.salesharks.com/2026/12/04/team-news-sale-sharks-men-v-exeter-chiefs/"
+        },
+        {
+          "label": "Заявка «Эксетера»",
+          "url": "https://www.exeterchiefs.co.uk/news/team-news-second-block-of-prem-begins-in-manchester-for-chiefs"
+        }
+      ],
       "introTitle": "Перед матчем",
       "intro": "«Сейл Шаркс» принимает «Эксетер». Начало в 18:00 по Москве. Оригинальный звук."
     },
@@ -6877,13 +6934,61 @@
         "name": "Тулон",
         "badge": "RCT",
         "color": "#a62129",
-        "players": []
+        "players": [
+          "Léo Ametlla",
+          "Pierre Damond",
+          "Beka Gigashvili",
+          "Swan Rebbadj",
+          "Mikheili Shioshvili",
+          "Esteban Abadie",
+          "Charles Ollivon",
+          "Zach Mercer",
+          "Baptiste Serin",
+          "Mateo Garcia",
+          "Rayan Rebbadj",
+          "Oliver Cowie",
+          "Gaël Fickou (капитан)",
+          "Gaël Dréan",
+          "Melvyn Jaminet",
+          "Teddy Baubigny",
+          "Rabah Slimani",
+          "Corentin Mézou",
+          "Matthias Halagahu",
+          "Joé Quere-Karaba",
+          "Mathis Ferté",
+          "Jérémy Sinzelle",
+          "Kyle Sinckler"
+        ]
       },
       "away": {
         "name": "Бордо",
         "badge": "UBB",
         "color": "#671936",
-        "players": []
+        "players": [
+          "Matis Perchaud",
+          "Connor Sa",
+          "Carlu Johan Sadie",
+          "Boris Palu",
+          "Cyril Cazeaux",
+          "Pierre Bochaton",
+          "Elyjah Ibsaiene",
+          "Temo Matiu",
+          "Arthur Retière",
+          "Louis Favrau",
+          "Damian Penaud",
+          "Daniel Du Plessis",
+          "Nicolas Depoortere (капитан)",
+          "Pablo Uberti",
+          "Xan Mousques",
+          "Christian Everitt",
+          "Jefferson Poirot",
+          "Lasha Pkhakadze",
+          "Alexander Moon",
+          "Thomas Willis",
+          "Valentin Hutteau",
+          "Romain Gardrat",
+          "Félix Duguay"
+        ]
       },
       "international": false,
       "competition": "Top 14",
@@ -6892,7 +6997,16 @@
       "venue": "Стад Майоль",
       "country": "FR",
       "officials": {},
-      "sources": [],
+      "sources": [
+        {
+          "label": "Составы обеих команд",
+          "url": "https://vibrez-rugby.com/toulon-bordeaux-begles-les-compositions-3/"
+        },
+        {
+          "label": "Заявка «Бордо»",
+          "url": "https://www.ubbrugby.com/actualites/10658-la-compo-pour-le-deplacement-a-toulon.html"
+        }
+      ],
       "introTitle": "Перед матчем",
       "intro": "«Тулон» принимает «Бордо». Начало в 23:05 по Москве. Оригинальный звук."
     }
