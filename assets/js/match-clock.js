@@ -5,17 +5,32 @@
   const target = Date.parse(start), label = document.getElementById('countdownLabel');
   const values = document.getElementById('countdownValues');
   const wrap = document.getElementById('matchCountdown');
-  const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'}).format(new Date());
-  const activeDays = document.querySelectorAll('details[open][data-match-day]');
-  if (activeDays.length > 1 && matchMedia('(max-width:900px)').matches) {
-    activeDays.forEach(group => {
-      group.open = group.dataset.matchDay === today || !!group.querySelector('[aria-current="page"]');
+  const calendar = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Moscow'});
+  let displayedDay;
+  function refreshDays(today) {
+    if (displayedDay === today) return;
+    displayedDay = today;
+    document.querySelectorAll('details[data-match-day]').forEach(group => {
+      if (group.dataset.matchDay <= today) group.open = group.dataset.matchDay === today;
     });
   }
-  if (!label) return;
-  const statusText = label.textContent;
+  const streamTime = document.querySelector('.stream-time');
+  const statusText = label?.textContent;
+  const matchDay = calendar.format(new Date(target));
   function tick() {
-    const left = target-Date.now();
+    const now = Date.now();
+    const today = calendar.format(new Date(now));
+    refreshDays(today);
+    const left = target - now;
+    // Allow late kick-offs to run past midnight before retiring yesterday's fixture.
+    if (status === 'scheduled' && matchDay < today && left <= -3 * 3600000) {
+      if (streamTime) streamTime.textContent = 'Матч завершён';
+      if (label) label.textContent = 'Матч завершён';
+      if (values) values.hidden = true;
+      if (wrap) wrap.dataset.state = 'finished';
+      return;
+    }
+    if (!label || !wrap || !values) return;
     if (status !== 'scheduled' || left<=0) {
       values.hidden=true;
       wrap.dataset.state=status === 'scheduled' ? 'started' : status;
@@ -26,8 +41,11 @@
     const parts=[Math.floor(left/86400000),Math.floor(left/3600000)%24,Math.floor(left/60000)%60,Math.floor(left/1000)%60];
     ['Days','Hours','Minutes','Seconds'].forEach((key,i)=>document.getElementById('match'+key).textContent=String(parts[i]).padStart(2,'0'));
   }
-  tick();
-  if (!values.hidden) { const timer=setInterval(()=>{tick();if(values.hidden)clearInterval(timer);},1000); }
+  function update() {
+    tick();
+    setTimeout(update, values && !values.hidden ? 1000 : 60000);
+  }
+  update();
 })();
 
 (() => {
