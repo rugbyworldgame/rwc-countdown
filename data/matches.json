@@ -1,7 +1,9 @@
 {
   "version": 1,
   "collapsedDays": [
-    "2026-12-03"
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
   ],
   "featured": [
     "2026-12-03-biarritz-provence",
@@ -18,7 +20,10 @@
     "2026-12-05-saracens-northampton",
     "2026-12-05-glasgow-benetton",
     "2026-12-05-zebre-munster",
-    "2026-12-05-pau-stade-francais"
+    "2026-12-05-pau-stade-francais",
+    "2026-12-06-cape-town-svns-day-2",
+    "2026-12-06-sale-exeter",
+    "2026-12-06-toulon-bordeaux"
   ],
   "matches": [
     {
@@ -6713,6 +6718,86 @@
           "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11893-pau-paris/compositions"
         }
       ]
+    },
+    {
+      "id": "2026-12-06-cape-town-svns-day-2",
+      "start": "2026-12-06T11:30:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241323&hash=676a6bb2aef1d0bb&hd=3",
+      "sessionTitle": "Регби-7 · Кейптаун",
+      "wideCard": true,
+      "competition": "Мировая серия по регби-7",
+      "stage": "Плей-офф · День 2",
+      "venue": "DHL Stadium",
+      "city": "Кейптаун",
+      "country": "ZA",
+      "introTitle": "Плей-офф в Кейптауне",
+      "intro": "Второй день этапа Мировой серии по регби-7. Женские и мужские матчи плей-офф в одном эфире с оригинальным звуком.",
+      "sources": [
+        {
+          "label": "HSBC SVNS",
+          "url": "https://www.svns.com/en/events/cape-town"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-sale-exeter",
+      "start": "2026-12-06T18:00:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241324&hash=3b6044288c8ce032&hd=3",
+      "home": {
+        "name": "Сейл Шаркс",
+        "badge": "SAL",
+        "color": "#183654",
+        "players": []
+      },
+      "away": {
+        "name": "Эксетер",
+        "badge": "EXE",
+        "color": "#35424b",
+        "players": []
+      },
+      "international": false,
+      "competition": "Премьершип",
+      "stage": "Регулярный чемпионат",
+      "city": "Солфорд",
+      "venue": "Сейлфорд Коммьюнити Стэдиум",
+      "country": "GB",
+      "officials": {},
+      "sources": [],
+      "introTitle": "Перед матчем",
+      "intro": "«Сейл Шаркс» принимает «Эксетер». Начало в 18:00 по Москве. Оригинальный звук."
+    },
+    {
+      "id": "2026-12-06-toulon-bordeaux",
+      "start": "2026-12-06T23:05:00+03:00",
+      "status": "scheduled",
+      "season": "2026/27",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241325&hash=cfebd39611d8127f&hd=3",
+      "home": {
+        "name": "Тулон",
+        "badge": "RCT",
+        "color": "#a62129",
+        "players": []
+      },
+      "away": {
+        "name": "Бордо",
+        "badge": "UBB",
+        "color": "#671936",
+        "players": []
+      },
+      "international": false,
+      "competition": "Top 14",
+      "stage": "11-й тур",
+      "city": "Тулон",
+      "venue": "Стад Майоль",
+      "country": "FR",
+      "officials": {},
+      "sources": [],
+      "introTitle": "Перед матчем",
+      "intro": "«Тулон» принимает «Бордо». Начало в 23:05 по Москве. Оригинальный звук."
     }
   ]
 }
