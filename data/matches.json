@@ -6910,7 +6910,11 @@
       "city": "Солфорд",
       "venue": "Сейлфорд Коммьюнити Стэдиум",
       "country": "GB",
-      "officials": {},
+      "officials": {
+        "referee": "Ian Tempest",
+        "assistants": "Henry Pearson и Mike Hudson",
+        "tmo": "Peter Allan"
+      },
       "sources": [
         {
           "label": "Заявка «Сейл Шаркс»",
@@ -6919,6 +6923,10 @@
         {
           "label": "Заявка «Эксетера»",
           "url": "https://www.exeterchiefs.co.uk/news/team-news-second-block-of-prem-begins-in-manchester-for-chiefs"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://rugbyreferee.net/2026/12/03/3-6-december-referee-ar-tmo-appointments/"
         }
       ],
       "introTitle": "Перед матчем",
@@ -6996,7 +7004,11 @@
       "city": "Тулон",
       "venue": "Стад Майоль",
       "country": "FR",
-      "officials": {},
+      "officials": {
+        "referee": "Julien Caulier",
+        "assistants": "Thomas Chereque и Vivien Praderie",
+        "tmo": "Christophe Berdos"
+      },
       "sources": [
         {
           "label": "Составы обеих команд",
@@ -7005,6 +7017,10 @@
         {
           "label": "Заявка «Бордо»",
           "url": "https://www.ubbrugby.com/actualites/10658-la-compo-pour-le-deplacement-a-toulon.html"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11894-toulon-bordeaux-begles/compositions"
         }
       ],
       "introTitle": "Перед матчем",
