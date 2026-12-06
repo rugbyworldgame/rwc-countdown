@@ -6,15 +6,15 @@ const unsorted=[...matches].reverse();
 assert.equal(choose(unsorted,Date.parse('2026-10-24T00:00:00+03:00')).id,0);
 for (const m of matches) {
   const start=Date.parse(m.start);
-  assert.equal(choose(unsorted,start-1).id,Math.max(0,m.id-1));
+  assert.equal(choose(unsorted,start-1).id,[0,0,2,2][m.id]);
   assert.equal(choose(unsorted,start).id,m.id);
   assert.equal(choose(unsorted,start+1).id,m.id);
 }
 assert.equal(choose(matches,Date.parse('2026-12-01T00:00:00Z')).id,3);
 assert.equal(choose([{...matches[0],status:'live'},...matches.slice(1)],Date.parse(matches[2].start)).id,2);
 assert.equal(choose(matches.map(m=>({...m,status:'finished'})),Date.parse(matches[3].start)).id,3);
-// A long gap must not select the future fixture prematurely.
-assert.equal(choose([matches[0],matches[3]],Date.parse('2026-10-24T21:59:59+03:00')).id,0);
+// A long gap must select the next fixture.
+assert.equal(choose([matches[0],matches[3]],Date.parse('2026-10-24T21:59:59+03:00')).id,3);
 assert.deepEqual(unsorted,[...matches].reverse()); // no reordering of caller data
 assert.equal(choose([matches[0]],0).id,0);
 assert.equal(choose([],0),undefined);
@@ -29,7 +29,7 @@ const weekend=[
 ];
 for(const [at,id] of [
  ['2026-10-30T20:59:59Z','friday'],
- ['2026-10-30T21:00:00Z','saturday-first'],
+ ['2026-10-30T21:00:00Z','friday'],
  ['2026-10-31T14:30:00+03:00','saturday-first'],
  ['2026-10-31T15:45:00+03:00','saturday-first'],
  ['2026-10-31T17:59:59+03:00','saturday-first'],

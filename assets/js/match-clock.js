@@ -1,31 +1,31 @@
 (() => {
   const config = document.getElementById('match-config');
   if (!config) return;
-  const {start,status} = JSON.parse(config.textContent);
+  const match = JSON.parse(config.textContent);
+  const {start,status} = match;
   const target = Date.parse(start), label = document.getElementById('countdownLabel');
   const values = document.getElementById('countdownValues');
   const wrap = document.getElementById('matchCountdown');
-  const calendar = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Moscow'});
-  let displayedDay;
-  function refreshDays(today) {
-    if (displayedDay === today) return;
-    displayedDay = today;
-    document.querySelectorAll('details[data-match-day]').forEach(group => {
-      if (group.dataset.matchDay <= today) group.open = group.dataset.matchDay === today;
+  const {finished} = globalThis.RugbyMatchSelection;
+  const fixtures = new Map(match.fixtures.map(m=>[m.url,m]));
+  function refreshDays(now) {
+    document.querySelectorAll('details[data-match-day]').forEach(group=>{
+      const games=Array.from(group.querySelectorAll('a'),a=>fixtures.get(a.pathname));
+      if (!group.dataset.retired && games.length && games.every(m=>m && (finished(m,now)||m.status==='cancelled'))) {
+        group.open=false;
+        group.dataset.retired='1';
+      }
     });
   }
   const streamTime = document.querySelector('.stream-time');
   const statusText = label?.textContent;
-  const matchDay = calendar.format(new Date(target));
   function tick() {
-    const now = Date.now();
-    const today = calendar.format(new Date(now));
-    refreshDays(today);
-    const left = target - now;
-    // Allow late kick-offs to run past midnight before retiring yesterday's fixture.
-    if (status === 'scheduled' && matchDay < today && left <= -3 * 3600000) {
-      if (streamTime) streamTime.textContent = 'Матч завершён';
-      if (label) label.textContent = 'Матч завершён';
+    const now=Date.now(), left=target-now;
+    refreshDays(now);
+    if (finished(match,now)) {
+      const message=match.session?'Сессия завершена':'Матч завершён';
+      if (streamTime) streamTime.textContent=message;
+      if (label) label.textContent=message;
       if (values) values.hidden = true;
       if (wrap) wrap.dataset.state = 'finished';
       return;
@@ -34,7 +34,8 @@
     if (status !== 'scheduled' || left<=0) {
       values.hidden=true;
       wrap.dataset.state=status === 'scheduled' ? 'started' : status;
-      label.textContent=statusText;
+      label.textContent=status==='scheduled' ? (match.session?'Сессия началась':'Матч начался') : statusText;
+      if (streamTime) streamTime.textContent=label.textContent;
       return;
     }
     label.textContent='До стартового свистка'; values.hidden=false;
@@ -45,6 +46,8 @@
     tick();
     setTimeout(update, values && !values.hidden ? 1000 : 60000);
   }
+  window.addEventListener('pageshow',tick);
+  document.addEventListener('visibilitychange',tick);
   update();
 })();
 

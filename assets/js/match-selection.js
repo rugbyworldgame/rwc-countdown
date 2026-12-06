@@ -1,13 +1,13 @@
-// Select once on general entry; direct match pages never redirect.
-(function (root) {
-  function choose(matches, now) {
-    // Explicit ISO offsets (+03:00 for Moscow) make this independent of device timezone.
-    const sorted = [...matches].sort((a,b) => Date.parse(a.start)-Date.parse(b.start));
-    const moscowDay = timestamp => new Date(timestamp + 3 * 60 * 60 * 1000).toISOString().slice(0,10);
-    const today = sorted.filter(m => moscowDay(Date.parse(m.start)) === moscowDay(now));
-    const candidates = today.length ? today : sorted;
-    const started = candidates.filter(m => Date.parse(m.start) <= now);
-    return started[started.length-1] || candidates[0];
+(function(root){
+  function finished(m,now){
+    return m.status==='finished' || ((!m.status || ['scheduled','live'].includes(m.status)) &&
+      now >= (m.end ? Date.parse(m.end) : Date.parse(m.start)+140*60000));
   }
-  root.RugbyMatchSelection = {choose};
+  function choose(matches,now){
+    const list=matches.filter(m=>!['cancelled','postponed'].includes(m.status))
+      .sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+    const available=list.filter(m=>!finished(m,now));
+    return available.filter(m=>Date.parse(m.start)<=now).pop() || available[0] || list.pop();
+  }
+  root.RugbyMatchSelection={choose,finished};
 })(globalThis);
