@@ -1,0 +1,99 @@
+{
+  "seasons": {
+    "infoRU": "Кубок мира по регби",
+    "infoEN": "Rugby World Cup",
+    "year": "1987",
+    "weeks": [
+      {
+        "id": "all",
+        "name": "",
+        "data": [
+          {
+            "num": "0",
+            "name": "Церемония открытия. 22.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261168&hash=56fa015692156e7c&hd=2",
+            "aliases": "opening ceremony"
+          },
+          {
+            "num": "1",
+            "name": "Новая Зеландия — Италия (Английский комментарий). 22.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261169&hash=13f6e6bc9a69ab3a&hd=2",
+            "aliases": "new zealand italy nzl ita all blacks италия новая зеландия"
+          },
+          {
+            "num": "1",
+            "name": "Новая Зеландия — Италия (Французский комментарий). 22.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261170&hash=8246832177ca5c2c&hd=2",
+            "aliases": "new zealand italy nzl ita all blacks италия новая зеландия"
+          },
+          {
+            "num": "2",
+            "name": "Франция — Шотландия (Интершум). 23.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261171&hash=93cc497244ccd20a&hd=3",
+            "aliases": "france scotland fra sco"
+          },
+          {
+            "num": "2",
+            "name": "Франция — Шотландия (Французский комментарий). 23.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261172&hash=545dcbcd7ec0288d&hd=2",
+            "aliases": "france scotland fra sco"
+          },
+          {
+            "num": "3",
+            "name": "Румыния — Зимбабве. 23.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261173&hash=cf1104aec231016d&hd=2",
+            "aliases": "romania zimbabwe rou zim"
+          },
+          {
+            "num": "4",
+            "name": "Австралия — Англия. 23.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261174&hash=4ad9d4125fd5d834&hd=2",
+            "aliases": "australia england aus eng"
+          },
+          {
+            "num": "5",
+            "name": "Канада — Тонга. 24.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261175&hash=ec6a46c2b2949166&hd=2",
+            "aliases": "canada tonga can tga"
+          },
+          {
+            "num": "6",
+            "name": "Аргентина — Фиджи (Версия 1). 24.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261176&hash=ebd358a1e62c498f&hd=4",
+            "aliases": "argentina fiji arg fij"
+          },
+          {
+            "num": "6",
+            "name": "Аргентина — Фиджи (Версия 2). 24.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261177&hash=c7b2283b59fdae38&hd=2",
+            "aliases": "argentina fiji arg fij"
+          },
+          {
+            "num": "7",
+            "name": "Япония — США. 24.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456270190&hash=350396ffdc440243&hd=4",
+            "aliases": "japan usa jpn united states"
+          },
+          {
+            "num": "8",
+            "name": "Ирландия — Уэльс (Английский комментарий · версия 1). 25.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261179&hash=bcf44d0670af6eb7&hd=4",
+            "aliases": "ireland wales irl wal"
+          },
+          {
+            "num": "8",
+            "name": "Ирландия — Уэльс (Английский комментарий · версия 2). 25.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261180&hash=4677447e43373030&hd=2",
+            "aliases": "ireland wales irl wal"
+          },
+          {
+            "num": "8",
+            "name": "Ирландия — Уэльс (Французский комментарий). 25.05.1987",
+            "link": "https://vk.ru/video_ext.php?oid=-200149158&id=456261181&hash=335fbf7e6e25e2ad&hd=2",
+            "aliases": "ireland wales irl wal"
+          }
+        ]
+      }
+    ]
+  }
+}
