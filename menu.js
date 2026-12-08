@@ -189,3 +189,48 @@ if (document.querySelector('.lineups')) {
     }
   } catch { /* Navigation and page content remain available. */ }
 })();
+
+// Only an explicit fixture choice should move the viewport.
+(function matchCardScroll() {
+  if (!document.querySelector('.match-selector, #fixtures')) return;
+  const key = 'rugby:pending-fixture';
+  const target = document.querySelector('.match-stream');
+  function reveal() {
+    const header = document.querySelector('.site-header');
+    const fixed = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position);
+    const offset = fixed ? header.getBoundingClientRect().height : 0;
+    window.scrollTo({
+      top: window.scrollY + target.getBoundingClientRect().top - offset,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey) return;
+    const card = event.target.closest('.match-day-grid a, #fixtures a');
+    if (!card || card.origin !== location.origin || card.target || card.hasAttribute('download')) return;
+    if (target && (card.pathname === location.pathname || card.matches('[aria-current="page"]'))) {
+      event.preventDefault();
+      reveal();
+      return;
+    }
+    try {
+      sessionStorage.setItem(key, JSON.stringify({url:card.href, time:Date.now()}));
+    } catch { /* Keep normal link navigation when storage is blocked. */ }
+  });
+
+  let request;
+  try {
+    request = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+  } catch { return; }
+  if (!target || request?.url !== location.href || Date.now()-request.time > 60000 ||
+      ['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)) return;
+
+  // Let the clock collapse completed days and fonts settle without waiting for the video.
+  const ready = () => document.fonts.ready.then(() => requestAnimationFrame(reveal));
+  if (document.readyState === 'loading' || document.readyState === 'interactive') {
+    document.addEventListener('DOMContentLoaded', ready, {once:true});
+  } else ready();
+})();
