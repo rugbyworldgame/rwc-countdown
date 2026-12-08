@@ -70,6 +70,57 @@ if (document.querySelector('.lineups')) {
     });
     const toggle = document.getElementById("menuToggle");
     const nav = document.getElementById("mobileNav");
+    // Keep the original compact-desktop burger and its tab order above 900px.
+    const mobile = matchMedia('(max-width: 900px)');
+    const support = host.querySelector('.support-site-link');
+    const match = nav?.querySelector('a[href="/match-center/"]');
+    const library = nav?.querySelector('a[href="/library/"]');
+    if (match && library && support) {
+      const original = [...nav.children];
+      const shortcut = match.cloneNode(true);
+      shortcut.className = 'mobile-match-link';
+      const style = document.createElement('style');
+      style.textContent = `
+        @media (max-width:900px) {
+          #menu-container .site-header {
+            display:grid; grid-template-columns: 1fr 1.15fr;
+            padding:0 10px 5px; column-gap:6px; align-items:center;
+          }
+          #menu-container .nav {grid-column:1/-1; height:54px; width:100%}
+          #menu-container .menu-toggle {width:44px;height:44px;padding:0}
+          #menu-container .support-site-link,
+          #menu-container .mobile-match-link {
+            display:flex; align-items:center; justify-content:center;
+            min-height:44px; padding:0; border:0; font-weight:700;
+          }
+          #menu-container .support-site-link {color:var(--gold);font-size:clamp(12px,3.4vw,14px)}
+          #menu-container .mobile-match-link,
+          #mobileNav a[href="/match-center/"] {
+            background:var(--lime);color:var(--bg);border-radius:999px;font-weight:800;
+          }
+          #menu-container .mobile-match-link {font-size:15px}
+          #mobileNav.open {
+            top:100%; gap:0; padding:8px 14px; overflow-y:auto;
+            max-height:calc(100vh - 105px);max-height:calc(100dvh - 105px);
+          }
+          #mobileNav a {display:flex;align-items:center;min-height:44px;padding:6px 14px}
+          #mobileNav a[href="/library/"] {
+            color:var(--lime);font-weight:700;border-bottom:1px solid var(--line);margin-bottom:5px;
+          }
+        }`;
+      document.head.append(style);
+      function arrange() {
+        if (mobile.matches) {
+          support.before(shortcut);
+          nav.prepend(match,library);
+        } else {
+          shortcut.remove();
+          nav.append(...original);
+        }
+      }
+      arrange();
+      mobile.addEventListener('change',arrange);
+    }
     toggle?.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
