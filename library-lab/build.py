@@ -72,6 +72,9 @@ def build(source,out):
                 seen[key] = path
                 match = matches.setdefault(num,dict(num=num,versions=[]))
                 date = extract_date(name)
+                if item.get('date'):
+                    date = datetime.strptime(item['date'], '%d.%m.%Y').date().isoformat()
+                    name += '. ' + item['date']
                 if date and match.get('date',date)!=date:
                     raise ValueError(f'Conflicting dates {path} {wid} {num}')
                 if date:
