@@ -217,19 +217,41 @@ window.addEventListener('pageshow',event=>{if (event.persisted && listing()) ren
 setInterval(()=>{if (!document.hidden && listing()) render(false);},60000);
 const install=document.querySelector('#install');
 const standalone=matchMedia('(display-mode: standalone)');
+const help = document.querySelector('#install-help');
+const steps = document.querySelector('#install-steps');
+const android = /Android/i.test(navigator.userAgent);
+const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 let promptEvent;
+let installed = false;
+function updateInstallHelp() {
+  help.hidden = installed || standalone.matches || navigator.standalone === true || !(android || ios || promptEvent);
+  install.hidden = !promptEvent;
+  if (promptEvent) {
+    steps.textContent = 'Открывайте матч-центр и библиотеку с иконки на главном экране.';
+  } else if (ios) {
+    steps.textContent = 'В Safari нажмите «Поделиться» и выберите «На экран Домой».';
+  } else {
+    steps.textContent = 'В Chrome нажмите три точки ⋮ справа вверху. Выберите «Установить и создать ярлык» или «Добавить на главный экран», затем «Установить». Если вы открыли ссылку в VK или Telegram, сначала откройте её в Chrome.';
+  }
+}
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   promptEvent = event;
-  install.hidden = standalone.matches;
+  updateInstallHelp();
 });
 install.onclick = async () => {
   const event = promptEvent;
   if (!event) return;
   promptEvent = null;
-  install.hidden = true;
-  await event.prompt();
+  try {
+    await event.prompt();
+    installed = (await event.userChoice).outcome === 'accepted' || installed;
+  } finally {
+    updateInstallHelp();
+  }
 };
-window.addEventListener('appinstalled',()=>{install.hidden=true;});
+standalone.addEventListener('change',updateInstallHelp);
+window.addEventListener('appinstalled',()=>{installed=true; updateInstallHelp();});
+updateInstallHelp();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
