@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://rugby2027.ru/library/">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/library/library.css?v=7">
-<script src="/assets/js/analytics.js?v=20260926" defer></script></head><body>
+<script src="/assets/js/analytics.js?v=20260926" defer></script><link rel="stylesheet" href="/assets/css/match-support.css?v=6"></head><body>
 <a href="#catalog" class="library-skip">К содержанию</a>
 <!-- static-menu --><div id="menu-container"><header class="site-header">
   <div class="shell nav">
@@ -19,7 +19,7 @@
       <a href="/">Главная</a><a href="/schedule">Расписание</a><a href="/participants">Участники</a><a href="/tickets">Билеты</a><a href="/stadiums">Стадионы</a><a href="/about">О турнире</a><a href="/history">История</a><a href="/partners">Партнёры</a><a href="/match-center/">Матч-центр</a><a href="/library/" aria-current="page">Библиотека регби</a>
     </nav>
   </div>
-  <a class="support-site-link" href="/#project-support">♡ Поддержать проект</a>
+  <a class="support-site-link" href="#project-support">♡ Поддержать проект</a>
 </header>
 </div><!-- /static-menu -->
 <main class="shell" id="catalog">
@@ -28,5 +28,27 @@
 <h1>Библиотека регби</h1>
 <p>Библиотека находится в стадии наполнения.</p></header>
 <form role="search"><label for="record-query">Найти запись</label><div class="search-box"><span class="hint-field"><input role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" id="record-query" name="q" type="search" placeholder="Команда, этап, турнир или год"><span id="suggestions" role="listbox" aria-label="Подсказки" hidden></span></span><button>Найти</button></div></form>
-<div id="content" aria-live="polite"></div></main><script defer src="/library/app.js?v=2"></script>
+<div id="content" aria-live="polite"></div>
+<div id="project-support-slot">
+        <aside class="match-gift" id="project-support" aria-labelledby="support-title">
+          <div class="gift-intro"><h2 id="support-title">Поддержать проект</h2>
+            <p>На развитие нашего регбийного проекта.</p>
+          </div>
+          <div class="gift-card">
+            <span>Перевод на карту Сбера</span>
+            <strong id="supportCard">2202 2068 8814 8090</strong>
+            <span id="supportStatus" role="status" aria-live="polite"></span>
+          </div>
+          <div class="gift-transfer">
+            <figure class="gift-desktop"><img src="/assets/support/sber-qr.png" width="147" height="147" alt="QR-код для перевода на Сбер"><figcaption>Перевод по QR · Сбер</figcaption></figure>
+            <details class="gift-mobile"><summary>QR-код для перевода на Сбер</summary><img src="/assets/support/sber-qr.png" width="196" height="196" alt="QR-код для перевода на Сбер"></details>
+          </div>
+          <div class="gift-actions">
+            <button id="copySupportCard" type="button" hidden>Скопировать номер карты</button>
+            <a class="gift-link gift-sber" href="https://www.sberbank.ru/ru/choise_bank?requisiteNumber=79160181290&amp;bankCode=100000000111" target="_blank" rel="noopener noreferrer">Перейти к переводу в Сбер <span aria-hidden="true">↗</span></a>
+            <a class="gift-link gift-donate" href="https://www.donationalerts.com/r/vodnik29" target="_blank" rel="noopener noreferrer"><span>Поддержать / <span lang="en">Donate</span> <span aria-hidden="true">↗</span></span><small lang="en">DonationAlerts</small></a>
+          </div>
+        </aside>
+      </div>
+</main><script defer src="/library/app.js?v=2"></script>
 <script defer src="/menu.js"></script></body></html>
