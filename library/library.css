@@ -36,3 +36,7 @@ summary:hover{color:var(--lime)}details p{padding-bottom:14px} :focus-visible{ou
 
 .catalog-hint{margin:0 0 10px;color:var(--muted)}
 #catalog summary:after{font-size:1.15em;font-weight:700}
+#content details{background:var(--panel);border:1px solid var(--line);padding:0 14px;border-radius:8px;margin:10px 0}
+#content a{display:block;padding:12px 0;color:var(--lime);overflow-wrap:anywhere}
+#content small{display:block;color:var(--muted)}
+#content iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-top:16px}
