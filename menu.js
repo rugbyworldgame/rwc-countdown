@@ -72,10 +72,11 @@ if (document.querySelector('.lineups')) {
     const nav = document.getElementById("mobileNav");
     // Keep the original compact-desktop burger and its tab order above 900px.
     const mobile = matchMedia('(max-width: 900px)');
-    const support = host.querySelector('.support-site-link');
+    const header = host.querySelector('.site-header');
+    header?.querySelector('.support-site-link')?.remove();
     const match = nav?.querySelector('a[href="/match-center/"]');
     const library = nav?.querySelector('a[href="/library/"]');
-    if (match && library && support) {
+    if (match && library && header) {
       const app = document.createElement('a');
       app.href = '/video/';
       app.className = 'mobile-app-link';
@@ -88,26 +89,23 @@ if (document.querySelector('.lineups')) {
       style.textContent = `
         @media (max-width:900px) {
           #menu-container .site-header {
-            display:grid; grid-template-columns: 1fr 1.15fr;
-            padding:0 10px 5px; column-gap:6px; align-items:center;
+            display:grid; grid-template-columns: repeat(2,minmax(0,1fr));
+            padding:0 10px 5px; column-gap:10px; align-items:center;
           }
           #menu-container .nav {grid-column:1/-1; height:54px; width:100%; gap:4px}
-          #menu-container .mobile-app-link {
-            display:inline-flex; align-items:center; min-height:44px; margin-left:auto;
-            padding:0 6px; color:var(--lime); font-size:14px; font-weight:700;
-          }
           #menu-container .menu-toggle {width:44px;height:44px;padding:0}
-          #menu-container .support-site-link,
+          #menu-container .mobile-app-link,
           #menu-container .mobile-match-link {
-            display:flex; align-items:center; justify-content:center;
-            min-height:44px; padding:0; border:0; font-weight:700;
+            display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+            min-height:44px; padding:0 6px; border-radius:999px; font-size:15px; font-weight:700;
           }
-          #menu-container .support-site-link {color:var(--gold);font-size:clamp(12px,3.4vw,14px)}
+          #menu-container .mobile-app-link {
+            background:#172821; color:#f4f8f4; border:1px solid #a8c69b;
+          }
           #menu-container .mobile-match-link,
           #mobileNav a[href="/match-center/"] {
             background:var(--lime);color:var(--bg);border-radius:999px;font-weight:800;
           }
-          #menu-container .mobile-match-link {font-size:15px}
           #mobileNav.open {
             top:100%; gap:0; padding:8px 14px; overflow-y:auto;
             max-height:calc(100vh - 105px);max-height:calc(100dvh - 105px);
@@ -120,8 +118,7 @@ if (document.querySelector('.lineups')) {
       document.head.append(style);
       function arrange() {
         if (mobile.matches) {
-          toggle?.before(app);
-          support.before(shortcut);
+          header.append(shortcut,app);
           nav.prepend(match,library);
         } else {
           app.remove();
