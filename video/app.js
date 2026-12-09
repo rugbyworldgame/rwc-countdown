@@ -49,10 +49,29 @@ async function support(parent,signal) {
     if (![sber,donate].every(url=>url.startsWith('https://'))) return;
     fallback.remove();
     link(box,'Перейти к переводу Сбер',sber,'pill sber');
+    const card = block.querySelector('#supportCard')?.textContent.trim();
+    if (card) {
+      const number = el(box,'input');
+      number.readOnly = true;
+      number.value = card;
+      number.setAttribute('aria-label','Номер карты Сбера');
+      const copy = el(box,'button','Скопировать номер карты','pill');
+      const status = el(box,'div');
+      status.setAttribute('role','status');
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(card.replace(/\s/g,''));
+          status.textContent = 'Номер скопирован';
+        } catch {
+          number.focus();
+          number.select();
+          status.textContent = 'Номер выделен. Удерживайте его и выберите «Копировать».';
+        }
+      };
+    }
     const qr=el(box,'details');
-    el(qr,'summary','QR-код и номер карты');
+    el(qr,'summary','QR-код Сбера');
     const img=el(qr,'img'); img.alt='QR-код Сбера'; img.src=new URL(block.querySelector('img').getAttribute('src'),site);
-    el(qr,'p',block.querySelector('#supportCard')?.textContent);
     link(box,'DonationAlerts',donate,'pill');
   } catch { /* The direct support link remains available. */ }
 }
