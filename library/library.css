@@ -40,3 +40,9 @@ summary:hover{color:var(--lime)}details p{padding-bottom:14px} :focus-visible{ou
 #content a{display:block;padding:12px 0;color:var(--lime);overflow-wrap:anywhere}
 #content small{display:block;color:var(--muted)}
 #content iframe{display:block;width:100%;aspect-ratio:16/9;border:0;margin-top:16px}
+.hint-field{flex:1;position:relative;min-width:0}.hint-field input{width:100%}
+#suggestions{position:absolute;z-index:4;left:0;top:100%;width:max(100%,min(78vw,320px));background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 8px 20px #0006}
+#suggestions [role=option]{display:block;cursor:pointer;padding:8px 14px;min-height:44px}
+#suggestions small{display:block;color:var(--muted)}
+#suggestions [aria-selected=true],#suggestions [role=option]:hover{background:var(--panel2);color:var(--lime)}
+form[role=search] select{font:inherit;max-width:100%;margin-bottom:8px;padding:8px}
