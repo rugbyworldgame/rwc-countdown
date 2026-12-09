@@ -227,11 +227,11 @@ function updateInstallHelp() {
   help.hidden = installed || standalone.matches || navigator.standalone === true || !(android || ios || promptEvent);
   install.hidden = !promptEvent;
   if (promptEvent) {
-    steps.textContent = 'Открывайте матч-центр и библиотеку с иконки на главном экране.';
+    steps.textContent = 'Нажмите кнопку ниже и подтвердите установку. Если Chrome предложит два варианта, выберите верхний пункт «Установить».';
   } else if (ios) {
     steps.textContent = 'В Safari нажмите «Поделиться» и выберите «На экран Домой».';
   } else {
-    steps.textContent = 'В Chrome нажмите три точки ⋮ справа вверху. Выберите «Установить и создать ярлык» или «Добавить на главный экран», затем «Установить». Если вы открыли ссылку в VK или Telegram, сначала откройте её в Chrome.';
+    steps.textContent = 'В Chrome нажмите три точки ⋮ справа вверху. Выберите «Установить и создать ярлык» или «Добавить на главный экран», затем нажмите верхнюю строку «Установить» со стрелкой вниз. Нижняя строка «Создать ярлык» добавляет ссылку на сайт в Chrome. Если вы открыли ссылку в VK или Telegram, сначала откройте её в Chrome.';
   }
 }
 window.addEventListener('beforeinstallprompt', event => {

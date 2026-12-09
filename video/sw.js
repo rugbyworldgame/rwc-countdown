@@ -1,5 +1,5 @@
 const prefix = 'video-rugby:' + self.registration.scope + ':';
-const shell = prefix + '4';
+const shell = prefix + '5';
 const files = ['./','./app.css','./app.js','./mark.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 const assets = new Set(files.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
