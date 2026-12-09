@@ -198,12 +198,18 @@ window.addEventListener('pageshow',event=>{if (event.persisted && listing()) ren
 setInterval(()=>{if (!document.hidden && listing()) render(false);},60000);
 const install=document.querySelector('#install');
 const standalone=matchMedia('(display-mode: standalone)');
-install.hidden=standalone.matches;
 let promptEvent;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); promptEvent=e;});
-install.onclick=async()=>{
-  if (!promptEvent) return document.querySelector('dialog').showModal();
-  const event=promptEvent; promptEvent=null; await event.prompt();
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  promptEvent = event;
+  install.hidden = standalone.matches;
+});
+install.onclick = async () => {
+  const event = promptEvent;
+  if (!event) return;
+  promptEvent = null;
+  install.hidden = true;
+  await event.prompt();
 };
 window.addEventListener('appinstalled',()=>{install.hidden=true;});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
