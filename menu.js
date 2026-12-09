@@ -76,6 +76,11 @@ if (document.querySelector('.lineups')) {
     const match = nav?.querySelector('a[href="/match-center/"]');
     const library = nav?.querySelector('a[href="/library/"]');
     if (match && library && support) {
+      const app = document.createElement('a');
+      app.href = '/video/';
+      app.className = 'mobile-app-link';
+      app.textContent = 'Приложение';
+      app.setAttribute('aria-label', 'Приложение «Видео регби»');
       const original = [...nav.children];
       const shortcut = match.cloneNode(true);
       shortcut.className = 'mobile-match-link';
@@ -86,7 +91,11 @@ if (document.querySelector('.lineups')) {
             display:grid; grid-template-columns: 1fr 1.15fr;
             padding:0 10px 5px; column-gap:6px; align-items:center;
           }
-          #menu-container .nav {grid-column:1/-1; height:54px; width:100%}
+          #menu-container .nav {grid-column:1/-1; height:54px; width:100%; gap:4px}
+          #menu-container .mobile-app-link {
+            display:inline-flex; align-items:center; min-height:44px; margin-left:auto;
+            padding:0 6px; color:var(--lime); font-size:14px; font-weight:700;
+          }
           #menu-container .menu-toggle {width:44px;height:44px;padding:0}
           #menu-container .support-site-link,
           #menu-container .mobile-match-link {
@@ -111,9 +120,11 @@ if (document.querySelector('.lineups')) {
       document.head.append(style);
       function arrange() {
         if (mobile.matches) {
+          toggle?.before(app);
           support.before(shortcut);
           nav.prepend(match,library);
         } else {
+          app.remove();
           shortcut.remove();
           nav.append(...original);
         }
