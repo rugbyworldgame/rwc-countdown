@@ -1,0 +1,235 @@
+// The preview and the installed app both read the published editorial sources.
+const site = 'https://rugby2027.ru';
+const main = document.querySelector('main');
+const day = new Intl.DateTimeFormat('ru', {weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Moscow'});
+const clock = new Intl.DateTimeFormat('ru', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Moscow'});
+let request;
+function el(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+function link(parent, text, href, cls='row') {
+  const a = el(parent,'a',text,cls);
+  a.href = href;
+  if (href.startsWith('https://')) { a.target='_blank'; a.rel='noopener noreferrer'; }
+  return a;
+}
+function route(section, params={}) {
+  const query = new URLSearchParams(params).toString();
+  return '#' + section + (query ? '?' + query : '');
+}
+async function read(path, signal, html=false) {
+  const url = new URL(path,site);
+  if (url.origin !== site) throw Error('source');
+  // Pages sets a shared max-age. A unique URL also bypasses an old CDN copy.
+  url.searchParams.set('_fresh',Date.now());
+  const response = await fetch(url,{cache:'no-store',signal});
+  if (!response.ok) throw Error('source');
+  return html ? response.text() : response.json();
+}
+const matchName = m => m.sessionTitle || [m.home.name,m.away.name].join(' — ');
+function status(m) {
+  if (m.status==='cancelled') return 'Отменён';
+  if (m.status==='postponed') return 'Перенесён';
+  if (RugbyMatchSelection.finished(m,Date.now())) return 'Завершён';
+  return Date.parse(m.start)<=Date.now() ? 'В эфире' : 'Предстоит';
+}
+async function support(parent,signal) {
+  const box=el(parent,'section',null,'panel');
+  el(box,'h2','Поддержать проект');
+  const fallback=link(box,'Поддержка матч-центра',site+'/match-center/#project-support','pill');
+  try {
+    const doc=new DOMParser().parseFromString(await read('/match-center/',signal,true),'text/html');
+    const block=doc.querySelector('#project-support');
+    const sber=block.querySelector('.gift-sber').getAttribute('href');
+    const donate=block.querySelector('.gift-donate').getAttribute('href');
+    if (![sber,donate].every(url=>url.startsWith('https://'))) return;
+    fallback.remove();
+    link(box,'Перейти к переводу Сбер',sber,'pill sber');
+    const card = block.querySelector('#supportCard')?.textContent.trim();
+    if (card) {
+      const number = el(box,'input');
+      number.readOnly = true;
+      number.value = card;
+      number.setAttribute('aria-label','Номер карты Сбера');
+      const copy = el(box,'button','Скопировать номер карты','pill');
+      const status = el(box,'div');
+      status.setAttribute('role','status');
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(card.replace(/\s/g,''));
+          status.textContent = 'Номер скопирован';
+        } catch {
+          number.focus();
+          number.select();
+          status.textContent = 'Номер выделен. Удерживайте его и выберите «Копировать».';
+        }
+      };
+    }
+    const qr=el(box,'details');
+    el(qr,'summary','QR-код Сбера');
+    const img=el(qr,'img'); img.alt='QR-код Сбера'; img.src=new URL(block.querySelector('img').getAttribute('src'),site);
+    link(box,'DonationAlerts',donate,'pill');
+  } catch { /* The direct support link remains available. */ }
+}
+function player(parent,src,title) {
+  const url=new URL(src);
+  if (url.protocol!=='https:' || !['vk.com','vkvideo.ru','vk.ru'].includes(url.hostname) || url.pathname!=='/video_ext.php') throw Error('player');
+  const frame=el(parent,'iframe',null,'player');
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen=true; frame.title=title; frame.src=url.href;
+  return frame;
+}
+async function matches(view,p,signal) {
+  const data=await read('/data/matches.json',signal);
+  if (p.has('id')) {
+    const m=data.matches.find(x=>x.id===p.get('id'));
+    if (!m) throw Error('match');
+    link(view,'‹ Матч-центр','#matches','back');
+    el(view,'h1',matchName(m));
+    const start=new Date(m.start);
+    el(view,'p',[m.competition,day.format(start),clock.format(start)+' МСК',status(m)].join(' · '));
+    if (m.video) player(view,m.video,matchName(m));
+    if (m.officials?.referee) el(view,'p','Судья · '+m.officials.referee);
+    link(view,'Страница матча',site+'/match-center/'+encodeURIComponent(m.id)+'/','pill');
+    void support(view,signal);
+    return;
+  }
+  el(view,'h1','Матч-центр');
+  const ids=new Set(data.featured);
+  const list=data.matches.filter(m=>ids.has(m.id)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+  const focus=list.find(m=>m.id===data.defaultMatch) || RugbyMatchSelection.choose(list,Date.now());
+  if (!focus) { el(view,'p','В расписании пока нет матчей.'); return; }
+  const hero=link(view,'',route('matches',{id:focus.id}),'hero');
+  el(hero,'small',status(focus)+' · '+focus.competition);
+  el(hero,'strong',matchName(focus));
+  el(hero,'span','Открыть трансляцию');
+  let last;
+  for (const m of list) {
+    const start=new Date(m.start);
+    const label=day.format(start);
+    if (last!==label) el(view,'h2',label);
+    last=label;
+    const row=link(view,'',route('matches',{id:m.id}));
+    el(row,'small',clock.format(start)+' МСК · '+m.competition);
+    el(row,'strong',matchName(m)); el(row,'small',status(m));
+  }
+}
+async function library(view,p,signal) {
+  const catalog=await read('/library/archive/catalog.json',signal);
+  const t=p.get('t'), y=p.get('y');
+  const tour=catalog[t], season=tour?.seasons[y];
+  if (!season) {
+    el(view,'h1','Библиотека регби');
+    link(view,'Поиск по всему архиву',site+'/library/','pill');
+    for (const [id,entry] of Object.entries(catalog)) {
+      const box=el(view,'details'); el(box,'summary',entry.title);
+      for (const [year,meta] of Object.entries(entry.seasons).reverse()) {
+        const a=link(box,year,route('library',{t:id,y:year})); el(a,'small','Записей · '+meta.count);
+      }
+    }
+    return;
+  }
+  const weeks=await read('/library/archive/'+season.file+'.json',signal);
+  const back=route('library',{t,y});
+  if (p.has('n')) {
+    const week=weeks.find(w=>w.id===p.get('w'));
+    const match=week?.matches.find(m=>String(m.num)===p.get('n'));
+    if (!match) throw Error('recording');
+    link(view,'‹ '+y,back,'back');
+    el(view,'p',[tour.title,y,week.name].filter(Boolean).join(' · '));
+    const title=el(view,'h1');
+    const select=el(view,'select'); select.setAttribute('aria-label','Версия записи');
+    match.versions.forEach((_,i)=>select.add(new Option('Версия '+(i+1),i)));
+    select.hidden=match.versions.length<2;
+    const slot=el(view,'div');
+    const open=link(view,'Открыть в VK',site,'pill');
+    function play() {
+      const v=match.versions[select.selectedIndex];
+      title.textContent=v.name; slot.replaceChildren(); player(slot,v.src,v.name); open.href=v.vk;
+    }
+    select.onchange=play; play(); void support(view,signal);
+    return;
+  }
+  link(view,'‹ Все турниры','#library','back');
+  el(view,'h1',tour.title+' · '+y);
+  const input=el(view,'input'); input.type='search'; input.placeholder='Команда или этап'; input.setAttribute('aria-label','Поиск по сезону');
+  const results=el(view,'div');
+  function filter() {
+    results.replaceChildren();
+    const q=input.value.trim().toLocaleLowerCase('ru');
+    for (const week of weeks) {
+      const rows=week.matches.filter(m=>[week.name,...m.versions.map(v=>v.name)].join(' ').toLocaleLowerCase('ru').includes(q));
+      if (!rows.length) continue;
+      const box=el(results,'details'); box.open=Boolean(q);
+      el(box,'summary',(week.name||'Записи')+' · '+rows.length);
+      for (const m of rows) link(box,m.versions[0].name,route('library',{t,y,w:week.id,n:m.num}));
+    }
+    if (!results.childElementCount) el(results,'p','Записей по этому запросу нет.');
+  }
+  input.oninput=filter; filter();
+}
+async function cup(view,p,signal) {
+  const data=await read('/data/world-cup-2027.json',signal);
+  el(view,'h1','Кубок мира 2027');
+  const hero=link(view,'',site+'/schedule','hero');
+  el(hero,'small','Австралия · 2027'); el(hero,'strong','Расписание турнира'); el(hero,'span','Открыть расписание по Москве');
+  link(view,'Участники',site+'/participants','pill'); link(view,'Стадионы',site+'/stadiums','pill');
+  el(view,'h2','Матчи турнира'); el(view,'p','Время местное для каждого стадиона.');
+  for (const m of data.matches) {
+    const row=el(view,'article',null,'row');
+    el(row,'small',m.stage+' · '+(data.venues[m.venue]?.city || m.venue));
+    el(row,'strong',m.teams.join(' — '));
+    const [date,time]=m.local.split('T');
+    el(row,'small',date.split('-').reverse().join('.')+' · '+time);
+  }
+}
+async function render(reset=true) {
+  request?.abort(); request=new AbortController();
+  const {signal}=request;
+  const [section,query]=location.hash.slice(1).split('?');
+  const pages={matches,library,cup};
+  const key=Object.hasOwn(pages,section)?section:'matches';
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash==='#'+key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  }
+  main.replaceChildren(); el(main,'p','Загрузка…').setAttribute('role','status');
+  if (reset) window.scrollTo(0,0);
+  const view=document.createElement('section');
+  try {
+    await pages[key](view,new URLSearchParams(query),signal);
+    if (!signal.aborted) main.replaceChildren(view);
+  } catch {
+    if (signal.aborted) return;
+    main.replaceChildren(); el(main,'h1','Данные недоступны'); el(main,'p','Проверьте подключение и обновите раздел.');
+    el(main,'button','Повторить').onclick=()=>render(false);
+  }
+}
+const listing=()=>['','#matches'].includes(location.hash);
+window.addEventListener('hashchange',()=>render());
+window.addEventListener('offline',()=>{ if (listing()) render(false); });
+window.addEventListener('online',()=>{ if (!main.querySelector('iframe')) render(false); });
+document.addEventListener('visibilitychange',()=>{if (!document.hidden && listing()) render(false);});
+window.addEventListener('pageshow',event=>{if (event.persisted && listing()) render(false);});
+setInterval(()=>{if (!document.hidden && listing()) render(false);},60000);
+const install=document.querySelector('#install');
+const standalone=matchMedia('(display-mode: standalone)');
+let promptEvent;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  promptEvent = event;
+  install.hidden = standalone.matches;
+});
+install.onclick = async () => {
+  const event = promptEvent;
+  if (!event) return;
+  promptEvent = null;
+  install.hidden = true;
+  await event.prompt();
+};
+window.addEventListener('appinstalled',()=>{install.hidden=true;});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
