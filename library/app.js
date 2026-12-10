@@ -94,6 +94,7 @@ async function main() {
   if (params.has('n')) return watch(key,catalog[key],params.get('y'));
   const terms=normalize(query).split(' ');
   const results=[];
+  const pending=[];
   const status=add(root,'p',query?'Идёт поиск…':'Нажмите на название или «+», чтобы раскрыть раздел.');
   if (query) link(root,'← Все турниры',{});
   for (const [id,t] of Object.entries(catalog)) {
@@ -112,7 +113,15 @@ async function main() {
         browse(box,id,year,meta);
         continue;
       }
-      const index=await read(meta.file+'.search');
+      if (/^\d{4}$/.test(query) && meta.years && !meta.years.includes(query)) continue;
+      pending.push({id,t,year,meta});
+    }
+  }
+  for (let i=0; i<pending.length; i+=6) {
+    const batch=pending.slice(i,i+6);
+    const indexes=await Promise.all(batch.map(({meta})=>read(meta.file+'.search')));
+    for (const [position,{id,t,year}] of batch.entries()) {
+      const index=indexes[position];
       for (const [w,num,name,label,aliases] of index) {
         if (stage && label.split(',')[0]!==stage) continue;
         if (!season && /^\d{4}$/.test(query) && !name.includes(query)) continue;
@@ -174,12 +183,12 @@ function setupSuggestions(catalog) {
     if (request!==revision) return;
     const matches=items.filter(([kind,title,id])=>(!scope || scope===id) &&
       (normalize(title).split(' ').some(word=>word.startsWith(term)) || normalize(title).startsWith(term)
-       || kind==='турнир' && normalize(catalog[id].en).startsWith(term)));
+       || kind==='турнир' && normalize(catalog[id].en).includes(term)));
     for (const [kind,title,id] of matches.slice(0,5)) {
       const option=add(list,'span',title);
       option.id='hint-'+list.children.length;
       option.setAttribute('role','option');
-      add(option,'small',kind+(kind==='этап'?' · '+catalog[id].title:''));
+      add(option,'small',kind+(kind==='турнир'?'':' · '+catalog[id].title));
       option.onmousedown=e=>e.preventDefault();
       option.onclick=()=>{
         const values={q:title,tour:id};
