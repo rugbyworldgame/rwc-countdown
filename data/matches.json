@@ -1,29 +1,8 @@
 {
   "version": 1,
-  "collapsedDays": [
-    "2026-12-03",
-    "2026-12-04",
-    "2026-12-05"
-  ],
+  "collapsedDays": [],
   "featured": [
-    "2026-12-03-biarritz-provence",
-    "2026-12-04-beziers-brive",
-    "2026-12-04-aurillac-angouleme",
-    "2026-12-04-nice-colomiers",
-    "2026-12-04-bath-bristol",
-    "2026-12-04-oyonnax-grenoble",
-    "2026-12-05-cape-town-svns-day-1",
-    "2026-12-05-toulouse-racing-92",
-    "2026-12-05-harlequins-leicester",
-    "2026-12-05-montpellier-la-rochelle",
-    "2026-12-05-scarlets-connacht",
-    "2026-12-05-saracens-northampton",
-    "2026-12-05-glasgow-benetton",
-    "2026-12-05-zebre-munster",
-    "2026-12-05-pau-stade-francais",
-    "2026-12-06-cape-town-svns-day-2",
-    "2026-12-06-sale-exeter",
-    "2026-12-06-toulon-bordeaux"
+    "2026-12-10-provence-brive"
   ],
   "matches": [
     {
@@ -6935,7 +6914,7 @@
     {
       "id": "2026-12-06-toulon-bordeaux",
       "start": "2026-12-06T23:05:00+03:00",
-      "status": "scheduled",
+      "status": "finished",
       "season": "2026/27",
       "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241325&hash=cfebd39611d8127f&hd=3",
       "home": {
@@ -7025,6 +7004,94 @@
       ],
       "introTitle": "Перед матчем",
       "intro": "«Тулон» принимает «Бордо». Начало в 23:05 по Москве. Оригинальный звук."
+    },
+    {
+      "id": "2026-12-10-provence-brive",
+      "start": "2026-12-10T23:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "14-й тур",
+      "status": "scheduled",
+      "venue": "Морис-Давид",
+      "city": "Экс-ан-Прованс",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241334&hash=cc81de8ce2194dd4&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "Русский комментарий. «Прованс» и «Брив» открывают 14-й тур Про Д2. У хозяев под девятым и десятым номерами выйдут Артюр Ковиль и Тома Саль, у гостей — Джон Куни и Лени Бронкан.",
+      "officials": {
+        "referee": "Vivien Praderie",
+        "assistants": "Benjamin Beuriot и Danny Groizeleau",
+        "tmo": "Mathieu Noirot",
+        "fourth": "Maxime Bouzac",
+        "fifth": "Cyrille Boulay"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j14/12112-provence-rugby-brive/compositions"
+        }
+      ],
+      "home": {
+        "name": "Прованс",
+        "badge": "PRO",
+        "color": "#284663",
+        "players": [
+          "Lino JULIEN",
+          "Romain LATTERRADE",
+          "Aurelien AZAR",
+          "Andrès ZAFRA TARAZONA",
+          "Yannick YOUYOUTTE",
+          "Teimana HARRISON",
+          "Charly GAMBINI",
+          "Tornike JALAGONIA",
+          "Arthur COVILLE",
+          "Thomas SALLES",
+          "Paul CELLIO ZWILER",
+          "Kaveinga FINAU",
+          "Sireli MASIWINI",
+          "Mathias COLOMBET",
+          "Martin BOGADO",
+          "Vincent GIUDICELLI",
+          "Andréa PONTANIER",
+          "Izack RODDA",
+          "Malohi SUTA",
+          "Tyler ARDRON",
+          "Joris CAZENAVE",
+          "Manuel PORTELA MORAIS VAREIRO",
+          "Hugo NDIAYE"
+        ]
+      },
+      "away": {
+        "name": "Брив",
+        "badge": "CAB",
+        "color": "#713743",
+        "players": [
+          "Louis MARY",
+          "Lucas DA SILVA",
+          "Francisco CORIA MARCHETTI",
+          "Yann PEYSSON",
+          "Luke GRIFFITHS",
+          "Geoffrey MALATERRE",
+          "Asaeli TUIVUAKA",
+          "Hendrik VENTER",
+          "John COONEY",
+          "Leny BRONCAN",
+          "Gatien MASSE",
+          "Victor RAYEUR",
+          "Nicolas Christian KRONE",
+          "Julien TISSERON",
+          "Aymeric LUC",
+          "Valerio SICILIANO",
+          "Simon-pierre CHAUVAC",
+          "Samuel MAXIMIN",
+          "Lucas OUDARD",
+          "Taniela SADRUGU",
+          "Gauthier DOUBRERE",
+          "Georges SHVELIDZE",
+          "Simote MOALA"
+        ]
+      }
     }
   ]
 }
