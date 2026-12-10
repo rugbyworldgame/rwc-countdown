@@ -2,7 +2,12 @@
   "version": 1,
   "collapsedDays": [],
   "featured": [
-    "2026-12-10-provence-brive"
+    "2026-12-10-provence-brive",
+    "2026-12-11-colomiers-montauban",
+    "2026-12-11-angouleme-beziers",
+    "2026-12-11-dax-biarritz",
+    "2026-12-11-glasgow-pau",
+    "2026-12-11-stade-francais-northampton"
   ],
   "matches": [
     {
@@ -7090,6 +7095,458 @@
           "Gauthier DOUBRERE",
           "Georges SHVELIDZE",
           "Simote MOALA"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-colomiers-montauban",
+      "start": "2026-12-11T21:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "14-й тур",
+      "status": "scheduled",
+      "venue": "Мишель-Бандишу",
+      "city": "Коломье",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241336&hash=869c153260c7068d&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "У «Коломье» с первых минут сыграют Жюль Дангло и Тибо Дебес, у гостей — Джек Маундер и Энзо Эрве. Оригинальный звук.",
+      "officials": {
+        "referee": "Ludovic Cayre",
+        "assistants": "Jonathan Dufort и Ludovic Sacarot",
+        "tmo": "Martin Lebegue",
+        "fourth": "Hugo BRUEL",
+        "fifth": "Jean Marc Ogrodowczyk Montels"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j14/12114-colomiers-montauban/compositions"
+        }
+      ],
+      "home": {
+        "name": "Коломье",
+        "badge": "COLO",
+        "color": "#23569c",
+        "players": [
+          "Mamik MSTOIAN",
+          "Pablo DIMCHEFF",
+          "Atonio ULUTUIPALELEI",
+          "Steven Barry CUMMINS",
+          "Federico Ignacio LAVANINI",
+          "Luka PLATARET",
+          "Tuaina TUALIMA",
+          "Richard HARDWICK",
+          "Jules DANGLOT",
+          "Thibault DEBAES",
+          "Alberto CARMONA MOLINA",
+          "Seamus Ranier BARDOUL",
+          "Martin DULON",
+          "Vincent PINTO",
+          "Alexandre BORIE",
+          "Thomas LARRIEU",
+          "Elias EL ANSARI",
+          "Jean THOMAS",
+          "Alexis CAUMEL",
+          "Kirill FRAINDT",
+          "Guillaume LAFFONT",
+          "Théo GIRAL",
+          "Phillip KITE"
+        ]
+      },
+      "away": {
+        "name": "Монтобан",
+        "badge": "USM",
+        "color": "#23445a",
+        "players": [
+          "Leo AOUF",
+          "Ru-hann GREYLING",
+          "Siosifa Dylan AMONE",
+          "Youssouf SOUCOUNA",
+          "Noa-isaac KANIKA-BILONDA",
+          "Lomig JOUANNY",
+          "Karl WILKINS",
+          "Nafitalai Owen MAAFU",
+          "Jack MAUNDER",
+          "Enzo HERVE",
+          "Stéphane AHMED",
+          "Joey James WALTON",
+          "John Thomas JACKSON",
+          "Josua VICI",
+          "Jean SEUX",
+          "Johnathan MATTHEWS",
+          "Daniel BRENNAN",
+          "Lewis BEAN",
+          "Jules, Joseph, Christian BOUSQUET",
+          "Dany Kevin LAMATAKI",
+          "Mael CASTEL",
+          "Maxime ESPEUT",
+          "Sidi Mohamed DIALLO"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-angouleme-beziers",
+      "start": "2026-12-11T21:30:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "14-й тур",
+      "status": "scheduled",
+      "venue": "Шанзи",
+      "city": "Ангулем",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241337&hash=cf67ee2ee20eed7f&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В Ангулеме игру хозяев будут вести Алексис Леврон и Поль Бержес. У «Безье» под девятым и десятым номерами выйдут Адриен Бо и Дамьен Анон. Оригинальный звук.",
+      "officials": {
+        "referee": "Julien Camus",
+        "assistants": "Stephane Coulon и Ludovic Legendre",
+        "tmo": "Stephane Boyer",
+        "fourth": "Sylvain Rameau",
+        "fifth": "Christopher Chaigneau"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j14/12113-angouleme-beziers/compositions"
+        }
+      ],
+      "home": {
+        "name": "Ангулем",
+        "badge": "SAXV",
+        "color": "#713743",
+        "players": [
+          "Sami ZOUHAIR",
+          "Gabin GARAULT",
+          "Seydou DIAKITE",
+          "Richard Tamanui ARNOLD",
+          "Giorgi JAVAKHIA",
+          "Clement SENTUBERY",
+          "Hubert TEXIER",
+          "Samuel NOLLET",
+          "Alexis LEVRON",
+          "Paul BERGES",
+          "Nathan FARISSIER",
+          "Ledua MAU",
+          "Louis GARNIER",
+          "Kaminieli RASAKU",
+          "Noe DARRELATOUR",
+          "Mamoudou Alain MEITE",
+          "Georgy BALAKAREV",
+          "Leo MORAND BRUYAT",
+          "Matthew BEUKEBOOM",
+          "Adrian MITU",
+          "Baptiste ESCOFFRE",
+          "Arthur PROULT",
+          "Pone FAAMAUSILI"
+        ]
+      },
+      "away": {
+        "name": "Безье",
+        "badge": "ASBH",
+        "color": "#952335",
+        "players": [
+          "Luka GOGINAVA",
+          "Yanis LOCKWOOD",
+          "Julien RASAMOELINA",
+          "Cameron DODSON",
+          "Jérôme DUFOUR",
+          "Thomas CANALETA",
+          "Clément ANCELY",
+          "Antoine PAYRASTRE",
+          "Adrien BAU",
+          "Damien ANON",
+          "Nathan BOSSO",
+          "Tanguy JAILLON",
+          "Malakai Fonokalafi FEKITOA",
+          "Paul REAU",
+          "Barnabé MECHENTEL",
+          "Yahnis EL MASLOUHI",
+          "Omar ODISHVILI",
+          "Nathan SERRES",
+          "Apisalome Tegumailagi KURUISAQILA",
+          "Matthieu FRERET",
+          "Martin VERDU",
+          "Pierre COURTAUD",
+          "Luka AZARIASHVILI"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-dax-biarritz",
+      "start": "2026-12-11T23:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "14-й тур",
+      "status": "scheduled",
+      "venue": "Морис-Бойо",
+      "city": "Дакс",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241338&hash=9370ee07e5e0f317&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В заключительном матче пятницы в Про Д2 «Дакс» принимает «Биарриц». У гостей в стартовом составе выйдут Ян Лесгург и Тома Долягаре. Оригинальный звук.",
+      "officials": {
+        "referee": "Thibault Santamaria",
+        "assistants": "Joffrey Gauzins и Sylvain Jaymes",
+        "tmo": "Nathalie Millet",
+        "fourth": "Jerome Passemar",
+        "fifth": "Remy BONNAT"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j14/12115-dax-biarritz/compositions"
+        }
+      ],
+      "home": {
+        "name": "Дакс",
+        "badge": "USD",
+        "color": "#284663",
+        "players": [
+          "Raphael LABOILLE",
+          "Louis BARRERE",
+          "Diogo JOEL DE ALMEIDA HASSE FERREIRA",
+          "Charles MATTHEWS",
+          "Samuel Derek WASLEY",
+          "Arnaud ALETTI",
+          "Malo HANNOYER",
+          "Frédérick Kenyon LOCKWOOD",
+          "Sylvère RETEAU",
+          "Romuald SEGUY",
+          "Jope NASEARA",
+          "Ratu Jekope Tubeimomo SOVAU",
+          "Bastien DAGUERRE",
+          "Louis COUGET",
+          "Théo DUPRAT",
+          "Ian BOUBILA",
+          "Thibaud DREAN",
+          "David LOLOHEA",
+          "Etienne LOIRET",
+          "Brice FERRER",
+          "Paul RAVIER",
+          "Hugo CERISIER",
+          "Théo GATELIER"
+        ]
+      },
+      "away": {
+        "name": "Биарриц",
+        "badge": "BO",
+        "color": "#603646",
+        "players": [
+          "Giorgi NUTSUBIDZE",
+          "Iban HIRIART URRUTY",
+          "Kakhaber DARBAIDZE",
+          "Alvaro GARCIA IANDOLINO",
+          "John DYER",
+          "Andréa SACCO",
+          "Remi BOURDEAU",
+          "Matthew Olamide Tatenda OWORU",
+          "Yann LESGOURGUES",
+          "Thomas DOLHAGARAY",
+          "Mathieu ACEBES",
+          "Yohan TAPIE",
+          "Carlo MIGNOT",
+          "Baptiste FARISCOT",
+          "Kylian JAMINET",
+          "Adrien SONZOGNI",
+          "François MUR",
+          "Yoni TUATAANE",
+          "Jessy JEGERLEHNER",
+          "Charlie SHIEL",
+          "Mosese DAWAI",
+          "Iban LACLAU",
+          "Reginald CHURCHWARD"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-glasgow-pau",
+      "start": "2026-12-11T23:00:00+03:00",
+      "international": false,
+      "competition": "Кубок чемпионов",
+      "season": "2026/27",
+      "stage": "2-й тур",
+      "status": "scheduled",
+      "venue": "Скотстаун",
+      "city": "Глазго",
+      "country": "GB",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241339&hash=18bb6212a9ff9fc8&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "На матч с «По» в заявку «Глазго» вернулись восемь игроков сборных. Капитан Кайл Стейн начнёт встречу на правом фланге, а на противоположном сыграет Джейми Доби. Оригинальный звук.",
+      "officials": {
+        "referee": "Christophe Ridley",
+        "assistants": "Sara Cox и John Meredith",
+        "tmo": "Andrew Jackson"
+      },
+      "sources": [
+        {
+          "label": "Судейские назначения — EPCR",
+          "url": "https://www.epcrugby.com/european-professional-club-rugby/match-officials"
+        },
+        {
+          "label": "Глазго",
+          "url": "https://glasgowwarriors.org/news-and-features/eight-internationals-return-ahead-of-section-paloise-showdown/"
+        },
+        {
+          "label": "Заявки",
+          "url": "https://vibrez-rugby.com/glasgow-pau-les-compositions/"
+        }
+      ],
+      "home": {
+        "name": "Глазго",
+        "badge": "GLA",
+        "color": "#387eab",
+        "players": [
+          "Patrick Schickerling",
+          "Gregor Hiddleston",
+          "Zander Fagerson",
+          "Ally Miller",
+          "Jare Oguntibeju",
+          "Euan Ferrie",
+          "Angus Fraser",
+          "Ruwald Van der Merwe",
+          "George Horne",
+          "Dan Lancaster",
+          "Jamie Dobie",
+          "Stafford McDowall",
+          "Ollie Smith",
+          "Kyle Steyn",
+          "Kyle Rowe",
+          "Seb Stephen",
+          "Rory Sutherland",
+          "Sam Talakai",
+          "Max Williamson",
+          "Macenzzie Duncan",
+          "Ottavio Tuipulotu",
+          "Jack Oliver",
+          "Bayley Kuenzle"
+        ]
+      },
+      "away": {
+        "name": "По",
+        "badge": "PAU",
+        "color": "#286746",
+        "players": [
+          "Hugo Parrou",
+          "Youri Delhommel",
+          "Jon Zabala",
+          "Thomas Jolmès",
+          "Rémi Picquette",
+          "Santiago Grondona",
+          "Clement Paul",
+          "Beka Gorgadze",
+          "Thomas Souverbie",
+          "Joe Simmonds",
+          "Joachim Senga Kouo",
+          "Gaël Totélé",
+          "Emilien Gailleton",
+          "Théo Attissogbe",
+          "Jack Maddocks",
+          "Lucas Rey",
+          "Augusto Rimini",
+          "Guram Papidze",
+          "Hugo Auradou",
+          "Xander Iosefo",
+          "Gabriel Elissalde",
+          "Clément Mondinat",
+          "Quentin Valentino"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-stade-francais-northampton",
+      "start": "2026-12-11T23:00:00+03:00",
+      "international": false,
+      "competition": "Кубок чемпионов",
+      "season": "2026/27",
+      "stage": "2-й тур",
+      "status": "scheduled",
+      "venue": "Жан-Буэн",
+      "city": "Париж",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241340&hash=6ac28a322f7ccf6b&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В стартовый состав «Нортгемптона» вернулись Данило Фискетти, Алекс Коулз и Фин Смит. Парижан выведет на поле капитан Джереми Уорд. Оригинальный звук.",
+      "officials": {
+        "referee": "Gianluca Gnecchi",
+        "assistants": "Clara Munarini и Dario Merli",
+        "tmo": "Matteo Liperini"
+      },
+      "sources": [
+        {
+          "label": "Судейские назначения — EPCR",
+          "url": "https://www.epcrugby.com/european-professional-club-rugby/match-officials"
+        },
+        {
+          "label": "Стад Франсе",
+          "url": "https://www.stade.fr/equipe-premiere/actualites/la-composition-parisienne-a-northampton/"
+        },
+        {
+          "label": "Нортгемптон",
+          "url": "https://admin.ultimaterugby.com/news/smith-coles-and-fischetti-return-for-saints-trip-to-stade-francais/667700"
+        }
+      ],
+      "home": {
+        "name": "Стад Франсе",
+        "badge": "SFP",
+        "color": "#31546c",
+        "players": [
+          "Jack Iscaro",
+          "Giacomo Nicotera",
+          "Paul Alo-Emile",
+          "Pierre-Henri Azagoh",
+          "Setareki Turagacoke",
+          "Juan Martin Scelzo",
+          "Romain Briatte",
+          "Yoan Tanga",
+          "Paul Abadie",
+          "Louis Carbonel",
+          "Israel Leota",
+          "Tani Vili",
+          "Jérémy Ward",
+          "Peniasi Dakuwaqa",
+          "Léo Barré",
+          "Tomasi Maka",
+          "Thomas Bué",
+          "Braxton Asi",
+          "Paul Gabrillagues",
+          "Tanginoa Halaifonua",
+          "Louis Foursans Bourdette",
+          "Julien Delbouis",
+          "Mathis Ibo"
+        ]
+      },
+      "away": {
+        "name": "Нортгемптон",
+        "badge": "NOR",
+        "color": "#257550",
+        "players": [
+          "Danilo Fischetti",
+          "Robbie Smith",
+          "Luke Green",
+          "Tom Lockett",
+          "JJ Van Der Mescht",
+          "Alex Coles",
+          "Tom Pearson",
+          "Callum Chick",
+          "Archie McParland",
+          "Fin Smith",
+          "George Hendy",
+          "Rory Hutchinson",
+          "Edoardo Todaro",
+          "Tommy Freeman",
+          "James Pater",
+          "Craig Wright",
+          "Oliver Scola",
+          "Ion Neculai",
+          "Ed Prowse",
+          "Josh Kemeny",
+          "Jonny Weimann",
+          "Fraser Dingwall",
+          "Ollie Sleightholme"
         ]
       }
     }
