@@ -4,6 +4,7 @@
   "featured": [
     "2026-12-10-provence-brive",
     "2026-12-11-colomiers-montauban",
+    "2026-12-11-angouleme-beziers",
     "2026-12-11-dax-biarritz",
     "2026-12-11-glasgow-pau",
     "2026-12-11-stade-francais-northampton",
@@ -7192,6 +7193,94 @@
           "Mael CASTEL",
           "Maxime ESPEUT",
           "Sidi Mohamed DIALLO"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-11-angouleme-beziers",
+      "start": "2026-12-11T21:30:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "14-й тур",
+      "status": "scheduled",
+      "venue": "Шанзи",
+      "city": "Ангулем",
+      "country": "FR",
+      "video": "https://vk.ru/video_ext.php?oid=-175058841&id=456241337&hash=cf67ee2ee20eed7f&hd=3",
+      "introTitle": "Перед матчем",
+      "intro": "В Ангулеме игру хозяев будут вести Алексис Леврон и Поль Бержес. У «Безье» под девятым и десятым номерами выйдут Адриен Бо и Дамьен Анон. Оригинальный звук.",
+      "officials": {
+        "referee": "Julien Camus",
+        "assistants": "Stephane Coulon и Ludovic Legendre",
+        "tmo": "Stephane Boyer",
+        "fourth": "Sylvain Rameau",
+        "fifth": "Christopher Chaigneau"
+      },
+      "sources": [
+        {
+          "label": "Протокол и заявки — LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j14/12113-angouleme-beziers/compositions"
+        }
+      ],
+      "home": {
+        "name": "Ангулем",
+        "badge": "SAXV",
+        "color": "#713743",
+        "players": [
+          "Sami ZOUHAIR",
+          "Gabin GARAULT",
+          "Seydou DIAKITE",
+          "Richard Tamanui ARNOLD",
+          "Giorgi JAVAKHIA",
+          "Clement SENTUBERY",
+          "Hubert TEXIER",
+          "Samuel NOLLET",
+          "Alexis LEVRON",
+          "Paul BERGES",
+          "Nathan FARISSIER",
+          "Ledua MAU",
+          "Louis GARNIER",
+          "Kaminieli RASAKU",
+          "Noe DARRELATOUR",
+          "Mamoudou Alain MEITE",
+          "Georgy BALAKAREV",
+          "Leo MORAND BRUYAT",
+          "Matthew BEUKEBOOM",
+          "Adrian MITU",
+          "Baptiste ESCOFFRE",
+          "Arthur PROULT",
+          "Pone FAAMAUSILI"
+        ]
+      },
+      "away": {
+        "name": "Безье",
+        "badge": "ASBH",
+        "color": "#952335",
+        "players": [
+          "Luka GOGINAVA",
+          "Yanis LOCKWOOD",
+          "Julien RASAMOELINA",
+          "Cameron DODSON",
+          "Jérôme DUFOUR",
+          "Thomas CANALETA",
+          "Clément ANCELY",
+          "Antoine PAYRASTRE",
+          "Adrien BAU",
+          "Damien ANON",
+          "Nathan BOSSO",
+          "Tanguy JAILLON",
+          "Malakai Fonokalafi FEKITOA",
+          "Paul REAU",
+          "Barnabé MECHENTEL",
+          "Yahnis EL MASLOUHI",
+          "Omar ODISHVILI",
+          "Nathan SERRES",
+          "Apisalome Tegumailagi KURUISAQILA",
+          "Matthieu FRERET",
+          "Martin VERDU",
+          "Pierre COURTAUD",
+          "Luka AZARIASHVILI"
         ]
       }
     },
