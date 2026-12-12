@@ -27,7 +27,13 @@ def validate(data):
   assert datetime.fromisoformat(m['start']).utcoffset() is not None
   u=urlsplit(m['video']);q=parse_qs(u.query)
   assert u.scheme=='https' and u.hostname in ['vk.ru','vkvideo.ru'] and u.path=='/video_ext.php'
-  assert all(q.get(k) for k in ['oid','id','hash'])
+  assert all(q.get(k) for k in ['oid','id'])
+  if 'watchUrl' in m:
+   watch=urlsplit(m['watchUrl'])
+   assert watch.scheme=='https' and watch.netloc=='vkvideo.ru'
+   assert watch.path==f"/video{q['oid'][0]}_{q['id'][0]}"
+  else:
+   assert q.get('hash')
   for t in ([] if m.get('sessionTitle') else [m['home'],m['away']]):
    assert t['name'] and re.fullmatch(r'#[0-9a-fA-F]{6}',t['color'])
    assert len(t['players']) in [0,23], 'Use full confirmed 23 or empty pending lineup'
@@ -109,6 +115,8 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  lineup_jump='<a class="lineup-jump" href="#lineups-title">К составам команд ↓</a>' if any(m.get(side,{}).get('players') for side in ('home','away')) else ''
  stream=f'''<div class="stream-heading"><div><span class="match-kicker">Трансляция матча</span><h1 id="stream-title">{e(name(m))}</h1>{lineup_jump}</div><span class="stream-time" data-state="{e(m['status'])}">{e(initial_label)}</span></div><div class="responsive-video"><iframe src="{e(m['video'])}" title="Трансляция матча {e(name(m))}" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen></iframe></div>'''
  stream_after=f'''<p class="stream-help">Если эфир не запустился автоматически, нажмите кнопку воспроизведения в центре окна.</p><p class="stream-help"><a id="shareMatch" href="{url(m)}">Постоянная ссылка на матч</a> <span id="shareStatus" role="status"></span></p>'''
+ if m.get('watchUrl'):
+  stream+=f'<p class="stream-help"><a href="{e(m["watchUrl"])}">Открыть трансляцию в VK Видео</a></p>'
  players=json.loads((ROOT/'assets/players/players.json').read_text())['players']
  aliases={n.lower().replace('ё','е'):p['id'] for p in players for n in [p['name'],*p.get('aliases',[])]}
  def li(p):
