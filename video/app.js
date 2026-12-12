@@ -31,11 +31,11 @@ async function read(path, signal, html=false) {
   return html ? response.text() : response.json();
 }
 const matchName = m => m.sessionTitle || [m.home.name,m.away.name].join(' — ');
-function status(m) {
+function status(m, now=Date.now()) {
   if (m.status==='cancelled') return 'Отменён';
   if (m.status==='postponed') return 'Перенесён';
-  if (RugbyMatchSelection.finished(m,Date.now())) return 'Завершён';
-  return Date.parse(m.start)<=Date.now() ? 'В эфире' : 'Предстоит';
+  if (RugbyMatchSelection.finished(m,now)) return 'Завершён';
+  return m.status==='live' || Date.parse(m.start)<=now ? 'В эфире' : 'Предстоит';
 }
 async function support(parent,signal) {
   const box=el(parent,'section',null,'panel');
@@ -101,12 +101,19 @@ async function matches(view,p,signal) {
   el(view,'h1','Матч-центр');
   const ids=new Set(data.featured);
   const list=data.matches.filter(m=>ids.has(m.id)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-  const focus=list.find(m=>m.id===data.defaultMatch) || RugbyMatchSelection.choose(list,Date.now());
-  if (!focus) { el(view,'p','В расписании пока нет матчей.'); return; }
-  const hero=link(view,'',route('matches',{id:focus.id}),'hero');
-  el(hero,'small',status(focus)+' · '+focus.competition);
-  el(hero,'strong',matchName(focus));
-  el(hero,'span','Открыть трансляцию');
+  const now=Date.now();
+  const highlights=list.filter(m=>status(m,now)==='В эфире');
+  if (!highlights.length) {
+    const focus=list.find(m=>m.id===data.defaultMatch) || RugbyMatchSelection.choose(list,now);
+    if (!focus) { el(view,'p','В расписании пока нет матчей.'); return; }
+    highlights.push(focus);
+  }
+  for (const match of highlights) {
+    const hero=link(view,'',route('matches',{id:match.id}),'hero');
+    el(hero,'small',status(match,now)+' · '+match.competition);
+    el(hero,'strong',matchName(match));
+    el(hero,'span','Открыть трансляцию');
+  }
   let last;
   for (const m of list) {
     const start=new Date(m.start);
@@ -115,7 +122,7 @@ async function matches(view,p,signal) {
     last=label;
     const row=link(view,'',route('matches',{id:m.id}));
     el(row,'small',clock.format(start)+' МСК · '+m.competition);
-    el(row,'strong',matchName(m)); el(row,'small',status(m));
+    el(row,'strong',matchName(m)); el(row,'small',status(m,now));
   }
 }
 async function library(view,p,signal) {
