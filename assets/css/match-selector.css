@@ -11,10 +11,36 @@
 @media(max-width:380px){.match-selector a{padding:8px}.match-selector a strong{font-size:.8rem}.match-selector a small{font-size:.64rem}}
 
 .match-countdown[hidden]{display:none}
-.match-countdown-wrap[data-state="live"] .live-dot,.match-selector .confirmed-live::before{background:#83df83;box-shadow:none}
-.match-selector a .confirmed-live{color:#abedab}
-.match-selector .confirmed-live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.match-countdown-wrap:is([data-state="started"],[data-state="scheduled"],[data-state="finished"],[data-state="postponed"],[data-state="cancelled"]) .live-dot{background:#aab1aa;box-shadow:none}
+.match-countdown-wrap .live-dot { background: #aab1aa; box-shadow: none; }
+:is(#matchCountdown, .match-stream .stream-time, .match-selector a small.card-status):is([data-state="live"], [data-state="started"]) {
+  color: #ff828c;
+  font-weight: 750;
+}
+:is(#matchCountdown, .match-stream .stream-time, .match-selector a small.card-status)[data-state="finished"] {
+  color: #95c7ff;
+  font-weight: 500;
+}
+#matchCountdown:is([data-state="started"], [data-state="live"], [data-state="finished"]) .live-dot { display: none; }
+:is(#matchCountdown:is([data-state="live"], [data-state="started"]) #countdownLabel, .stream-time:is([data-state="live"], [data-state="started"]), .card-status:is([data-state="live"], [data-state="started"]))::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-inline-end: .45em;
+  vertical-align: .1em;
+  border-radius: 50%;
+  background: currentColor;
+}
+:is(#matchCountdown[data-state="finished"] #countdownLabel, .stream-time[data-state="finished"], .card-status[data-state="finished"])::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .35em;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='7'/%3E%3Cpath d='m4.5 8 2.4 2.4 4.6-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 .archive-shortcut{display:flex;justify-content:flex-end;padding-top:8px}
 .archive-shortcut a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #82975e;border-radius:8px;color:#d3f399;background:#152017;text-decoration:none;font-weight:700}

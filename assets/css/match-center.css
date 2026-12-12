@@ -63,12 +63,6 @@ body.match-page{background:#070908}
   background: rgba(8, 15, 13, .52);
   color: #d3ddd7;
 }
-body:has(#matchCountdown[data-state="live"]) .stream-time::before {
-  content: "● LIVE";
-  margin-inline-end: .6em;
-  color: #c9f64b;
-  font-weight: 750;
-}
 .match-stream .responsive-video {
   border-color: rgba(179, 204, 189, .28);
   border-radius: 0 0 16px 16px;

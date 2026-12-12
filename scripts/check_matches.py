@@ -43,7 +43,7 @@ for path,text in outputs(data).items():
    assert (ROOT/urlsplit(a['href']).path.lstrip('/')/'index.html').exists()
  if match['status']=='finished':
   label='Сессия завершена' if match.get('sessionTitle') else 'Матч завершён'
-  assert f'<span class="stream-time">{label}</span>' in text
+  assert f'<span class="stream-time" data-state="finished">{label}</span>' in text
   if not match.get('sessionTitle'):assert 'data-state="finished"' in text
  assert text.count('id="project-support"')==1
  assert text.index('</iframe>') < text.index('id="project-support"') < text.index('id="copySupportCard"')

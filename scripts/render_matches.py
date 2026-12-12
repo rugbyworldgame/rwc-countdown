@@ -37,7 +37,10 @@ def validate(data):
 
 def selector(featured,current,collapsed_days):
  if len(featured)<2:return ''
- def live(m):return '<small class="confirmed-live">В эфире</small>' if m['status']=='live' else ''
+ def card_status(m):
+  state=m['status']
+  label={'live':'В эфире','finished':('Сессия завершена' if m.get('sessionTitle') else 'Матч завершён')}.get(state,'')
+  return f'<small class="card-status" data-state="{state}"'+('' if label else ' hidden')+f'>{label}</small>'
  days={}
  for m in featured:
   days.setdefault(date(m).date(),[]).append(m)
@@ -50,7 +53,7 @@ def selector(featured,current,collapsed_days):
    session=m.get('sessionTitle')
    style=' class="session-card"' if m.get('wideCard') else ''
    subtitle=m['stage']+' · Оригинальный звук' if session else m['competition']
-   cards.append(f'<a{style} href="{url(m)}"{selected}><small>{time(m)} МСК · {e(m.get('selectorSubtitle',subtitle))}</small><strong>{e(m.get('selectorTitle',name(m)))}</strong>{live(m)}</a>')
+   cards.append(f'<a{style} href="{url(m)}"{selected}><small>{time(m)} МСК · {e(m.get('selectorSubtitle',subtitle))}</small><strong>{e(m.get('selectorTitle',name(m)))}</strong>{card_status(m)}</a>')
   links=''.join(cards)
   heading=f'{weekdays[day.weekday()]}, {shortdate(matches[0])}'
   grid=f'<div class="match-day-grid">{links}</div>'
@@ -104,7 +107,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  <div class="match-venue">Стадион «{e(m['venue'])}» · {e(m['city'])}</div>
  <div class="match-countdown-wrap" id="matchCountdown" data-state="{e(m['status'])}"><span class="live-dot" aria-hidden="true"></span><span id="countdownLabel">{e(initial_label)}</span><div class="match-countdown" id="countdownValues" hidden>'''+''.join(f'<b><strong id="match{k}">—</strong><small>{v}</small></b>' for k,v in [('Days','дн.'),('Hours','ч.'),('Minutes','мин.'),('Seconds','сек.')])+'''</div></div></div></section>'''
  lineup_jump='<a class="lineup-jump" href="#lineups-title">К составам команд ↓</a>' if any(m.get(side,{}).get('players') for side in ('home','away')) else ''
- stream=f'''<div class="stream-heading"><div><span class="match-kicker">Трансляция матча</span><h1 id="stream-title">{e(name(m))}</h1>{lineup_jump}</div><span class="stream-time">{e(initial_label)}</span></div><div class="responsive-video"><iframe src="{e(m['video'])}" title="Трансляция матча {e(name(m))}" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen></iframe></div>'''
+ stream=f'''<div class="stream-heading"><div><span class="match-kicker">Трансляция матча</span><h1 id="stream-title">{e(name(m))}</h1>{lineup_jump}</div><span class="stream-time" data-state="{e(m['status'])}">{e(initial_label)}</span></div><div class="responsive-video"><iframe src="{e(m['video'])}" title="Трансляция матча {e(name(m))}" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen></iframe></div>'''
  stream_after=f'''<p class="stream-help">Если эфир не запустился автоматически, нажмите кнопку воспроизведения в центре окна.</p><p class="stream-help"><a id="shareMatch" href="{url(m)}">Постоянная ссылка на матч</a> <span id="shareStatus" role="status"></span></p>'''
  players=json.loads((ROOT/'assets/players/players.json').read_text())['players']
  aliases={n.lower().replace('ё','е'):p['id'] for p in players for n in [p['name'],*p.get('aliases',[])]}

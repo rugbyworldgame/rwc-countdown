@@ -2,7 +2,7 @@
   const config = document.getElementById('match-config');
   if (!config) return;
   const match = JSON.parse(config.textContent);
-  const {start,status} = match;
+  const {start} = match;
   const target = Date.parse(start), label = document.getElementById('countdownLabel');
   const values = document.getElementById('countdownValues');
   const wrap = document.getElementById('matchCountdown');
@@ -18,24 +18,46 @@
     });
   }
   const streamTime = document.querySelector('.stream-time');
-  const statusText = label?.textContent;
+  const cards = Array.from(document.querySelectorAll('.card-status'), badge => ({
+    badge, fixture: fixtures.get(badge.closest('a').pathname)
+  }));
+  function stateOf(fixture, now) {
+    if (finished(fixture, now)) return 'finished';
+    if (fixture.status === 'scheduled' && now >= Date.parse(fixture.start)) return 'started';
+    return fixture.status;
+  }
+  function statusLabel(state, session) {
+    switch (state) {
+      case 'live': return 'В эфире';
+      case 'started': return session ? 'Сессия началась' : 'Матч начался';
+      case 'finished': return session ? 'Сессия завершена' : 'Матч завершён';
+      case 'postponed': return 'Матч перенесён';
+      case 'cancelled': return 'Матч отменён';
+      default: return '';
+    }
+  }
   function tick() {
     const now=Date.now(), left=target-now;
     refreshDays(now);
-    if (finished(match,now)) {
-      const message=match.session?'Сессия завершена':'Матч завершён';
-      if (streamTime) streamTime.textContent=message;
-      if (label) label.textContent=message;
-      if (values) values.hidden = true;
-      if (wrap) wrap.dataset.state = 'finished';
-      return;
+    for (const {badge, fixture} of cards) {
+      if (!fixture) continue;
+      const state = stateOf(fixture, now);
+      if (badge.dataset.state === state) continue;
+      badge.dataset.state = state;
+      badge.textContent = statusLabel(state, fixture.session);
+      badge.hidden = !badge.textContent;
+    }
+    const state = stateOf(match, now);
+    const message = statusLabel(state, match.session);
+    if (streamTime && message) {
+      streamTime.dataset.state = state;
+      streamTime.textContent = message;
     }
     if (!label || !wrap || !values) return;
-    if (status !== 'scheduled' || left<=0) {
-      values.hidden=true;
-      wrap.dataset.state=status === 'scheduled' ? 'started' : status;
-      label.textContent=status==='scheduled' ? (match.session?'Сессия началась':'Матч начался') : statusText;
-      if (streamTime) streamTime.textContent=label.textContent;
+    wrap.dataset.state = state;
+    if (message) {
+      label.textContent = message;
+      values.hidden = true;
       return;
     }
     label.textContent='До стартового свистка'; values.hidden=false;
