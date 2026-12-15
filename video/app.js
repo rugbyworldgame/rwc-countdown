@@ -1,4 +1,5 @@
 // The preview and the installed app both read the published editorial sources.
+import {mountLibrarySearch,restoreLibrarySearch,searchContext} from './library-search.js';
 const site = 'https://rugby2027.ru';
 const main = document.querySelector('main');
 const day = new Intl.DateTimeFormat('ru', {weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Moscow'});
@@ -131,8 +132,9 @@ async function library(view,p,signal) {
   const tour=catalog[t], season=tour?.seasons[y];
   if (!season) {
     el(view,'h1','Библиотека регби');
-    link(view,'Поиск по всему архиву',site+'/library/','pill');
+    if (mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rerender:render})) return;
     for (const [id,entry] of Object.entries(catalog)) {
+      if (p.get('tour') && id!==p.get('tour')) continue;
       const box=el(view,'details'); el(box,'summary',entry.title);
       for (const [year,meta] of Object.entries(entry.seasons).reverse()) {
         const a=link(box,year,route('library',{t:id,y:year})); el(a,'small','Записей · '+meta.count);
@@ -146,7 +148,8 @@ async function library(view,p,signal) {
     const week=weeks.find(w=>w.id===p.get('w'));
     const match=week?.matches.find(m=>String(m.num)===p.get('n'));
     if (!match) throw Error('recording');
-    link(view,'‹ '+y,back,'back');
+    const context=searchContext(p);
+    link(view,context.q?'‹ К результатам поиска':'‹ '+y,context.q?route('library',context):back,'back');
     el(view,'p',[tour.title,y,week.name].filter(Boolean).join(' · '));
     const title=el(view,'h1');
     const select=el(view,'select'); select.setAttribute('aria-label','Версия записи');
@@ -208,7 +211,10 @@ async function render(reset=true) {
   const view=document.createElement('section');
   try {
     await pages[key](view,new URLSearchParams(query),signal);
-    if (!signal.aborted) main.replaceChildren(view);
+    if (!signal.aborted) {
+      main.replaceChildren(view);
+      restoreLibrarySearch(view);
+    }
   } catch {
     if (signal.aborted) return;
     main.replaceChildren(); el(main,'h1','Данные недоступны'); el(main,'p','Проверьте подключение и обновите раздел.');
