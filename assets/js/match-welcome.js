@@ -32,51 +32,53 @@ function write(state) {
 }
 
 export function mountWelcome(slot) {
-  if (slot.querySelector('.mc-welcome') || !slot.querySelector('#project-support.match-gift')) return;
+  const intro = slot.querySelector('#project-support.match-gift .gift-intro > p');
+  if (!intro || slot.querySelector('.mc-support-note')) return;
   const root = document.createElement('div');
-  root.className = 'mc-welcome';
+  root.className = 'mc-support-note';
   root.innerHTML = `
-    <div class="mc-welcome-bar">
-      <button type="button" class="mc-welcome-toggle" aria-expanded="false" aria-controls="mc-letter">
-        Обращение к зрителям
-      </button>
-      <div class="mc-preference ym-hide-content">
+    <div class="mc-summary">
+      Ваша поддержка помогает нам вести эфиры и пополнять архив матчей.
+      <button type="button" class="mc-settings" aria-expanded="false" aria-controls="mc-options">Напоминания</button>
+      <div class="mc-options ym-hide-content" id="mc-options" hidden>
         <label><input type="checkbox" autocomplete="off" aria-describedby="mc-privacy">Напоминать о поддержке</label>
-        <small id="mc-privacy">С третьего уикенда, не чаще раза в 30 дней. Счётчик хранится в этом браузере.</small>
+        <small id="mc-privacy">С третьего уикенда, не чаще раза в 30 дней. Посещения считаются только в этом браузере.</small>
       </div>
     </div>
-    <aside id="mc-letter" class="mc-letter" aria-labelledby="mc-greeting" hidden>
-      <h2 id="mc-greeting">Рады, что вы с нами!</h2>
-      <p>Хочется, чтобы самой сложной задачей в регбийные выходные оставался выбор матча. Особенно когда их одновременно три.</p>
-      <p>Каждую неделю мы собираем трансляции, готовим составы и превью, пополняем библиотеку мирового регби.</p>
-      <p>Если Матч-центр стал частью ваших регбийных выходных, будем благодарны за поддержку его дальнейшего развития.</p>
-      <div class="mc-letter-actions">
-        <a href="#project-support">Поддержать Матч-центр</a>
+    <div class="mc-reminder" hidden>
+      <span id="mc-greeting">Рады, что вы с нами! Если Матч-центр стал частью ваших выходных, будем благодарны за поддержку.</span>
+      <div class="mc-reminder-actions">
         <button type="button" class="mc-already">Я уже поддерживаю</button>
         <button type="button" class="mc-close">Закрыть</button>
       </div>
-    </aside>
-    <span class="mc-feedback" role="status"></span>`;
+    </div>
+    <span class="mc-result" role="status"></span>`;
 
-  const toggle = root.querySelector('.mc-welcome-toggle');
+  const summary = root.querySelector('.mc-summary');
+  const toggle = root.querySelector('.mc-settings');
+  const preference = root.querySelector('.mc-options');
   const box = root.querySelector('input');
-  const letter = root.querySelector('.mc-letter');
-  const feedback = root.querySelector('.mc-feedback');
+  const letter = root.querySelector('.mc-reminder');
+  const feedback = root.querySelector('.mc-result');
   let observer;
-  let automatic = false;
 
-  function display(open, auto = false) {
-    observer?.disconnect();
-    automatic = open && auto;
-    letter.hidden = !open;
+  function settings(open) {
+    preference.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function display(open) {
+    observer?.disconnect();
+    settings(false);
+    summary.hidden = open;
+    letter.hidden = !open;
     feedback.textContent = '';
   }
 
   function unavailable() {
     box.checked = false;
-    root.querySelector('.mc-preference').hidden = true;
-    if (automatic) display(false);
+    toggle.hidden = true;
+    display(false);
   }
 
   // Start the cooldown only if the visitor actually reaches the greeting.
@@ -97,7 +99,7 @@ export function mountWelcome(slot) {
     try {
       const state = read();
       box.checked = Boolean(state);
-      if (automatic && (!state || state.until > Date.now())) display(false);
+      if (!letter.hidden && (!state || state.until > Date.now())) display(false);
     } catch { unavailable(); }
   }
 
@@ -116,11 +118,11 @@ export function mountWelcome(slot) {
         write(state);
       }
       if (state.count < 3 || state.last !== key || state.until > now ||
-          !letter.hidden || location.hash === '#project-support') return;
-      display(true, true);
+          !letter.hidden || !preference.hidden || location.hash === '#project-support') return;
+      display(true);
       if (!window.IntersectionObserver) { pause(); return; }
       observer = new IntersectionObserver(entries => {
-        if (!automatic || !entries.some(entry => entry.isIntersecting)) return;
+        if (letter.hidden || !entries.some(entry => entry.isIntersecting)) return;
         observer.disconnect();
         pause();
       });
@@ -128,18 +130,15 @@ export function mountWelcome(slot) {
     } catch { unavailable(); }
   }
 
-  toggle.addEventListener('click', () => {
-    if (letter.hidden) display(true);
-    else dismiss();
+  toggle.addEventListener('click', () => settings(preference.hidden));
+  summary.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || preference.hidden) return;
+    settings(false);
+    toggle.focus({preventScroll:true});
   });
   root.querySelector('.mc-close').addEventListener('click', dismiss);
   letter.addEventListener('keydown', e => {
     if (e.key === 'Escape') dismiss();
-  });
-  // The existing menu.js handler scrolls to the permanent payment choices.
-  letter.querySelector('a').addEventListener('click', () => {
-    display(false);
-    pause();
   });
   root.querySelector('.mc-already').addEventListener('click', () => {
     display(false);
@@ -161,7 +160,7 @@ export function mountWelcome(slot) {
         write({enabled:true, count:first === null ? 0 : 1, last:first ?? 0, until:0});
       } else {
         write(null);
-        if (automatic) display(false);
+        if (!letter.hidden) display(false);
       }
       feedback.textContent = '';
     } catch {
@@ -169,7 +168,8 @@ export function mountWelcome(slot) {
       feedback.textContent = 'Браузер не смог сохранить настройку.';
     }
   });
-  slot.append(root);
+  // Only replace the existing caption. The open payment controls stay in place.
+  intro.replaceWith(root);
   window.addEventListener('storage', e => {
     if (e.key === KEY || e.key === null) sync();
   });

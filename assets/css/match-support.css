@@ -46,49 +46,28 @@
   .gift-actions { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: .5rem; }
 }
 
-/* The optional letter is in normal flow below the open payment panel. */
-.mc-welcome { margin: -.35rem 0 1rem; color: #e8e9e3; font-size: .9rem; }
-.mc-welcome [hidden] { display: none; }
-.mc-welcome-bar, .mc-letter-actions {
-  display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center;
+/* Reuse the short caption above the existing payment options. */
+.mc-support-note {
+  margin: .3rem 0 .5rem; color: #e5e3dd;
+  font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere;
 }
-.mc-welcome-bar { justify-content: space-between; padding-inline: .5rem; }
-.mc-welcome button, .mc-welcome a, .mc-preference label {
-  display: inline-flex; align-items: center; justify-content: center;
-  font: inherit; font-weight: 650; color: inherit; min-height: 44px; cursor: pointer;
+.mc-support-note [hidden] { display: none; }
+.mc-support-note button {
+  background: none; border: 0; padding: 0; min-height: 1.75rem;
+  color: #ebcb8f; font: inherit; font-size: .875rem; font-weight: 600;
+  cursor: pointer; text-decoration: underline; text-underline-offset: .2em;
 }
-.mc-welcome button { background: none; border: 0; padding: 0; }
-.mc-welcome .mc-welcome-toggle { gap: .7rem; color: #ebcb8f; }
-.mc-welcome-toggle::after {
-  content: ""; display: block; width: .45rem; height: .45rem;
-  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+.mc-support-note button:hover { color: #fff; }
+.mc-support-note :is(button,input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.mc-options { margin-top: .25rem; max-width: 46ch; }
+.mc-options label {
+  display: inline-flex; align-items: center; gap: .55rem;
+  min-height: 2.5rem; cursor: pointer; font-weight: 600;
 }
-.mc-welcome-toggle[aria-expanded=true]::after { transform: rotate(225deg); }
-.mc-preference { font-size: .85rem; text-align: right; color: #d3d8d4; }
-.mc-preference label { gap: .55rem; }
-.mc-preference input { margin: 0; width: 1.12rem; height: 1.12rem; accent-color: #e7c789; }
-.mc-preference small { display: block; color: #adb6b0; font-size: .78rem; line-height: 1.55; }
-.mc-letter {
-  margin-top: 1rem; padding: clamp(1.05rem,3vw,2rem);
-  border: 1px solid #49564d; border-radius: 16px;
-  background: linear-gradient(115deg,#18241e,#111714);
+.mc-options input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #e7c789; }
+.mc-options small { display: block; color: #c3c4bd; font-size: .8125rem; }
+.mc-reminder-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem;
 }
-.mc-letter h2 { font-size: clamp(1.5rem,3vw,2rem); margin: 0 0 .85rem; line-height: 1.16; }
-.mc-letter p { max-width: 76ch; font-size: 1rem; line-height: 1.6; margin: .55rem 0; color: #d3dbd6; }
-.mc-letter-actions { margin-top: 1rem; }
-.mc-letter-actions a {
-  padding: .8rem 1rem; text-align: center; border-radius: 8px; background: #e7c789; color: #1c1a16;
-}
-.mc-letter-actions a:hover { background: #f2d8a6; }
-.mc-welcome button:hover { text-decoration: underline; text-underline-offset: .22em; }
-.mc-letter-actions .mc-close { margin-inline-start: auto; }
-.mc-welcome :is(button,input,a):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.mc-feedback:not(:empty) { display: block; margin-top: .6rem; color: #d3dbd6; }
-@media (max-width: 860px) {
-  .mc-welcome-bar { align-items: flex-start; flex-direction: column; gap: 0; }
-  .mc-preference { text-align: left; }
-}
-@media (max-width: 580px) {
-  .mc-letter-actions { gap: .25rem .75rem; }
-  .mc-letter-actions a { width: 100%; }
-}
+.mc-reminder-actions button { min-height: 2.5rem; }
+.mc-result:not(:empty) { display: block; margin-top: .25rem; }
