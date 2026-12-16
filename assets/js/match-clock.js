@@ -92,3 +92,13 @@
     }
   });
 })();
+
+// Optional, isolated from the player, fixture selection and payment controls.
+if (window.self === window.top) {
+  const supportSlot = document.querySelector('.match-stream #project-support-slot');
+  if (supportSlot) {
+    import('/assets/js/match-welcome.js?v=1')
+      .then(({ mountWelcome }) => mountWelcome(supportSlot))
+      .catch(() => { /* Keep the original support block available. */ });
+  }
+}
