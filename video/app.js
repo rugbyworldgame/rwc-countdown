@@ -84,8 +84,29 @@ function player(parent,src,title) {
   frame.allowFullscreen=true; frame.title=title; frame.src=url.href;
   return frame;
 }
+async function loadSchedule(signal) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    signal.addEventListener('abort', cancel, {once:true});
+    const timeout = setTimeout(cancel, 15000);
+    try {
+      if (!globalThis.RugbyMatchSelection) {
+        await import('../assets/js/match-selection.js?retry=' + Date.now());
+      }
+      const data = await read('/data/matches.json', controller.signal);
+      if (!Array.isArray(data.matches) || !Array.isArray(data.featured)) throw Error('schedule');
+      return data;
+    } catch (error) {
+      if (signal.aborted || attempt === 1) throw error;
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener('abort', cancel);
+    }
+  }
+}
 async function matches(view,p,signal) {
-  const data=await read('/data/matches.json',signal);
+  const data=await loadSchedule(signal);
   if (p.has('id')) {
     const m=data.matches.find(x=>x.id===p.get('id'));
     if (!m) throw Error('match');
@@ -206,23 +227,43 @@ async function render(reset=true) {
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash==='#'+key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   }
-  main.replaceChildren(); el(main,'p','Загрузка…').setAttribute('role','status');
+  const refreshing = !reset && listing() && main.querySelector('[data-schedule]');
+  if (!refreshing) {
+    main.replaceChildren();
+    el(main,'p','Загрузка…').setAttribute('role','status');
+  }
   if (reset) window.scrollTo(0,0);
   const view=document.createElement('section');
   try {
     await pages[key](view,new URLSearchParams(query),signal);
     if (!signal.aborted) {
+      if (listing()) view.dataset.schedule = 'true';
       main.replaceChildren(view);
       restoreLibrarySearch(view);
     }
-  } catch {
+  } catch (error) {
     if (signal.aborted) return;
-    main.replaceChildren(); el(main,'h1','Данные недоступны'); el(main,'p','Проверьте подключение и обновите раздел.');
+    console.error('Ошибка загрузки раздела',key,error);
+    main.replaceChildren();
+    if (key === 'matches') {
+      el(main,'h1','Матч-центр');
+      el(main,'p','Не удалось загрузить матчи. Повторите попытку или откройте матч-центр на сайте.');
+      link(main,'Матч-центр на сайте',site+'/match-center/','pill');
+    } else {
+      el(main,'h1','Данные недоступны');
+      el(main,'p','Проверьте подключение и обновите раздел.');
+    }
     el(main,'button','Повторить').onclick=()=>render(false);
   }
 }
 const listing=()=>['','#matches'].includes(location.hash);
 window.addEventListener('hashchange',()=>render());
+document.querySelector('nav a[href="#matches"]').addEventListener('click', event => {
+  if (location.hash === '#matches') {
+    event.preventDefault();
+    render();
+  }
+});
 window.addEventListener('offline',()=>{ if (listing()) render(false); });
 window.addEventListener('online',()=>{ if (!main.querySelector('iframe')) render(false); });
 document.addEventListener('visibilitychange',()=>{if (!document.hidden && listing()) render(false);});
