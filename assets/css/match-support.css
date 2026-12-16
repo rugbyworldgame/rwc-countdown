@@ -45,29 +45,3 @@
   .gift-mobile { display: block; }
   .gift-actions { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: .5rem; }
 }
-
-/* Reuse the short caption above the existing payment options. */
-.mc-support-note {
-  margin: .3rem 0 .5rem; color: #e5e3dd;
-  font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere;
-}
-.mc-support-note [hidden] { display: none; }
-.mc-support-note button {
-  background: none; border: 0; padding: 0; min-height: 1.75rem;
-  color: #ebcb8f; font: inherit; font-size: .875rem; font-weight: 600;
-  cursor: pointer; text-decoration: underline; text-underline-offset: .2em;
-}
-.mc-support-note button:hover { color: #fff; }
-.mc-support-note :is(button,input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.mc-options { margin-top: .25rem; max-width: 46ch; }
-.mc-options label {
-  display: inline-flex; align-items: center; gap: .55rem;
-  min-height: 2.5rem; cursor: pointer; font-weight: 600;
-}
-.mc-options input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #e7c789; }
-.mc-options small { display: block; color: #c3c4bd; font-size: .8125rem; }
-.mc-reminder-actions {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem;
-}
-.mc-reminder-actions button { min-height: 2.5rem; }
-.mc-result:not(:empty) { display: block; margin-top: .25rem; }
