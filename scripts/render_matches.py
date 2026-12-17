@@ -31,7 +31,8 @@ def validate(data):
   if 'watchUrl' in m:
    watch=urlsplit(m['watchUrl'])
    assert watch.scheme=='https' and watch.netloc=='vkvideo.ru'
-   assert watch.path==f"/video{q['oid'][0]}_{q['id'][0]}"
+   video_id=f"{q['oid'][0]}_{q['id'][0]}"
+   assert watch.path in (f"/video{video_id}",f"/live{video_id}")
   else:
    assert q.get('hash')
   for t in ([] if m.get('sessionTitle') else [m['home'],m['away']]):
