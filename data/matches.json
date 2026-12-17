@@ -2,6 +2,7 @@
   "version": 1,
   "collapsedDays": [],
   "featured": [
+    "2026-12-17-dax-grenoble",
     "2026-12-18-nevers-provence",
     "2026-12-18-oyonnax-colomiers",
     "2026-12-18-newcastle-bath",
@@ -9284,6 +9285,93 @@
           "Baptiste Escoffre",
           "Louis Garnier",
           "Pone Faamausili"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-17-dax-grenoble",
+      "start": "2026-12-17T23:00:00+03:00",
+      "international": false,
+      "competition": "Про Д2",
+      "season": "2026/27",
+      "stage": "15-й тур",
+      "status": "scheduled",
+      "venue": "Морис-Буайо",
+      "city": "Дакс",
+      "country": "FR",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241369",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241369",
+      "introTitle": "Перед матчем",
+      "intro": "«Дакс» принимает «Гренобль» на стадионе «Морис-Буайо». Главный судья встречи — Pierre Baptiste Nuchy.",
+      "officials": {
+        "referee": "Pierre Baptiste Nuchy",
+        "assistants": "Quentin Sfez и Mickael Simon",
+        "tmo": "Mourad Zitouni"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j15/12122-dax-grenoble"
+        }
+      ],
+      "home": {
+        "name": "Дакс",
+        "badge": "USD",
+        "color": "#284663",
+        "players": [
+          "Raphael Laboille",
+          "Louis Barrere",
+          "Diogo Joel De Almeida Hasse Ferreira",
+          "Charles Matthews",
+          "Samuel Derek Wasley",
+          "Arnaud Aletti",
+          "Malo Hannoyer",
+          "Frédérick Kenyon Lockwood",
+          "Paul Ravier",
+          "Romuald Seguy",
+          "Jope Naseara",
+          "Ratu Jekope Tubeimomo Sovau",
+          "Louis Couget",
+          "Naim Ben Alla",
+          "Théo Duprat",
+          "Ian Boubila",
+          "Thibaud Drean",
+          "David Lolohea",
+          "Etienne Loiret",
+          "Brice Ferrer",
+          "Sylvère Reteau",
+          "Hugo Cerisier",
+          "Benjamin Puntous"
+        ]
+      },
+      "away": {
+        "name": "Гренобль",
+        "badge": "FCG",
+        "color": "#214995",
+        "players": [
+          "Zack Gauthier",
+          "Bastien Soury",
+          "Giorgi Pertaia",
+          "Fergus Lee Warner",
+          "James Fender",
+          "Steven David",
+          "Antonin Berruyer",
+          "Mathis Baret",
+          "Barnabé Couilloud",
+          "Samuel Davies",
+          "Nathan Coutin",
+          "Edward Dratai Sawailau",
+          "Gerswin Mouton",
+          "Raffaele Costa Storti",
+          "Hugo Trouilloud",
+          "Romain Ruffenach",
+          "Eli Eglaine",
+          "Brandon Julio Tiute Nansen",
+          "Victor Guillaumond",
+          "Baptiste Abescat Leroy",
+          "Max Clement",
+          "Thomas Alary",
+          "Cody Thomas"
         ]
       }
     }
