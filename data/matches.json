@@ -7,7 +7,15 @@
     "2026-12-18-oyonnax-colomiers",
     "2026-12-18-newcastle-bath",
     "2026-12-18-munster-scarlets",
-    "2026-12-18-brive-angouleme"
+    "2026-12-18-brive-angouleme",
+    "2026-12-19-lyon-toulon",
+    "2026-12-19-stormers-lions",
+    "2026-12-19-leicester-sale-sharks",
+    "2026-12-19-clermont-montpellier",
+    "2026-12-19-sharks-bulls",
+    "2026-12-19-northampton-exeter",
+    "2026-12-19-leinster-glasgow",
+    "2026-12-19-connacht-edinburgh"
   ],
   "matches": [
     {
@@ -9372,6 +9380,750 @@
           "Max Clement",
           "Thomas Alary",
           "Cody Thomas"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-lyon-toulon",
+      "start": "2026-12-19T16:30:00+03:00",
+      "international": false,
+      "competition": "Top 14",
+      "season": "2026/27",
+      "stage": "12-й тур",
+      "status": "scheduled",
+      "venue": "Матмют Стадиум",
+      "city": "Лион",
+      "country": "FR",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241379",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241379",
+      "introTitle": "Перед матчем",
+      "intro": "«Лион» отмечает 130-летие клуба домашней встречей с «Тулоном». У гостей капитан Шарль Олливон начинает под восьмым номером.",
+      "officials": {
+        "referee": "Adrien Marbot",
+        "assistants": "Damien Dauvissat и Cedric Hueso",
+        "tmo": "Julien Castaignede"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j12/11900-lyon-toulon/compositions"
+        }
+      ],
+      "home": {
+        "name": "Лион",
+        "badge": "LOU",
+        "color": "#25465a",
+        "players": [
+          "Thomas Moukoro Abouem",
+          "Guillaume Marchand",
+          "Irakli Aptsiauri",
+          "Theo William",
+          "Mickaël Guillard",
+          "Antoine Deliance",
+          "Beka Saginadze",
+          "Beka Shvangiradze",
+          "Baptiste Couilloud",
+          "Léo Berdeu",
+          "Ethan Dumortier",
+          "Theo Millet",
+          "Josiah Meihana Maraku",
+          "Jiuta Naqoli Wainiqolo",
+          "Gabin Lorre",
+          "Camille Chat",
+          "Jérôme Rey",
+          "Janse Roux",
+          "Marvin Saint Gys Okuya",
+          "Charlie Cassang",
+          "Martin Meliande",
+          "Adrien Seguret",
+          "Mattéo Nocera"
+        ]
+      },
+      "away": {
+        "name": "Тулон",
+        "badge": "RCT",
+        "color": "#a62129",
+        "players": [
+          "Jean Baptiste Gros",
+          "Pierre Damond",
+          "Beka Gigashvili",
+          "Swan Rebbadj",
+          "Mikheili Shioshvili",
+          "José Junior K'Poku",
+          "Esteban Abadie",
+          "Charles Ollivon",
+          "Mathis Ferte",
+          "Tomas Albornoz",
+          "Rayan Rebbadj",
+          "Oliver Cowie",
+          "Huw Jones",
+          "Gaël Drean",
+          "Melvyn Jaminet",
+          "Teddy Baubigny",
+          "Léo Ametlla",
+          "Matthias Halagahu",
+          "Zach Yvan Mercer",
+          "Gael Fickou",
+          "Giani Calleya",
+          "Mateo Garcia",
+          "Kyle Sinckler"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-stormers-lions",
+      "start": "2026-12-19T17:00:00+03:00",
+      "international": false,
+      "competition": "URC",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "DHL Stadium",
+      "city": "Кейптаун",
+      "country": "ZA",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241380",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241380",
+      "introTitle": "Перед матчем",
+      "intro": "В Кейптауне Вандисиле Симелане проведёт 50-й матч за «Стормерс». Он сыграет на правом крыле, а Саша Файнберг-Мнгомезулу выйдет на позиции замыкающего.",
+      "officials": {
+        "referee": "Griffin Colby",
+        "assistants": "Christopher Allison и Stephan Geldenhuys",
+        "tmo": "Marius van der Westhuizen"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://rugby365.com/tournaments/united-rugby-championship/urc-round-seven-teams-and-predictions-8/"
+        },
+        {
+          "label": "Назначения судей URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-seven-referee-appointments-3/"
+        },
+        {
+          "label": "Заявка — Стормерс",
+          "url": "https://stormers.co.za/bok-boost-for-dhl-stormers-as-simelane-hits-50/"
+        },
+        {
+          "label": "Заявка — Лайонс",
+          "url": "https://lionsrugby.co.za/news/lions-prepare-for-setpiece-battle-in-the-mother-city"
+        }
+      ],
+      "home": {
+        "name": "Стормерс",
+        "badge": "STO",
+        "color": "#155b91",
+        "players": [
+          "Vernon Matongo",
+          "Bongi Mbonambi",
+          "Neethling Fouché",
+          "Riley Norton",
+          "JD Schickerling",
+          "Paul de Villiers",
+          "Ruan Ackermann",
+          "Hacjivah Dayimani",
+          "André Warner",
+          "Jurie Matthee",
+          "Lleyton Davids",
+          "Markus Muller",
+          "Ruhan Nel (капитан)",
+          "Wandisile Simelane",
+          "Sacha Feinberg-Mngomezulu",
+          "Lukhanyo Vokozela",
+          "Olly Reid",
+          "Zachary Porthen",
+          "Connor Evans",
+          "Siya Kolisi",
+          "Haashim Pead",
+          "Yaqeen Ahmed",
+          "Jonathan Roche"
+        ]
+      },
+      "away": {
+        "name": "Лайонс",
+        "badge": "LIO",
+        "color": "#bd253b",
+        "players": [
+          "Boan Venter",
+          "PJ Botha",
+          "Conraad van Vuuren",
+          "Dylan Sjoblom",
+          "Reinhard Nothnagel",
+          "Siba Mahashe",
+          "Siba Qoma",
+          "Francke Horn (капитан)",
+          "Morné van den Berg",
+          "Boeta Chamberlain",
+          "Daan Kasende",
+          "Richard Kriel",
+          "Erich Cronje",
+          "Kelly Mpeku",
+          "Quan Horn",
+          "Tiaan Lange",
+          "SJ Kotze",
+          "RF Schoeman",
+          "James Schnetler",
+          "Batho Hlekani",
+          "Sikhumbuzo Notshe",
+          "Nico Steyn",
+          "Stefan Coetzee"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-leicester-sale-sharks",
+      "start": "2026-12-19T18:05:00+03:00",
+      "international": false,
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "Уэлфорд Роуд",
+      "city": "Лестер",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241381",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241381",
+      "introTitle": "Перед матчем",
+      "intro": "Джек ван Портвлит и Билли Сирл составят пару полузащитников «Лестера». Фредди Стюард сыграет под пятнадцатым номером.",
+      "officials": {
+        "referee": "Sara Cox",
+        "assistants": "Christophe Ridley и Veryan Boscawen",
+        "tmo": "Andrew Jackson"
+      },
+      "sources": [
+        {
+          "label": "Протокол PREM Rugby",
+          "url": "https://www.premrugby.com/match-centre/294940/lineups"
+        }
+      ],
+      "home": {
+        "name": "Лестер",
+        "badge": "LEI",
+        "color": "#176548",
+        "players": [
+          "Archie van der Flier",
+          "Jamie Blamire",
+          "Joe Heyes",
+          "Cameron Henderson",
+          "Ollie Chessum",
+          "Aaron Wainwright",
+          "Tommy Reffell",
+          "Olly Cracknell",
+          "Jack van Poortvliet",
+          "Billy Searle",
+          "Ollie Hassell-Collins",
+          "Orlando Bailey",
+          "Solomone Kata",
+          "Adam Radwan",
+          "Freddie Steward",
+          "Sam Moli",
+          "Mako Vunipola",
+          "Will Hurd",
+          "Finn Carnduff",
+          "Samuel Williams",
+          "Tom Whiteley",
+          "Will Wand",
+          "George Pearson"
+        ]
+      },
+      "away": {
+        "name": "Сейл Шаркс",
+        "badge": "SAL",
+        "color": "#183654",
+        "players": [
+          "Nicky Smith",
+          "Luke Cowan-Dickie",
+          "Asher Opoku-Fordjour",
+          "JJ Scheepers",
+          "Ben Bamber",
+          "Courtney Lawes",
+          "Ben Curry",
+          "Jacques Vermeulen",
+          "Xavier Roe",
+          "George Ford",
+          "Arron Reed",
+          "Alex Lozowski",
+          "Joe Marchant",
+          "Tom Roebuck",
+          "Ponipati Loganimasi",
+          "Alfie Longstaff",
+          "Si McIntyre",
+          "Cebo Dlamini",
+          "Ernst van Rhyn",
+          "Christ Tshiunza",
+          "Dom Hanson",
+          "Tom O'Flaherty",
+          "Sam Dugdale"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-clermont-montpellier",
+      "start": "2026-12-19T18:35:00+03:00",
+      "international": false,
+      "competition": "Top 14",
+      "season": "2026/27",
+      "stage": "12-й тур",
+      "status": "scheduled",
+      "venue": "Марсель-Мишлен",
+      "city": "Клермон-Ферран",
+      "country": "FR",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241382",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241382",
+      "introTitle": "Перед матчем",
+      "intro": "На «Марсель-Мишлен» игру «Клермона» поведут капитан Батист Жоно и Жюстен Буро. Маркос Кремер начнёт встречу в третьей линии.",
+      "officials": {
+        "referee": "Luc Ramos",
+        "assistants": "Christophe Bultet и Julien Caulier",
+        "tmo": "Patrick Pechambert"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j12/11898-clermont-montpellier/compositions"
+        },
+        {
+          "label": "Состав — Клермон",
+          "url": "https://www.asm-rugby.com/actus/2026-12-18-17-50-22-clermont-avec-ses-gros-porteurs"
+        },
+        {
+          "label": "Состав — Монпелье",
+          "url": "https://www.montpellier-rugby.com/equipes/equipe-pro/calendrier/match/clermont-vs-mhr-2"
+        }
+      ],
+      "home": {
+        "name": "Клермон",
+        "badge": "ASM",
+        "color": "#796413",
+        "players": [
+          "Akhaladze",
+          "Massa",
+          "Montagne",
+          "Swain",
+          "Ceyte",
+          "Hemery",
+          "Kremer",
+          "Sowakula",
+          "Jauneau (капитан)",
+          "Bouraux",
+          "Nanai-Seturo",
+          "Lam",
+          "Loaloa",
+          "Frier",
+          "Hamdaoui",
+          "Fourcade",
+          "Tu’ungafasi",
+          "Michaux",
+          "Ratuva",
+          "Tixeront",
+          "Germain",
+          "Darricarrère",
+          "Ojovan"
+        ]
+      },
+      "away": {
+        "name": "Монпелье",
+        "badge": "MHR",
+        "color": "#25465a",
+        "players": [
+          "Luca Tabarot",
+          "Jordan Uelese",
+          "Toma Taufa",
+          "Ruben Van Heerden",
+          "Adam Beard",
+          "Lenni Nouchi (капитан)",
+          "Raphael Audebert",
+          "Billy Vunipola",
+          "Sébastien Bézy",
+          "Stuart Hogg",
+          "Melvyn Rates",
+          "Lennox Anyanwu",
+          "Arthur Vincent",
+          "Dimitri Delibes",
+          "Tom Banks",
+          "Lyam Akrab",
+          "Reda Wardi",
+          "Mohamed Haouas",
+          "Mael Perrin",
+          "Alexander Masibaka",
+          "Alexis Bernadet",
+          "Adam Hastings",
+          "Auguste Cadot"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-sharks-bulls",
+      "start": "2026-12-19T19:30:00+03:00",
+      "international": false,
+      "competition": "URC",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "Кингс-Парк",
+      "city": "Дурбан",
+      "country": "ZA",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241383",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241383",
+      "introTitle": "Перед матчем",
+      "intro": "В дерби в Дурбане команды выведут на поле Ник Хаттон и Марселл Кутзее. У хозяев Джейден и Джордан Хендриксе сыграют под девятым и десятым номерами.",
+      "officials": {
+        "referee": "Hanru van Rooyen",
+        "assistants": "Morné Ferreira и Jonathan Lottering",
+        "tmo": "Marius Jonker"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://rugby365.com/tournaments/united-rugby-championship/urc-round-seven-teams-and-predictions-8/"
+        },
+        {
+          "label": "Назначения судей URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-seven-referee-appointments-3/"
+        },
+        {
+          "label": "Заявка — Шаркс и Буллс",
+          "url": "https://sharksrugby.co.za/pages/matches/sharks-vs-bulls-urc-2026-12-19"
+        }
+      ],
+      "home": {
+        "name": "Шаркс",
+        "badge": "SHA",
+        "color": "#31363b",
+        "players": [
+          "Phatu Ganyane",
+          "Fezokuhle Mbatha",
+          "Hanro Jacobs",
+          "Jason Jenkins",
+          "Darrien Landsberg",
+          "Phendulani Buthelezi",
+          "Emmanuel Tshituka",
+          "Nicholas Hatton (капитан)",
+          "Jaden Hendrikse",
+          "Jordan Hendrikse",
+          "Jaco Williams",
+          "Ethan Hooker",
+          "Jurenzo Julius",
+          "Edwill van der Merwe",
+          "Zekhethelo Siyaya",
+          "Eduan Swart",
+          "Ox Nche",
+          "Thomas du Toit",
+          "Corne Rahl",
+          "Tinotenda  Mavesere",
+          "Ivan van Zyl",
+          "Murray Koster",
+          "Suleiman Hartzenberg"
+        ]
+      },
+      "away": {
+        "name": "Буллс",
+        "badge": "BUL",
+        "color": "#2364a2",
+        "players": [
+          "Gerhard Steenekamp",
+          "Johan Grobbelaar",
+          "Francois Klopper",
+          "Ruan Vermaak",
+          "Reinhardt Ludwig",
+          "Marcell Coetzee (капитан)",
+          "Hanro Liebenberg",
+          "Cameron Hanekom",
+          "Paul de Wet",
+          "Curwin Bosch",
+          "Sebastian de Klerk",
+          "Harold Vorster",
+          "Stedman Gans",
+          "Canan Moodie",
+          "Luan Giliomee",
+          "Marco van Staden",
+          "Alu Tshakweni",
+          "Khutha Mchunu",
+          "Cobus Wiese",
+          "Elrigh Louw",
+          "Embrose Papier",
+          "Handré Pollard",
+          "Thaakir Abrahams"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-northampton-exeter",
+      "start": "2026-12-19T20:30:00+03:00",
+      "international": false,
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "Франклинс Гарденс",
+      "city": "Нортгемптон",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241384",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241384",
+      "introTitle": "Перед матчем",
+      "intro": "Фин Смит и Арчи Макпарленд начнут матч в паре полузащитников «Нортгемптона». Генри Поллок заявлен в запасе под номером 21.",
+      "officials": {
+        "referee": "Craig Maxwell-Keys",
+        "assistants": "Hamish Grant и Jamie Leahy",
+        "tmo": "Peter Allan"
+      },
+      "sources": [
+        {
+          "label": "Протокол PREM Rugby",
+          "url": "https://www.premrugby.com/match-centre/294941/lineups"
+        }
+      ],
+      "home": {
+        "name": "Нортгемптон",
+        "badge": "NOR",
+        "color": "#257550",
+        "players": [
+          "Emmanuel Iyogun",
+          "Robbie Smith",
+          "Luke Green",
+          "Alex Coles",
+          "Ed Prowse",
+          "Josh Kemeny",
+          "Tom Pearson",
+          "Callum Chick",
+          "Archie McParland",
+          "Fin Smith",
+          "George Hendy",
+          "Fraser Dingwall",
+          "Edoardo Todaro",
+          "Ollie Sleightholme",
+          "James Pater",
+          "Curtis Langdon",
+          "Ollie Scola",
+          "Ion Neculai",
+          "JJ van der Mescht",
+          "Tom Lockett",
+          "Henry Pollock",
+          "Jonny Weimann",
+          "Toby Thame"
+        ]
+      },
+      "away": {
+        "name": "Эксетер",
+        "badge": "EXE",
+        "color": "#35424b",
+        "players": [
+          "Ethan Burger",
+          "Max Norey",
+          "Bachuki Tchumbadze",
+          "Dafydd Jenkins",
+          "Andrea Zambonin",
+          "Tom Hooper",
+          "Ross Vintcent",
+          "Greg Fisilau",
+          "Stephen Varney",
+          "Harvey Skinner",
+          "Charlie Poynton",
+          "Will Butt",
+          "Henry Slade",
+          "Olly Woodburn",
+          "Sam Harris",
+          "Louie Gulley",
+          "Nika Abuladze",
+          "Josh Iosefa-Scott",
+          "Harry Wilson",
+          "Kane James",
+          "Sam Wolstenholme",
+          "Will Haydon-Wood",
+          "Ollie Batson"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-leinster-glasgow",
+      "start": "2026-12-19T20:30:00+03:00",
+      "international": false,
+      "competition": "URC",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "Лайя Арена",
+      "city": "Дублин",
+      "country": "IE",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241385",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241385",
+      "introTitle": "Перед матчем",
+      "intro": "Дэн Шихан выведет «Ленстер» на поле в Дублине. У «Глазго» Джош Маккей возвращается на позицию замыкающего, а капитан Кайл Стейн сыграет на правом крыле.",
+      "officials": {
+        "referee": "Ben Breakspear",
+        "assistants": "Keane Davison и Dan Carson",
+        "tmo": "Aled Griffiths"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://rugby365.com/tournaments/united-rugby-championship/urc-round-seven-teams-and-predictions-8/"
+        },
+        {
+          "label": "Назначения судей URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-seven-referee-appointments-3/"
+        },
+        {
+          "label": "Заявка — Глазго",
+          "url": "https://glasgowwarriors.org/news-and-features/mckay-returns-for-leinster-clash/"
+        }
+      ],
+      "home": {
+        "name": "Ленстер",
+        "badge": "LEI",
+        "color": "#195baa",
+        "players": [
+          "Andrew Porter",
+          "Dan Sheehan (капитан)",
+          "Thomas Clarkson",
+          "Brian Deeny",
+          "James Ryan",
+          "Max Deegan",
+          "Scott Penny",
+          "James Culhane",
+          "Jamison Gibson-Park",
+          "Sam Prendergast",
+          "Jimmy O’Brien",
+          "Robbie Henshaw",
+          "Garry Ringrose",
+          "Todd Lawlor",
+          "Hugo Keenan",
+          "Rónan Kelleher",
+          "Alex Usanov",
+          "Niall Smyth",
+          "Alan Spicer",
+          "Ryan Baird",
+          "Fintan Gunne",
+          "Harry Byrne",
+          "Ciarán Mangan"
+        ]
+      },
+      "away": {
+        "name": "Глазго",
+        "badge": "GLA",
+        "color": "#387eab",
+        "players": [
+          "Patrick Schickerling",
+          "Seb Stephen",
+          "Murphy Walker",
+          "Ally Miller",
+          "Jare Oguntibeju",
+          "Euan Ferrie",
+          "Angus Fraser",
+          "Ruwald van der Merwe",
+          "George Horne",
+          "Dan Lancaster",
+          "Kyle Rowe",
+          "Bayley Kuenzle",
+          "Ollie Smith",
+          "Kyle Steyn (капитан)",
+          "Josh McKay",
+          "Gregor Hiddleston",
+          "Nathan McBeth",
+          "Zander Fagerson",
+          "Max Williamson",
+          "Macenzzie Duncan",
+          "Ottavio Tuipulotu",
+          "Stafford McDowall",
+          "Jack Oliver"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-connacht-edinburgh",
+      "start": "2026-12-19T22:45:00+03:00",
+      "international": false,
+      "competition": "URC",
+      "season": "2026/27",
+      "stage": "7-й тур",
+      "status": "scheduled",
+      "venue": "Декском Стэдиум",
+      "city": "Голуэй",
+      "country": "IE",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241386",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241386",
+      "introTitle": "Перед матчем",
+      "intro": "Райли Хиггинс дебютирует за «Эдинбург» под двенадцатым номером. На той же позиции у «Коннахта» выйдет Банди Аки.",
+      "officials": {
+        "referee": "Ben Connor",
+        "assistants": "Peter Martin и Sam Holt",
+        "tmo": "Keith David"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://rugby365.com/tournaments/united-rugby-championship/urc-round-seven-teams-and-predictions-8/"
+        },
+        {
+          "label": "Назначения судей URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-seven-referee-appointments-3/"
+        },
+        {
+          "label": "Заявка — Коннахт",
+          "url": "https://www.connachtrugby.ie/news/team-announcement-connacht-v-edinburgh/bp3872/"
+        },
+        {
+          "label": "Заявка — Эдинбург",
+          "url": "https://edinburghrugby.org/news-and-features/higgins-set-to-debut-in-galway/"
+        }
+      ],
+      "home": {
+        "name": "Коннахт",
+        "badge": "CON",
+        "color": "#31546c",
+        "players": [
+          "Billy Bohan",
+          "Eoin de Buitléar",
+          "Finlay Bealham",
+          "Josh Murphy",
+          "Niall Murray",
+          "Cian Prendergast (капитан)",
+          "Will Connors",
+          "Shamus Hurley-Langton",
+          "Colm Reilly",
+          "Ciarán Frawley",
+          "Mack Hansen",
+          "Bundee Aki",
+          "Cathal Forde",
+          "Daniel Ryan",
+          "Sam Gilbert",
+          "Matthew Victory",
+          "Francois Van Wyk",
+          "Sam Illo",
+          "Darragh Murray",
+          "Paul Boyle",
+          "Ben Murphy",
+          "Josh Ioane",
+          "Byron Ralston"
+        ]
+      },
+      "away": {
+        "name": "Эдинбург",
+        "badge": "EDI",
+        "color": "#263957",
+        "players": [
+          "Alec Hepburn",
+          "Ewan Ashman",
+          "Ollie Blyth-Lafferty",
+          "Callum Hunter-Hill",
+          "Glen Young",
+          "Liam McConnell",
+          "Freddy Douglas",
+          "Magnus Bradbury (капитан)",
+          "Ben Vellacott",
+          "James Grayson",
+          "Duhan van der Merwe",
+          "Riley Higgins",
+          "Geordie Gwynn",
+          "Darcy Graham",
+          "Piers O’Conor",
+          "Harri Morris",
+          "James Whitcombe",
+          "Paul Hill",
+          "Grant Gilchrist",
+          "Tom Currie",
+          "Conor McAlpine",
+          "Henry Kesterton",
+          "Harry Paterson"
         ]
       }
     }
