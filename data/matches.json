@@ -15,7 +15,8 @@
     "2026-12-19-sharks-bulls",
     "2026-12-19-northampton-exeter",
     "2026-12-19-leinster-glasgow",
-    "2026-12-19-connacht-edinburgh"
+    "2026-12-19-connacht-edinburgh",
+    "2026-12-19-stade-francais-toulouse"
   ],
   "matches": [
     {
@@ -9680,14 +9681,6 @@
         {
           "label": "Протокол LNR",
           "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j12/11898-clermont-montpellier/compositions"
-        },
-        {
-          "label": "Состав — Клермон",
-          "url": "https://www.asm-rugby.com/actus/2026-12-18-17-50-22-clermont-avec-ses-gros-porteurs"
-        },
-        {
-          "label": "Состав — Монпелье",
-          "url": "https://www.montpellier-rugby.com/equipes/equipe-pro/calendrier/match/clermont-vs-mhr-2"
         }
       ],
       "home": {
@@ -9695,29 +9688,29 @@
         "badge": "ASM",
         "color": "#796413",
         "players": [
-          "Akhaladze",
-          "Massa",
-          "Montagne",
-          "Swain",
-          "Ceyte",
-          "Hemery",
-          "Kremer",
-          "Sowakula",
-          "Jauneau (капитан)",
-          "Bouraux",
-          "Nanai-Seturo",
-          "Lam",
-          "Loaloa",
-          "Frier",
-          "Hamdaoui",
-          "Fourcade",
-          "Tu’ungafasi",
-          "Michaux",
-          "Ratuva",
-          "Tixeront",
-          "Germain",
-          "Darricarrère",
-          "Ojovan"
+          "Giorgi Akhaladze",
+          "Barnabé Massa",
+          "Régis Montagne",
+          "Darcy Swain",
+          "Thomas Ceyte",
+          "Anthime Hemery",
+          "Marcos Kremer",
+          "Pita-Gus Sowakula",
+          "Baptiste Jauneau",
+          "Justin Bouraux",
+          "Etene Nanai Seturo",
+          "Alexander James Lam",
+          "Alivereti Loaloa",
+          "Timéo Frier",
+          "Kylan Hamdaoui",
+          "Etienne Fourcade",
+          "Aniseto Ofa He Mooni Tuungafasi",
+          "Léo Michaux Vargas",
+          "Tevita Kasikasi Ratuva",
+          "Baptiste Germain",
+          "Léon Darricarrere",
+          "Killian Tixeront",
+          "Cristian Ojovan"
         ]
       },
       "away": {
@@ -9727,13 +9720,13 @@
         "players": [
           "Luca Tabarot",
           "Jordan Uelese",
-          "Toma Taufa",
+          "Tomaakino Taufa",
           "Ruben Van Heerden",
           "Adam Beard",
-          "Lenni Nouchi (капитан)",
-          "Raphael Audebert",
-          "Billy Vunipola",
-          "Sébastien Bézy",
+          "Lenni Nouchi",
+          "Raphaël Audebert",
+          "Viliami Vunipola",
+          "Sebastien Bezy",
           "Stuart Hogg",
           "Melvyn Rates",
           "Lennox Anyanwu",
@@ -10124,6 +10117,93 @@
           "Conor McAlpine",
           "Henry Kesterton",
           "Harry Paterson"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-19-stade-francais-toulouse",
+      "start": "2026-12-19T23:00:00+03:00",
+      "international": false,
+      "competition": "Top 14",
+      "season": "2026/27",
+      "stage": "12-й тур",
+      "status": "scheduled",
+      "venue": "Стад де Франс",
+      "city": "Сен-Дени",
+      "country": "FR",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241387",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241387",
+      "introTitle": "Перед матчем",
+      "intro": "Парижане принимают «Тулузу» на «Стад де Франс». Поль Габрийяг возглавит хозяев поля, а Луи Карбонель выйдет под десятым номером.",
+      "officials": {
+        "referee": "Ludovic Cayre",
+        "assistants": "Thomas Charabas и Benoit Lapassade",
+        "tmo": "Herve Lasausa Lespy Labaylette"
+      },
+      "sources": [
+        {
+          "label": "Протокол LNR",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j12/11901-paris-toulouse/compositions"
+        }
+      ],
+      "home": {
+        "name": "Стад Франсе",
+        "badge": "SFP",
+        "color": "#31546c",
+        "players": [
+          "Sergo Abramishvili",
+          "Giacomo Nicotera",
+          "Paul Alo Emile",
+          "Paul Gabrillagues",
+          "Pierre Henri Azagoh Kouadio",
+          "Tanginoa Palu Halaifonua",
+          "Romain Briatte",
+          "Juan Martin Scelzo",
+          "Paul Abadie",
+          "Louis Carbonel",
+          "Samuel Ezeala",
+          "Tani Vili",
+          "Jérémy Charles Ward",
+          "Peniasi Dakuwaqa",
+          "Leo Barre",
+          "Thomas Tohi Kakai Francis Maka",
+          "John Iscaro",
+          "Fabrice Metz",
+          "Ryan Chapuis",
+          "Tawera Kerr Barlow",
+          "Noah Tisie Nene",
+          "Alivereti Uqueqe Duguivalu",
+          "Moses Eneliko Alo Emile"
+        ]
+      },
+      "away": {
+        "name": "Тулуза",
+        "badge": "ST",
+        "color": "#b52132",
+        "players": [
+          "Rodrigue Neti",
+          "Thomas Lacombre",
+          "Dorian Aldegheri",
+          "Romeo Bonnard Martin",
+          "Joshua Brennan",
+          "Jack Willis",
+          "Anthony Jelonch",
+          "Alexandre Roumat",
+          "Simon Daroque",
+          "Thomas Ramos",
+          "Matthis Lebel",
+          "Santiago Chocobares",
+          "Pierre-Louis Barassi",
+          "Ange Capuozzo",
+          "Blair Kinghorn",
+          "Julien Marchand",
+          "Cyril Baille",
+          "Joel Merkler Perez",
+          "Léo Banos",
+          "Theo Ntamack Muyenga",
+          "Antoine Dupont",
+          "Kalvin Gourgues",
+          "Tomas Rapetti"
         ]
       }
     }
