@@ -16,7 +16,9 @@
     "2026-12-19-northampton-exeter",
     "2026-12-19-leinster-glasgow",
     "2026-12-19-connacht-edinburgh",
-    "2026-12-19-stade-francais-toulouse"
+    "2026-12-19-stade-francais-toulouse",
+    "2026-12-20-bristol-harlequins",
+    "2026-12-20-bordeaux-pau"
   ],
   "matches": [
     {
@@ -10205,6 +10207,128 @@
           "Kalvin Gourgues",
           "Tomas Rapetti"
         ]
+      }
+    },
+    {
+      "id": "2026-12-20-bristol-harlequins",
+      "start": "2026-12-20T18:00:00+03:00",
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "round": 7,
+      "status": "scheduled",
+      "venue": "Эштон Гейт",
+      "city": "Бристоль",
+      "country": "GB",
+      "video": null,
+      "introTitle": "Перед матчем",
+      "intro": "В 7-м туре «Бристоль» принимает «Арлекинс» на стадионе «Эштон Гейт». Начало в 18:00 МСК.",
+      "officials": {
+        "referee": "George Selwood",
+        "assistants": "Luke Pearce и Calum Howard",
+        "tmo": "David Rose"
+      },
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://www.premrugby.com/match-centre/294942/lineups"
+        }
+      ],
+      "home": {
+        "name": "Бристоль",
+        "color": "#23445a",
+        "badge": "BRI",
+        "players": [
+          "Ellis Genge",
+          "Gabriel Oghre",
+          "George Kloska",
+          "Pedro Rubiolo",
+          "Joe Batley",
+          "Steven Luatua",
+          "Fitz Harding",
+          "Luka Ivanishvili",
+          "Harry Randall",
+          "AJ MacGinty",
+          "Gabriel Ibitoye",
+          "James Williams",
+          "Benhard Janse van Rensburg",
+          "Kalaveti Ravouvou",
+          "Tom Jordan",
+          "Harry Thacker",
+          "Jake Woolmore",
+          "Jimmy Halliwell",
+          "Josh Caulfield",
+          "Joe Owen",
+          "Kieran Marmion",
+          "Matias Moroni",
+          "Glen Gammell"
+        ]
+      },
+      "away": {
+        "name": "Арлекинс",
+        "color": "#236b66",
+        "badge": "HAR",
+        "players": [
+          "Will Hobson",
+          "Sam Riley",
+          "Titi Lamositele",
+          "James Dun",
+          "Harry Browne",
+          "Guido Petti",
+          "Jack Kenningham",
+          "Seb Driscoll",
+          "Will Porter",
+          "James Lang",
+          "Cadan Murley",
+          "Ben Waghorn",
+          "Oscar Beard",
+          "Rodrigo Isgro",
+          "Josh Bellamy",
+          "Jimmy Staples",
+          "Harry Johnson-Holmes",
+          "Ollie Streeter",
+          "Kieran Treadwell",
+          "Zach Carr",
+          "Lucas Friday",
+          "Connor Slevin",
+          "Luke Northmore"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-20-bordeaux-pau",
+      "start": "2026-12-20T23:05:00+03:00",
+      "competition": "Top 14",
+      "season": "2026/27",
+      "round": 12,
+      "status": "scheduled",
+      "venue": "Стад Атлантик Бордо Метрополь",
+      "city": "Бордо",
+      "country": "FR",
+      "video": null,
+      "introTitle": "Перед матчем",
+      "intro": "В 12-м туре «Бордо» принимает «По» на стадионе «Стад Атлантик Бордо Метрополь». Начало в 23:05 МСК.",
+      "officials": {
+        "referee": "Kevin Bralley",
+        "assistants": "David Beun и Benoit Rousselet",
+        "tmo": "Jean Lespes"
+      },
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j12/11897-bordeaux-begles-pau/compositions"
+        }
+      ],
+      "home": {
+        "name": "Бордо",
+        "color": "#671936",
+        "badge": "UBB",
+        "players": []
+      },
+      "away": {
+        "name": "По",
+        "color": "#286746",
+        "badge": "PAU",
+        "players": []
       }
     }
   ]

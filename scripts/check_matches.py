@@ -21,13 +21,15 @@ for path,text in outputs(data).items():
   continue
  wide_links={a['href'] for t,a in p.tags if t=='a' and a.get('class')=='session-card'}
  assert wide_links=={'/match-center/'+m['id']+'/' for m in data['matches'] if m.get('wideCard') and m['id'] in data['featured']}
- frames=[a for t,a in p.tags if t=='iframe'];assert len(frames)==1
+ frames=[a for t,a in p.tags if t=='iframe']
  ids=[a['id'] for t,a in p.tags if 'id' in a];assert len(ids)==len(set(ids))
  assert len([1 for t,a in p.tags if t=='h1'])==1
  assert text.count('/assets/js/analytics.js?')==1
  assert 'refLinkId=246672' in text and '2202 2068 8814 8090' in text
- match=next(m for m in data['matches'] if m['video']==frames[0]['src'])
  event=next(json.loads(x) for x in re.findall(r'<script type="application/ld\+json" data-seo>(.*?)</script>',text) if json.loads(x)['@type']=='SportsEvent')
+ match=next(m for m in data['matches'] if event['url'].endswith('/'+m['id']+'/'))
+ assert [frame['src'] for frame in frames]==([match['video']] if match['video'] else [])
+ assert ('class="stream-help stream-pending"' in text)==(match['video'] is None)
  assert event['startDate']==match['start'] 
  if match.get('sessionTitle'):
   assert 'homeTeam' not in event and 'awayTeam' not in event and event['sport']=='Регби-7'
@@ -46,10 +48,10 @@ for path,text in outputs(data).items():
   assert f'<span class="stream-time" data-state="finished">{label}</span>' in text
   if not match.get('sessionTitle'):assert 'data-state="finished"' in text
  assert text.count('id="project-support"')==1
- assert text.index('</iframe>') < text.index('id="project-support"') < text.index('id="copySupportCard"')
+ assert text.index('</iframe>' if frames else 'stream-pending') < text.index('id="project-support"') < text.index('id="copySupportCard"')
  assert text.index('/assets/support/sber-qr.png') < text.index('class="session-schedule"') if match.get('scheduleBlocks') else True
  assert '{{' not in text
-m=copy.deepcopy(next(m for m in reversed(data['matches']) if not m.get('sessionTitle')));template=(ROOT/'scripts/templates/match.html').read_text()
+m=copy.deepcopy(next(m for m in reversed(data['matches']) if not m.get('sessionTitle') and m['video']));template=(ROOT/'scripts/templates/match.html').read_text()
 single=render(m,[m],[m],template,True)
 assert 'aria-label="Выбор матча"' not in single and 'location.replace' not in single
 m['home']['players']=[];m['officials']={}
