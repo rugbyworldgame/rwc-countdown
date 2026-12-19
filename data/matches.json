@@ -10219,7 +10219,7 @@
       "venue": "Эштон Гейт",
       "city": "Бристоль",
       "country": "GB",
-      "video": null,
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241390",
       "introTitle": "Перед матчем",
       "intro": "В 7-м туре «Бристоль» принимает «Арлекинс» на стадионе «Эштон Гейт». Начало в 18:00 МСК.",
       "officials": {
@@ -10292,7 +10292,8 @@
           "Connor Slevin",
           "Luke Northmore"
         ]
-      }
+      },
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241390"
     },
     {
       "id": "2026-12-20-bordeaux-pau",
@@ -10304,7 +10305,7 @@
       "venue": "Стад Атлантик Бордо Метрополь",
       "city": "Бордо",
       "country": "FR",
-      "video": null,
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241391",
       "introTitle": "Перед матчем",
       "intro": "В 12-м туре «Бордо» принимает «По» на стадионе «Стад Атлантик Бордо Метрополь». Начало в 23:05 МСК.",
       "officials": {
@@ -10322,14 +10323,63 @@
         "name": "Бордо",
         "color": "#671936",
         "badge": "UBB",
-        "players": []
+        "players": [
+          "Jefferson Poirot",
+          "Maxime Lamothe",
+          "Carlu Johann Sadie",
+          "Boris Palu",
+          "Alexander James Moon",
+          "Temo Matiu",
+          "Cameron Woki",
+          "Thomas Daniel Willis",
+          "Maxime Lucu",
+          "Hugo Reus",
+          "Damian Penaud",
+          "Yoram Falatea Moefana",
+          "Nicolas Depoortere",
+          "Pablo Uberti",
+          "Salesi Rayasi",
+          "Connor Sa",
+          "Matis Perchaud",
+          "David Ainuu",
+          "Pierre Bochaton",
+          "Marko Gazzotti",
+          "Elyjah Ibsaiene",
+          "Arthur Retiere",
+          "Xan Mousques"
+        ]
       },
       "away": {
         "name": "По",
         "color": "#286746",
         "badge": "PAU",
-        "players": []
-      }
+        "players": [
+          "Hugo Parrou",
+          "Juliàn Sixto Montoya",
+          "Thomas Laclayat",
+          "Hugo Auradou",
+          "Baptiste Pesenti",
+          "Santiago Grondona",
+          "Bastien Vergnes Taillefer",
+          "Facundo Isa",
+          "Thomas Souverbie",
+          "Axel Desperes Rigou",
+          "Rodrigo De Bivar Weinholtz Cardoso Marta",
+          "Quentin Valentino",
+          "Emilien Gailleton",
+          "Clément Laporte",
+          "Théo Attissogbe",
+          "Youri Delhommel",
+          "Lekso Kaulashvili",
+          "Thomas Jolmes",
+          "Mickael Capelli",
+          "Clement Paul",
+          "Joe Simmonds",
+          "Joachim Senga Kouo Gilbert",
+          "Guram Papidze"
+        ]
+      },
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241391"
     }
   ]
 }
