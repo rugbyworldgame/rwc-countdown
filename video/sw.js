@@ -1,5 +1,5 @@
 const prefix = 'video-rugby:' + self.registration.scope + ':';
-const shell = prefix + '8';
+const shell = prefix + '9';
 const files = ['../assets/js/match-selection.js','./','./app.css','./app.js','./library-search.js','./mark.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 const assets = new Set(files.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -15,3 +15,4 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !assets.has(event.request.url)) return;
   event.respondWith(fetch(event.request,{cache:'no-cache'}).catch(() => caches.open(shell).then(cache => cache.match(event.request))));
 });
+

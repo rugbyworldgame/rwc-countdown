@@ -105,22 +105,96 @@ async function loadSchedule(signal) {
     }
   }
 }
+const archiveDate = new Intl.DateTimeFormat('ru', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Moscow'});
+const archiveNorm = value => String(value ?? '').toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+function matchArchive(view,data,p) {
+  // Match the site's archive: records removed from the current featured schedule.
+  const featured=new Set(data.featured);
+  const archived=data.matches.filter(m=>!featured.has(m.id)).sort((a,b)=>Date.parse(b.start)-Date.parse(a.start));
+  link(view,'‹ Матч-центр','#matches','back');
+  el(view,'h1','Архив матчей');
+  const filters=el(view,'div',null,'archive-filters');
+  const search=el(filters,'input');
+  search.type='search'; search.placeholder='Найти команду или матч';
+  search.setAttribute('aria-label','Поиск по архиву матчей');
+  search.value=p.get('q')||'';
+  function selectFilter(key, label, all, values) {
+    const select=el(filters,'select');
+    select.setAttribute('aria-label',label);
+    select.add(new Option(all,''));
+    for (const value of [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'))) {
+      select.add(new Option(value,value));
+    }
+    select.value=p.get(key)||'';
+    if (select.selectedIndex<0) select.value='';
+    return select;
+  }
+  const competition=selectFilter('c','Турнир','Все турниры',archived.map(m=>m.competition));
+  const season=selectFilter('s','Сезон','Все сезоны',archived.map(m=>m.season));
+  const count=el(view,'p',null,'meta');
+  count.setAttribute('role','status');
+  const results=el(view,'div');
+  const pager=el(view,'div',null,'archive-pager');
+  const prev=el(pager,'button','‹ Назад');
+  const number=el(pager,'span',null,'meta');
+  const next=el(pager,'button','Далее ›');
+  const perPage=25;
+  let page=Math.max(1,parseInt(p.get('page'),10)||1);
+  function context() {
+    const params={archive:'1'};
+    if(search.value.trim()) params.q=search.value.trim();
+    if(competition.value) params.c=competition.value;
+    if(season.value) params.s=season.value;
+    if(page>1) params.page=String(page);
+    return params;
+  }
+  function show() {
+    const q=archiveNorm(search.value);
+    const found=archived.filter(m=>archiveNorm(matchName(m)).includes(q)&&
+      (!competition.value||m.competition===competition.value)&&(!season.value||m.season===season.value));
+    const total=Math.ceil(found.length/perPage);
+    page=Math.max(1,Math.min(page,total));
+    history.replaceState(history.state,'',route('matches',context()));
+    count.textContent='Найдено: '+found.length;
+    results.replaceChildren();
+    for (const m of found.slice((page-1)*perPage,page*perPage)) {
+      const start=new Date(m.start);
+      const row=link(results,'',route('matches',{...context(),id:m.id}));
+      el(row,'small',archiveDate.format(start)+' · '+clock.format(start)+' МСК');
+      el(row,'strong',matchName(m));
+      el(row,'small',[m.competition,m.season].filter(Boolean).join(' · '));
+    }
+    if (!found.length) el(results,'p','Матчей не найдено.');
+    pager.hidden=total<=1; prev.disabled=page<=1; next.disabled=page>=total;
+    number.textContent=page+' / '+total;
+  }
+  function restart(){page=1;show();}
+  function move(delta){page+=delta;show();results.querySelector('a')?.focus();}
+  search.oninput=restart; competition.onchange=season.onchange=restart;
+  prev.onclick=()=>move(-1); next.onclick=()=>move(1);
+  show();
+}
 async function matches(view,p,signal) {
   const data=await loadSchedule(signal);
+  if (signal.aborted) return;
   if (p.has('id')) {
     const m=data.matches.find(x=>x.id===p.get('id'));
     if (!m) throw Error('match');
-    link(view,'‹ Матч-центр','#matches','back');
+    const backParams=new URLSearchParams(p); backParams.delete('id');
+    const fromArchive=p.get('archive')==='1';
+    link(view,fromArchive?'‹ Архив матчей':'‹ Матч-центр',fromArchive?route('matches',backParams):'#matches','back');
     el(view,'h1',matchName(m));
     const start=new Date(m.start);
-    el(view,'p',[m.competition,day.format(start),clock.format(start)+' МСК',status(m)].join(' · '));
+    el(view,'p',[m.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК',status(m)].join(' · '));
     if (m.video) player(view,m.video,matchName(m));
     if (m.officials?.referee) el(view,'p','Судья · '+m.officials.referee);
     link(view,'Страница матча',site+'/match-center/'+encodeURIComponent(m.id)+'/','pill');
     void support(view,signal);
     return;
   }
+  if (p.get('archive')==='1') { matchArchive(view,data,p); return; }
   el(view,'h1','Матч-центр');
+  link(view,'Архив матчей',route('matches',{archive:'1'}),'pill archive-shortcut');
   const ids=new Set(data.featured);
   const list=data.matches.filter(m=>ids.has(m.id)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
   const now=Date.now();
@@ -309,3 +383,4 @@ window.addEventListener('appinstalled',()=>{installed=true; updateInstallHelp();
 updateInstallHelp();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
+
