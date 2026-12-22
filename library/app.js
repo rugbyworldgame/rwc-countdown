@@ -91,6 +91,14 @@ async function watch(key,t,year) {
 }
 async function main() {
   const catalog=await read('catalog');
+  const total = Object.values(catalog).reduce((sum, tournament) =>
+    sum + Object.values(tournament.seasons).reduce((count, season) => count + season.count, 0), 0);
+  const summary = document.createElement('p');
+  const number = add(summary, 'strong', total.toLocaleString('ru-RU'));
+  const plural = new Intl.PluralRules('ru').select(total);
+  number.append(' ' + ({one:'матч', few:'матча', many:'матчей'}[plural] || 'матчей'));
+  summary.append(' в библиотеке');
+  document.querySelector('.library-intro h1').after(summary);
   setupSuggestions(catalog);
   const key=params.get('t');
   if (params.has('n')) return watch(key,catalog[key],params.get('y'));
