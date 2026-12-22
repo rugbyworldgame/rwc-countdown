@@ -46,3 +46,9 @@ summary:hover{color:var(--lime)}details p{padding-bottom:14px} :focus-visible{ou
 #suggestions small{display:block;color:var(--muted)}
 #suggestions [aria-selected=true],#suggestions [role=option]:hover{background:var(--panel2);color:var(--lime)}
 form[role=search] select{font:inherit;max-width:100%;margin-bottom:8px;padding:8px}
+
+#catalog > details { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #53675b; border-radius: .6rem; }
+#catalog > details label { display: inline-flex; flex-direction: column; gap: .3rem; margin: .5rem .7rem .5rem 0; }
+#catalog > details input, #catalog > details select { max-width: 100%; padding: .55rem; font: inherit; }
+#catalog > details a { display: block; padding: .45rem 0; }
+#suggestions { max-height: min(52vh, 30rem); overflow-y: auto; }

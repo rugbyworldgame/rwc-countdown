@@ -232,7 +232,7 @@ async function library(view,p,signal) {
       if (p.get('tour') && id!==p.get('tour')) continue;
       const box=el(view,'details'); el(box,'summary',entry.title);
       for (const [year,meta] of Object.entries(entry.seasons).reverse()) {
-        const a=link(box,year,route('library',{t:id,y:year})); el(a,'small','Записей · '+meta.count);
+        link(box,seasonLabel(year,meta.count),route('library',{t:id,y:year}));
       }
     }
     return;
@@ -240,8 +240,9 @@ async function library(view,p,signal) {
   const weeks=await read('/library/archive/'+season.file+'.json',signal);
   const back=route('library',{t,y});
   if (p.has('n')) {
-    const week=weeks.find(w=>w.id===p.get('w'));
-    const match=week?.matches.find(m=>String(m.num)===p.get('n'));
+    const hit=(w,m)=>(w.id===p.get('w') && String(m.num)===p.get('n')) || (m.origin?.[0]===p.get('w') && m.origin[1]===p.get('n'));
+    const week=weeks.find(w=>w.matches.some(m=>hit(w,m)));
+    const match=week?.matches.find(m=>hit(week,m));
     if (!match) throw Error('recording');
     const context=searchContext(p);
     link(view,context.q?'‹ К результатам поиска':'‹ '+y,context.q?route('library',context):back,'back');
@@ -383,4 +384,5 @@ window.addEventListener('appinstalled',()=>{installed=true; updateInstallHelp();
 updateInstallHelp();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
+
 

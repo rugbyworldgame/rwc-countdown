@@ -1,7 +1,7 @@
 // Search the same editorial indexes and hints as /library/app.js.
 const batchSize = 6;
 const pageSize = 50;
-const keys = ['q','tour','stage','season'];
+const keys = ['q','tour','stage','season','team','disc','sex','age'];
 let snapshot;
 
 export function searchContext(p) {
@@ -30,6 +30,7 @@ export async function searchIndexes(catalog,context,read,signal,progress=()=>{})
   const pending=[];
   const results=[];
   for (const [id,t] of Object.entries(catalog)) {
+    if (context.disc && t.facets?.discipline!==context.disc) continue;
     if (tour && id!==tour) continue;
     for (const [year,meta] of orderedSeasons(t)) {
       if (season && year!==season) continue;
@@ -44,10 +45,11 @@ export async function searchIndexes(catalog,context,read,signal,progress=()=>{})
     const indexes=await Promise.all(batch.map(({meta})=>readArchive(read,meta.file+'.search',signal)));
     checkSignal(signal);
     for (const [position,{id,t,year}] of batch.entries()) {
-      for (const [w,num,name,label='',aliases=''] of indexes[position]) {
+      for (const [w,num,name,label='',aliases='',teams=[],sex] of indexes[position]) {
+        if (context.team && (context.sex!==sex || !teams.some(([n,a])=>n===context.team && a===context.age))) continue;
         if (stage && label.split(',')[0]!==stage) continue;
         if (!season && yearOnly && !name.includes(q)) continue;
-        const text=normalize([t.title,t.en,year,label,name,aliases].join(' '));
+        const text=normalize([t.title,t.en,year,label,name,aliases,...teams.flat()].join(' '));
         if (terms.every(term=>text.includes(term))) {
           results.push({t:id,y:year,w,n:String(num),name,detail:[t.title,year,label].filter(Boolean).join(' · ')});
         }
@@ -120,6 +122,8 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
   hints.setAttribute('role','listbox'); hints.hidden=true;
   el(form,'small',`${count.toLocaleString('ru-RU')} записей · ${seasons} сезонов / серий`,'meta');
   if (hasQuery || context.tour) link(form,'‹ Все турниры','#library','back');
+  filterCatalog(catalog,form,el,(parent,title,id)=>link(parent,title,route('library',{tour:id})),normalize);
+  let profiles;
   let dictionary,revision=0,selected=-1,timer;
   function getHints() {
     return dictionary ||= readArchive(read,'hints',signal).catch(error=>{ dictionary=null; throw error; });
@@ -140,10 +144,18 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
     navigate({...q&&{q},...scope.value&&{tour:scope.value}});
   };
   async function suggest(current) {
-    let data=[];
-    try { data=await getHints(); } catch { /* Search still works without hints. */ }
+    let data=[],teams={};
+    try { [data,teams]=await Promise.all([getHints(),profiles ||= readArchive(read,'profiles',signal)]); } catch { /* Search still works without hints. */ }
     if (signal.aborted || current!==revision) return;
-    for (const [kind,title,id] of findHints(catalog,data,input.value,scope.value)) {
+    const names=Object.keys(teams).filter(name=>normalize(name).startsWith(normalize(input.value)) && teams[name].some(row=>!scope.value || scope.value===row[3]));
+    for (const name of names.sort((a,b)=>a.length-b.length || a.localeCompare(b,'ru')).slice(0,4)) {
+      const item=el(hints,'div',name,'row library-hint');
+      item.setAttribute('role','option'); item.id='library-hint-'+hints.children.length;
+      el(item,'small','Команда · выбрать дисциплину');
+      item.onpointerdown=e=>e.preventDefault();
+      item.onclick=()=>teamOptions(hints,name,teams,scope.value,close,input,el,navigate);
+    }
+    for (const [kind,title,id] of findHints(catalog,data.filter(row=>row[0]!=='команда'),input.value,scope.value)) {
       const option=el(hints,'div',null,'row library-hint');
       option.id='library-hint-'+hints.children.length;
       option.setAttribute('role','option'); option.setAttribute('aria-selected','false');
@@ -223,3 +235,4 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
   });
   return true;
 }
+

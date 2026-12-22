@@ -10,7 +10,7 @@ for key, tournament in catalog.items():
     entries = {}
     for year, meta in tournament['seasons'].items():
         rows = json.loads((archive / (meta['file'] + '.search.json')).read_text())
-        for _, _, title, section, _ in rows:
+        for _, _, title, section, *_ in rows:
             stage = re.match(r'^(.+?),\s*\d+\s*тур\b', section)
             if stage:
                 entries.setdefault(('этап', stage[1]), set()).add(year)
@@ -23,3 +23,4 @@ for key, tournament in catalog.items():
     for (kind, title), years in sorted(entries.items()):
         hints.append([kind, title, key, sorted(years, reverse=True)])
 (archive / 'hints.json').write_text(json.dumps(hints, ensure_ascii=False, separators=(',', ':')))
+

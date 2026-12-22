@@ -1,0 +1,224 @@
+{
+  "SVNS": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "Olympic": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "YouthOlympic": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Юниоры",
+    "region": "Оба полушария"
+  },
+  "RWC7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "RWCQ7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "SVNS2": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "SVNS3": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "Madrid7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "Tests": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "Nations_Championship": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "Nations_Cup": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Оба полушария"
+  },
+  "AutumnNationsCup": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "Rugby_Greatest_Rivalry": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Южное"
+  },
+  "SR": {
+    "discipline": "Регби",
+    "kind": "Клубные",
+    "age": "Взрослые",
+    "region": "Южное"
+  },
+  "NPC": {
+    "discipline": "Регби",
+    "kind": "Клубные",
+    "age": "Взрослые",
+    "region": "Южное"
+  },
+  "Currie": {
+    "discipline": "Регби",
+    "kind": "Клубные",
+    "age": "Взрослые",
+    "region": "Южное"
+  },
+  "REC": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RET": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REConf1": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REConf2": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_Development": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REWC": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REWT": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REWConf": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "REC_U20": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "U20",
+    "region": "Северное"
+  },
+  "REC_U18": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "REC_U18_Trophy": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "REC_U18_Conf": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "REC_U18_Conf2": {
+    "discipline": "Регби",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "PREM": {
+    "discipline": "Регби",
+    "kind": "Клубные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_Champ_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_Conf1_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_Conf2_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_Trophy_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "Взрослые",
+    "region": "Северное"
+  },
+  "RE_U18_Champ_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "RE_U18_Trophy2_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  },
+  "RE_U18_Trophy_7s": {
+    "discipline": "Регби-7",
+    "kind": "Международные",
+    "age": "U18",
+    "region": "Северное"
+  }
+}

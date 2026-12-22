@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Категории турниров · Библиотека регби</title>
+<style>body{font:1rem/1.5 system-ui;max-width:76rem;margin:auto;padding:1rem;background:#0b1711;color:#eff4ed}input,select,button{font:inherit;padding:.45rem;max-width:100%}article{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;border-bottom:1px solid #49564f;padding:1rem 0}article strong{flex:1 1 17rem}label{display:grid}button{margin:1rem 0}</style>
+<h1>Категории турниров</h1>
+<p>Выберите категории и сохраните файл для следующего обновления библиотеки.</p>
+<label>Найти турнир<input type="search" id="query"></label>
+<div id="items"></div><button id="save" disabled>Скачать library-facets.json</button>
+<script>
+(async()=>{
+ const items=document.querySelector('#items'),save=document.querySelector('#save');
+ const fields={kind:['Тип','Международные','Клубные'],discipline:['Дисциплина','Регби','Регби-7'],age:['Возраст','Взрослые','Юниоры','U17','U18','U19','U20','U21'],region:['Полушарие','Северное','Южное','Оба полушария']};
+ const resp=await fetch('archive/catalog.json');if(!resp.ok) throw Error();
+ const catalog=await resp.json();
+ const data=Object.fromEntries(Object.entries(catalog).map(([k,t])=>[k,{...t.facets}]));
+ for (const [k,t] of Object.entries(catalog)) {
+   const row=document.createElement('article');items.append(row);
+   row.dataset.title=(t.title+' '+t.en).toLowerCase();
+   const title=document.createElement('strong');title.textContent=t.title;row.append(title);
+   for(const [field,[label,...values]] of Object.entries(fields)){
+     const wrap=document.createElement('label');wrap.textContent=label;row.append(wrap);
+     const pick=document.createElement('select');wrap.append(pick);
+     for(const v of values)pick.add(new Option(v,v));
+     pick.value=data[k][field];pick.onchange=()=>{data[k][field]=pick.value;};
+   }
+ }
+ document.querySelector('#query').oninput=e=>{for(const r of items.children)r.style.display=r.dataset.title.includes(e.target.value.toLowerCase())?'':'none';};
+ save.disabled=false;
+ save.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='library-facets.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+})().catch(()=>{document.querySelector('#items').textContent='Не удалось загрузить каталог. Обновите страницу.';});
+</script></html>

@@ -4,7 +4,7 @@ const params = new URLSearchParams(location.search);
 const filter = params.get('tour') || '';
 const stage = params.get('stage') || '';
 const season = params.get('season') || '';
-const context = Object.fromEntries(['tour','stage','season'].filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
+const context = Object.fromEntries(['tour','stage','season','team','disc','sex','age'].filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
 const query = params.get('q') || '';
 form.elements.q.value = query;
 function add(parent,tag,text) {
@@ -36,7 +36,7 @@ function listing(parent,key,year,week,num,title,detail) {
   if (detail) add(a,'small',detail);
 }
 async function browse(parent,key,year,meta) {
-  const years = section(parent,year+' · '+meta.count);
+  const years = section(parent,seasonLabel(year,meta.count));
   years.ontoggle = async () => {
     if (!years.open) return;
     years.ontoggle = null;
@@ -60,10 +60,12 @@ async function browse(parent,key,year,meta) {
 }
 async function watch(key,t,year) {
   const w=params.get('w');
-  link(root,query?'← К результатам поиска':'← К списку записей',query?{q:query,...context}:{t:key,y:year,w});
   const weeks=await read(t.seasons[year].file);
-  const week=weeks.find(item=>item.id===w);
-  const match=week.matches.find(item=>item.num===params.get('n'));
+  const num=params.get('n');
+  const isMatch=(week,m)=>(week.id===w && String(m.num)===num) || (m.origin?.[0]===w && m.origin[1]===num);
+  const week=weeks.find(week=>week.matches.some(m=>isMatch(week,m)));
+  const match=week.matches.find(m=>isMatch(week,m));
+  link(root,query?'← К результатам поиска':'← К списку записей',query?{q:query,...context}:{t:key,y:year,w:week.id});
   add(root,'p',[t.title,year,week.name].filter(Boolean).join(' · '));
   const title=add(root,'h2');
   const select=add(root,'select');
@@ -92,13 +94,25 @@ async function main() {
   setupSuggestions(catalog);
   const key=params.get('t');
   if (params.has('n')) return watch(key,catalog[key],params.get('y'));
+  filterCatalog(catalog,form);
+  const ageQuery=/^(.+?)\s+U(17|18|19|20|21)$/i.exec(query.trim());
+  let exactTeam=context.team, exactAge=context.age, eligible=null;
+  if (exactTeam || ageQuery) {
+    const profiles=await getProfiles();
+    if (!exactTeam && ageQuery) {
+      exactTeam=Object.keys(profiles).find(name=>normalize(name)===normalize(ageQuery[1]));
+      exactAge='U'+ageQuery[2];
+    }
+    if (exactTeam) eligible=new Set((profiles[exactTeam] || []).filter(([d,s,a])=>
+      (!context.disc || d===context.disc) && (!context.sex || s===context.sex) && a===exactAge).map(row=>row[3]));
+  }
   const terms=normalize(query).split(' ');
   const results=[];
   const pending=[];
   const status=add(root,'p',query?'Идёт поиск…':'Нажмите на название или «+», чтобы раскрыть раздел.');
   if (query) link(root,'← Все турниры',{});
   for (const [id,t] of Object.entries(catalog)) {
-    if (filter && id!==filter) continue;
+    if ((eligible && !eligible.has(id)) || filter && id!==filter) continue;
     const box=query?null:section(root,t.title+' · '+t.en);
     if (box && key===id) box.open=true;
     for (const [year,meta] of Object.entries(t.seasons).sort(([a],[b])=>b.localeCompare(a))) {
@@ -122,10 +136,11 @@ async function main() {
     const indexes=await Promise.all(batch.map(({meta})=>read(meta.file+'.search')));
     for (const [position,{id,t,year}] of batch.entries()) {
       const index=indexes[position];
-      for (const [w,num,name,label,aliases] of index) {
+      for (const [w,num,name,label,aliases,teams=[],sex] of index) {
+        if (exactTeam && ((context.sex && sex!==context.sex) || !teams.some(([name,age])=>name===exactTeam && age===exactAge))) continue;
         if (stage && label.split(',')[0]!==stage) continue;
         if (!season && /^\d{4}$/.test(query) && !name.includes(query)) continue;
-        const text=normalize([t.title,t.en,year,label,name,aliases].join(' '));
+        const text=normalize([t.title,t.en,year,label,name,aliases,...teams.flat()].join(' '));
         if (terms.every(term=>text.includes(term))) results.push([id,year,w,num,name,[t.title,year,label].filter(Boolean).join(' · ')]);
       }
     }
@@ -142,6 +157,8 @@ async function main() {
   more.onclick=next;
   next();
 }
+let profiles;
+function getProfiles() { return profiles ||= read('profiles').catch(error=>{profiles=null; throw error;}); }
 let dictionary;
 function getHints() {
   return dictionary ||= read('hints').catch(error=>{ dictionary=null; throw error; });
@@ -154,7 +171,7 @@ function setupSuggestions(catalog) {
   if (Object.keys(catalog).length>1) {
     const pick=document.createElement('select');
     pick.name='tour';
-    pick.setAttribute('aria-label','Турнир');
+    pick.setAttribute('aria-label','Искать записи в турнире');
     pick.add(new Option('Все турниры',''));
     for (const [id,t] of Object.entries(catalog)) pick.add(new Option(t.title,id));
     pick.value=scope;
@@ -179,11 +196,26 @@ function setupSuggestions(catalog) {
       items.push(['турнир',t.title,id]);
       for (const year of Object.keys(t.seasons)) items.push(['сезон',year,id]);
     }
-    try { items.push(...await getHints()); } catch { /* Enter still submits a search. */ }
+    let teams={};
+    try {
+      const [hints,loaded]=await Promise.all([getHints(),getProfiles()]);
+      teams=loaded;
+      items.push(...hints.filter(row=>row[0]!=='команда'));
+    } catch { /* Enter still submits a search. */ }
     if (request!==revision) return;
     const matches=items.filter(([kind,title,id])=>(!scope || scope===id) &&
       (normalize(title).split(' ').some(word=>word.startsWith(term)) || normalize(title).startsWith(term)
        || kind==='турнир' && normalize(catalog[id].en).includes(term)));
+    const names=Object.keys(teams).filter(name=>normalize(name).startsWith(term) && teams[name].some(row=>!scope || row[3]===scope))
+      .sort((a,b)=>a.length-b.length || a.localeCompare(b,'ru'));
+    for (const title of names.slice(0,4)) {
+      const option=add(list,'span',title);
+      option.id='hint-'+list.children.length;
+      option.setAttribute('role','option');
+      add(option,'small','Команда · выбрать дисциплину');
+      option.onmousedown=e=>e.preventDefault();
+      option.onclick=()=>teamOptions(list,title,teams,scope,close,field,add,values=>{location.search=new URLSearchParams(values);});
+    }
     for (const [kind,title,id] of matches.slice(0,5)) {
       const option=add(list,'span',title);
       option.id='hint-'+list.children.length;
@@ -218,3 +250,4 @@ function setupSuggestions(catalog) {
 }
 
 main().catch(()=>link(root,'Запись недоступна. Вернуться к каталогу',{}));
+
