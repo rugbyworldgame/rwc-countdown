@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0a1019" />
+    <title>Мультикаст трансляций — Видео Регби</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="./style.css?v=1" />
+    <script src="/assets/js/analytics.js?v=20260926" defer></script>
+  </head>
+  <body>
+    <header class="sitebar">
+      <a class="brand" href="/"
+        ><span class="mark">27</span><span>ВИДЕО РЕГБИ</span></a
+      ><a class="back" href="/match-center/">← Матч-центр</a>
+    </header>
+    <main class="app full" id="app">
+      <div class="intro">
+        <div>
+          <h1>Мультикаст трансляций<span class="beta">BETA</span></h1>
+          <p class="status" id="status" role="status">Загрузка расписания…</p>
+        </div>
+      </div>
+      <div class="controls" aria-label="Управление мультикастом">
+        <div class="group" aria-label="Расположение">
+          <button id="gridMode" type="button" aria-pressed="true">Сетка</button
+          ><button id="focusMode" type="button" aria-pressed="false">
+            Главный матч
+          </button>
+        </div>
+        <button type="button" id="eco" aria-pressed="false">Эко: выкл.</button
+        ><button type="button" id="audio" class="iconbtn" aria-pressed="false">
+          Звук: выкл.
+        </button>
+        <span class="spacer"></span
+        ><button type="button" id="demoOpen">Тестовый режим</button
+        ><button
+          type="button"
+          id="maximize"
+          class="iconbtn"
+          aria-label="На весь экран"
+        >
+          ⛶ <span>На весь экран</span>
+        </button>
+      </div>
+      <div class="demo" id="demoBar" hidden>
+        <label
+          >Записей
+          <select id="demoCount" aria-label="Количество записей">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option selected>6</option>
+          </select></label
+        ><span>Архивные записи, не прямой эфир.</span
+        ><button id="demoClose" type="button">К эфирам</button>
+      </div>
+      <p class="notice" id="notice">
+        Выберите матч, чтобы начать просмотр. Звук только у выбранного плеера.
+      </p>
+      <div class="overflow-choice" id="over" hidden>
+        <label for="other">Другие трансляции:</label
+        ><select id="other">
+          <option value="">Выберите матч для замены выбранного</option>
+        </select>
+      </div>
+      <div class="arena">
+        <div class="tiles" id="tiles" data-layout="grid" data-count="0"></div>
+        <section class="empty" id="empty" hidden>
+          <div class="icon" aria-hidden="true">◉</div>
+          <h2 id="emptyTitle">Сейчас нет трансляций</h2>
+          <p id="emptyText">Новые матчи появятся здесь автоматически.</p>
+          <button id="emptyDemo" type="button">
+            Проверить на записях матчей
+          </button>
+        </section>
+      </div>
+      <div class="footer">
+        <span id="updated">Расписание: Матч-центр · время МСК</span
+        ><a href="/match-center/">Обычный просмотр</a>
+      </div>
+    </main>
+    <script src="./app.js?v=1" defer></script>
+  </body>
+</html>

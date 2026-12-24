@@ -1,0 +1,723 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    tiles = $("tiles"),
+    app = $("app");
+  const params = new URLSearchParams(location.search),
+    phone = matchMedia("(max-width: 700px) and (orientation: portrait)");
+  const soundIcon = (on) =>
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/>${on ? '<path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>' : '<path d="m16 9 5 6m0-6-5 6"/>'}</svg>`;
+  const playIcon =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>';
+  const timeFmt = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Europe/Moscow",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  let data = null,
+    fetching = false,
+    failed = false,
+    entries = [],
+    shown = [],
+    selected = null,
+    started = false,
+    sound = false,
+    demo = params.has("demo"),
+    count = Math.max(1, Math.min(6, Number(params.get("demo")) || 6)),
+    layout = phone.matches ? "focus" : "grid",
+    eco = phone.matches,
+    sdkState = "loading",
+    sdkFailed = false,
+    lastFetch = 0;
+  const cards = new Map();
+  function endOf(m) {
+    const start = Date.parse(m.start),
+      explicit = Date.parse(m.end);
+    if (Number.isFinite(explicit)) return explicit;
+    if (m.sessionTitle && Array.isArray(m.scheduleBlocks)) {
+      const games = m.scheduleBlocks.at(-1)?.games,
+        last = games?.at(-1)?.time;
+      if (
+        /^\d{1,2}:\d{2}$/.test(last || "") &&
+        /^\d{4}-\d{2}-\d{2}/.test(m.start)
+      ) {
+        let end = Date.parse(
+          m.start.slice(0, 10) + "T" + last.padStart(5, "0") + ":00+03:00",
+        );
+        if (end < start) end += 86400000;
+        if (Number.isFinite(end)) return end + 40 * 60000;
+      }
+    }
+    return start + 140 * 60000;
+  }
+  function validVideo(raw) {
+    try {
+      const u = new URL(raw);
+      return u.protocol === "https:" &&
+        ["vkvideo.ru", "vk.ru", "vk.com"].includes(u.hostname) &&
+        u.pathname === "/video_ext.php" &&
+        /^[-\d]+$/.test(u.searchParams.get("oid") || "") &&
+        /^\d+$/.test(u.searchParams.get("id") || "")
+        ? u.href
+        : null;
+    } catch {
+      return null;
+    }
+  }
+  function normal(m) {
+    return {
+      id: String(m.id),
+      title:
+        m.sessionTitle ||
+        m.selectorTitle ||
+        [m.home?.name, m.away?.name].filter(Boolean).join(" — ") ||
+        "Трансляция",
+      competition: m.competition || "",
+      start: Date.parse(m.start),
+      end: endOf(m),
+      status: m.status,
+      video: validVideo(m.video),
+    };
+  }
+  function inWindow(m, now) {
+    return (
+      !!m.video &&
+      !["cancelled", "postponed", "finished"].includes(m.status) &&
+      Number.isFinite(m.start) &&
+      Number.isFinite(m.end) &&
+      (m.start <= now || m.status === "live") &&
+      now < m.end
+    );
+  }
+  function makeEntries(now = Date.now()) {
+    if (!data) return [];
+    const all = data.matches
+      .map(normal)
+      .filter((m) => m.id && m.video && Number.isFinite(m.start));
+    if (demo)
+      return all
+        .filter(
+          (m) =>
+            m.status === "finished" ||
+            (!["cancelled", "postponed"].includes(m.status) && m.end <= now),
+        )
+        .sort((a, b) => b.start - a.start)
+        .slice(0, count);
+    const feature = new Set(data.featured);
+    return all
+      .filter((m) => feature.has(m.id) && inWindow(m, now))
+      .sort(
+        (a, b) =>
+          (b.status === "live") - (a.status === "live") ||
+          a.start - b.start ||
+          a.id.localeCompare(b.id),
+      );
+  }
+  function playerUrl(m, muted) {
+    const u = new URL(m.video);
+    u.searchParams.set("js_api", "1");
+    u.searchParams.set("autoplay", "1");
+    u.searchParams.set("muted", muted ? "1" : "0");
+    return u.href;
+  }
+  function say(message) {
+    $("notice").textContent = message;
+  }
+  function removeFrame(c) {
+    clearTimeout(c.timer);
+    c.timer = 0;
+    c.ready = false;
+    c.player = null;
+    c.frame?.remove();
+    c.frame = null;
+    c.veil.hidden = true;
+  }
+  function call(c, method, ...args) {
+    try {
+      return c.player?.[method]?.(...args);
+    } catch {
+      return undefined;
+    }
+  }
+  function mute(c) {
+    const volume = call(c, "getVolume");
+    if (typeof volume === "number" && volume > 0 && volume <= 1)
+      c.lastVolume = volume;
+    call(c, "mute");
+    call(c, "setVolume", 0);
+  }
+  function safeMuted(c) {
+    return (
+      c.ready && (call(c, "isMuted") === true || call(c, "getVolume") === 0)
+    );
+  }
+  function isActive(c) {
+    return c.m.id === selected;
+  }
+  function muteOthers() {
+    for (const c of cards.values()) {
+      if (!isActive(c) && c.frame) {
+        mute(c);
+        if (!safeMuted(c) && c.frame.dataset.muted !== "1") removeFrame(c);
+      }
+    }
+  }
+  function switchSound(c) {
+    if (!c || !c.frame) return;
+    if (!sound) {
+      mute(c);
+      if (!safeMuted(c) && c.frame.dataset.muted !== "1") {
+        removeFrame(c);
+        mount(c, true);
+      }
+      return;
+    }
+    muteOthers();
+    if (c.ready) {
+      call(c, "setVolume", c.lastVolume ?? 0.7);
+      call(c, "unmute");
+      call(c, "play");
+    } else if (c.frame.dataset.muted === "1") {
+      removeFrame(c);
+      mount(c, false);
+    }
+  }
+  function sdkFallback() {
+    if (sdkFailed) return;
+    sdkFailed = true;
+    eco = true;
+    $("eco").disabled = true;
+    for (const c of cards.values()) if (!isActive(c)) removeFrame(c);
+    say(
+      "Управление несколькими плеерами VK недоступно. Включён безопасный режим: воспроизводится один матч.",
+    );
+    syncPlayers();
+    updateControls();
+  }
+  function initPlayer(c, frame) {
+    if (c.frame !== frame || c.player || !window.VK?.VideoPlayer) return;
+    try {
+      c.player = VK.VideoPlayer(frame);
+      const ready = () => {
+        if (c.frame !== frame) return;
+        clearTimeout(c.timer);
+        c.ready = true;
+        if (!isActive(c) || !sound) {
+          mute(c);
+          if (!isActive(c)) {
+            setTimeout(() => {
+              if (c.frame !== frame || isActive(c)) return;
+              if (!safeMuted(c)) sdkFallback();
+            }, 600);
+          }
+        } else {
+          muteOthers();
+          call(c, "setVolume", c.lastVolume ?? 0.7);
+          call(c, "unmute");
+        }
+        call(c, "play");
+      };
+      c.player.on("inited", ready);
+      const enforce = () => {
+        if (c.frame !== frame) return;
+        if (!isActive(c) || !sound) {
+          if (!safeMuted(c)) mute(c);
+        }
+      };
+      for (const event of ["started", "resumed", "volumechange"])
+        c.player.on(event, enforce);
+      c.player.on("error", () => {
+        if (c.frame !== frame) return;
+        removeFrame(c);
+        c.error = true;
+        paintCard(c);
+      });
+      c.timer = setTimeout(() => {
+        if (c.frame !== frame || c.ready) return;
+        if (!isActive(c)) sdkFallback();
+        else if (!eco) sdkFallback();
+      }, 9000);
+    } catch {
+      if (!isActive(c) || !eco) sdkFallback();
+    }
+  }
+  function mount(c, muted) {
+    if (c.frame || !started || c.error) return;
+    if (!isActive(c) && (eco || sdkState !== "ready" || sdkFailed)) return;
+    const f = document.createElement("iframe");
+    f.title = c.m.title;
+    f.src = playerUrl(c.m, muted);
+    f.dataset.muted = muted ? "1" : "0";
+    f.allow =
+      "autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    c.frame = f;
+    c.video.insertBefore(f, c.veil);
+    if (sdkState === "ready") initPlayer(c, f);
+  }
+  function paintCard(c) {
+    const active = isActive(c);
+    c.el.classList.toggle("active", active);
+    c.el.setAttribute("aria-label", c.m.title + (active ? " — выбран" : " "));
+    c.choose.setAttribute("aria-pressed", String(active));
+    c.soundBtn.innerHTML = soundIcon(active && sound);
+    c.soundBtn.classList.toggle("on", active && sound);
+    c.soundBtn.setAttribute(
+      "aria-label",
+      active && sound
+        ? "Выключить звук: " + c.m.title
+        : "Выбрать звук: " + c.m.title,
+    );
+    c.soundBtn.title = active && sound ? "Выключить звук" : "Выбрать звук";
+    c.soundBtn.setAttribute("aria-pressed", String(active && sound));
+    c.frame?.setAttribute("tabindex", active ? "0" : "-1");
+    if (c.frame) c.frame.style.pointerEvents = active ? "auto" : "none";
+    c.veil.hidden = !c.frame || active;
+    c.placeholder.hidden = !!c.frame;
+    c.placeholder.replaceChildren();
+    if (!c.frame) {
+      const icon = document.createElement("span");
+      icon.innerHTML = playIcon;
+      const line = document.createElement("strong");
+      line.textContent = c.error
+        ? "Не удалось открыть плеер"
+        : active && !started
+          ? "Начать просмотр"
+          : !active && eco
+            ? "Выбрать матч"
+            : "Открыть трансляцию";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c.error
+        ? "Повторить"
+        : active && !started
+          ? "Смотреть"
+          : !active && eco
+            ? "Выбрать"
+            : "Открыть";
+      b.onclick = () => {
+        c.error = false;
+        choose(c.m.id, true);
+      };
+      c.placeholder.append(icon, line, b);
+    }
+  }
+  function syncPlayers() {
+    for (const c of cards.values()) {
+      const active = isActive(c);
+      if (!started || (!active && (eco || sdkFailed))) {
+        removeFrame(c);
+      } else if (!c.frame) {
+        mount(c, !active || !sound);
+      } else if (!active) {
+        mute(c);
+      }
+      paintCard(c);
+    }
+  }
+  function choose(id, wantSound = true) {
+    if (!cards.has(id)) return;
+    const old = cards.get(selected);
+    if (old && id !== selected) {
+      /* Remove the old audible browsing context before enabling another. */ mute(
+        old,
+      );
+      removeFrame(old);
+    }
+    selected = id;
+    started = true;
+    sound = wantSound;
+    const next = cards.get(id);
+    next.error = false;
+    muteOthers();
+    syncPlayers();
+    switchSound(next);
+    for (const c of cards.values()) paintCard(c);
+    updateControls();
+  }
+  function fit() {
+    if (innerWidth < 901) return;
+    const n = shown.length;
+    if (!n) return;
+    const top = $("tiles").getBoundingClientRect().top + window.scrollY,
+      free = Math.max(270, innerHeight - top - 44),
+      cols = n === 1 ? 1 : n === 2 || n === 4 ? 2 : 3,
+      rows = n >= 4 ? 2 : 1;
+    const tile = Math.max(
+      220,
+      (((free - (rows - 1) * 12) / rows - 67) * 16) / 9,
+    );
+    tiles.style.setProperty(
+      "--fit-width",
+      Math.floor(cols * tile + (cols - 1) * 12) + "px",
+    );
+    const rail =
+      n > 1
+        ? (Math.min(
+            320,
+            Math.max(
+              140,
+              ($("tiles").parentElement.clientWidth - (n - 2) * 12) / (n - 1),
+            ),
+          ) *
+            9) /
+            16 +
+          72
+        : 0;
+    tiles.style.setProperty(
+      "--focus-width",
+      Math.floor(
+        Math.max(340, ((free - rail - 67 - (n > 1 ? 12 : 0)) * 16) / 9),
+      ) + "px",
+    );
+  }
+  function updateControls() {
+    tiles.dataset.layout = layout;
+    $("gridMode").setAttribute("aria-pressed", String(layout === "grid"));
+    $("focusMode").setAttribute("aria-pressed", String(layout === "focus"));
+    $("eco").textContent = "Эко: " + (eco ? "вкл." : "выкл.");
+    $("eco").setAttribute("aria-pressed", String(eco));
+    $("audio").innerHTML =
+      soundIcon(sound) +
+      '<span class="audio-long">Звук: ' +
+      (sound ? "вкл." : "выкл.") +
+      '</span><span class="audio-short">Звук</span>';
+    $("audio").setAttribute(
+      "aria-label",
+      "Звук: " + (sound ? "включён" : "выключен"),
+    );
+    $("audio").setAttribute("aria-pressed", String(sound));
+    $("audio").disabled = !shown.length;
+    requestAnimationFrame(fit);
+  }
+  function card(m) {
+    const el = document.createElement("article");
+    el.className = "tile";
+    const head = document.createElement("div");
+    head.className = "tile-head";
+    const chooseBtn = document.createElement("button");
+    chooseBtn.type = "button";
+    chooseBtn.className = "tile-info";
+    chooseBtn.onclick = () => choose(m.id, true);
+    const title = document.createElement("span");
+    title.className = "title";
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    const state = document.createElement("span");
+    state.className = "state";
+    const comp = document.createElement("span");
+    comp.className = "comp";
+    meta.append(state, comp);
+    chooseBtn.append(title, meta);
+    const soundBtn = document.createElement("button");
+    soundBtn.type = "button";
+    soundBtn.className = "tile-action";
+    soundBtn.onclick = () => {
+      if (isActive(c) && sound) {
+        sound = false;
+        switchSound(c);
+        paintCard(c);
+        updateControls();
+      } else choose(m.id, true);
+    };
+    head.append(chooseBtn, soundBtn);
+    const video = document.createElement("div");
+    video.className = "video";
+    const placeholder = document.createElement("div");
+    placeholder.className = "placeholder";
+    const veil = document.createElement("button");
+    veil.className = "veil";
+    veil.type = "button";
+    veil.innerHTML = "<span>Выбрать матч</span>";
+    veil.setAttribute("aria-label", "Выбрать " + m.title);
+    veil.onclick = () => choose(m.id, true);
+    veil.hidden = true;
+    video.append(placeholder, veil);
+    el.append(head, video);
+    const c = {
+      m,
+      el,
+      choose: chooseBtn,
+      title,
+      state,
+      comp,
+      soundBtn,
+      video,
+      placeholder,
+      veil,
+      frame: null,
+      ready: false,
+      error: false,
+    };
+    tiles.append(el);
+    return c;
+  }
+  function updateCard(c, m) {
+    if (c.m.video !== m.video) {
+      removeFrame(c);
+      c.error = false;
+    }
+    c.m = m;
+    c.title.textContent = m.title;
+    c.title.title = m.title;
+    c.state.className =
+      "state" + (!demo ? (m.status === "live" ? " live" : " estimated") : "");
+    c.state.textContent = demo
+      ? "ЗАПИСЬ"
+      : m.status === "live"
+        ? "LIVE"
+        : "По расписанию";
+    c.comp.textContent = m.competition || timeFmt.format(m.start) + " МСК";
+  }
+  function reconcile() {
+    if (!data) return;
+    entries = makeEntries();
+    const ids = new Set(entries.map((m) => m.id));
+    shown = shown.filter((id) => ids.has(id)).slice(0, 6);
+    for (const m of entries) {
+      if (shown.length >= 6) break;
+      if (!shown.includes(m.id)) shown.push(m.id);
+    }
+    const selectionChanged = !shown.includes(selected);
+    if (selectionChanged) {
+      const old = cards.get(selected);
+      if (old) removeFrame(old);
+      selected = shown[0] || null;
+      if (!selected) {
+        started = false;
+        sound = false;
+      }
+    }
+    for (const [id, c] of cards) {
+      if (!shown.includes(id)) {
+        removeFrame(c);
+        c.el.remove();
+        cards.delete(id);
+      }
+    }
+    for (const id of shown) {
+      const m = entries.find((x) => x.id === id);
+      let c = cards.get(id);
+      if (!c) {
+        c = card(m);
+        cards.set(id, c);
+      }
+      updateCard(c, m);
+    }
+    tiles.dataset.count = String(shown.length);
+    tiles.style.setProperty("--minicols", Math.max(1, shown.length - 1));
+    $("empty").hidden = !!shown.length;
+    $("emptyTitle").textContent = demo
+      ? "Нет подходящих записей"
+      : "Сейчас нет трансляций";
+    $("emptyText").textContent = demo
+      ? "Попробуйте позже."
+      : "Новые матчи появятся здесь автоматически.";
+    $("status").replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = demo
+      ? `${shown.length} записей для теста`
+      : `${entries.length} ${entries.length === 1 ? "трансляция" : entries.length >= 2 && entries.length <= 4 ? "трансляции" : "трансляций"} по расписанию`;
+    if (!demo && entries.some((m) => m.status === "live"))
+      strong.textContent = `${entries.length} доступно · ${entries.filter((m) => m.status === "live").length} LIVE`;
+    $("status").append(
+      strong,
+      document.createTextNode(
+        entries.length > 6
+          ? " · на экране 6"
+          : failed
+            ? " · данные могут быть устаревшими"
+            : "",
+      ),
+    );
+    $("demoBar").hidden = !demo;
+    $("demoOpen").hidden = demo;
+    $("demoCount").value = String(count);
+    const others = entries.filter((x) => !shown.includes(x.id));
+    $("over").hidden = !others.length;
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Выберите матч для замены выбранного";
+    $("other").replaceChildren(option);
+    for (const m of others) {
+      const o = document.createElement("option");
+      o.value = m.id;
+      o.textContent = m.title;
+      $("other").append(o);
+    }
+    syncPlayers();
+    if (selectionChanged && started && sound) switchSound(cards.get(selected));
+    updateControls();
+  }
+  async function refresh() {
+    if (fetching) return;
+    fetching = true;
+    try {
+      const res = await fetch("/data/matches.json", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) throw Error(res.status);
+      const next = await res.json();
+      if (!Array.isArray(next.matches) || !Array.isArray(next.featured))
+        throw Error("format");
+      data = next;
+      failed = false;
+      lastFetch = Date.now();
+      $("updated").textContent =
+        "Расписание обновлено · " + timeFmt.format(lastFetch) + " МСК";
+      reconcile();
+    } catch (e) {
+      failed = true;
+      if (data) {
+        $("updated").textContent =
+          "Не удалось обновить расписание · " +
+          timeFmt.format(lastFetch) +
+          " МСК";
+        reconcile();
+      } else {
+        $("status").textContent = "Расписание временно недоступно";
+        $("empty").hidden = false;
+        $("emptyTitle").textContent = "Не удалось загрузить расписание";
+        $("emptyText").textContent = "Повторим автоматически через 30 секунд.";
+      }
+    } finally {
+      fetching = false;
+    }
+  }
+  function setDemo(on) {
+    if (demo === on) {
+      if (!data) refresh();
+      return;
+    }
+    for (const c of cards.values()) removeFrame(c);
+    demo = on;
+    shown = [];
+    selected = null;
+    started = false;
+    sound = false;
+    reconcile();
+    if (!data) refresh();
+  }
+  $("gridMode").onclick = () => {
+    layout = "grid";
+    updateControls();
+  };
+  $("focusMode").onclick = () => {
+    layout = "focus";
+    updateControls();
+  };
+  $("eco").onclick = () => {
+    eco = !eco;
+    if (eco) for (const c of cards.values()) if (!isActive(c)) removeFrame(c);
+    syncPlayers();
+    updateControls();
+  };
+  $("audio").onclick = () => {
+    if (!selected) return;
+    if (sound) {
+      sound = false;
+      switchSound(cards.get(selected));
+      for (const c of cards.values()) paintCard(c);
+      updateControls();
+    } else choose(selected, true);
+  };
+  $("demoOpen").onclick = $("emptyDemo").onclick = () => setDemo(true);
+  $("demoClose").onclick = () => setDemo(false);
+  $("demoCount").onchange = (e) => {
+    count = Number(e.target.value);
+    reconcile();
+  };
+  $("other").onchange = (e) => {
+    const id = e.target.value;
+    if (!id) return;
+    const index = shown.indexOf(selected);
+    if (cards.has(selected)) removeFrame(cards.get(selected));
+    shown[index < 0 ? shown.length - 1 : index] = id;
+    selected = id;
+    reconcile();
+    choose(id, true);
+  };
+  $("maximize").onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (app.requestFullscreen) await app.requestFullscreen();
+      else
+        say(
+          "Полноэкранный режим страницы не поддерживается браузером. Используйте полноэкранный режим плеера.",
+        );
+    } catch {
+      say("Не удалось открыть полноэкранный режим.");
+    }
+  };
+  document.addEventListener("fullscreenchange", () => {
+    $("maximize").innerHTML = document.fullscreenElement
+      ? "⛶ <span>Выйти из полноэкранного</span>"
+      : "⛶ <span>На весь экран</span>";
+    $("maximize").setAttribute(
+      "aria-label",
+      document.fullscreenElement
+        ? "Выйти из полноэкранного режима"
+        : "На весь экран",
+    );
+    requestAnimationFrame(fit);
+  });
+  window.addEventListener("resize", () => requestAnimationFrame(fit));
+  phone.addEventListener("change", () => {
+    if (phone.matches) {
+      layout = "focus";
+      eco = true;
+      syncPlayers();
+      updateControls();
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refresh();
+      reconcile();
+    }
+  });
+  window.addEventListener("online", refresh);
+  window.addEventListener("pagehide", () => {
+    for (const c of cards.values()) removeFrame(c);
+    started = false;
+    sound = false;
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      reconcile();
+      refresh();
+    }
+  });
+  const sdk = document.createElement("script");
+  sdk.async = true;
+  sdk.src = "https://vk.ru/js/api/videoplayer.js";
+  sdk.onload = () => {
+    if (!window.VK?.VideoPlayer) {
+      sdkState = "failed";
+      sdkFallback();
+      return;
+    }
+    sdkState = "ready";
+    for (const c of cards.values()) if (c.frame) initPlayer(c, c.frame);
+    syncPlayers();
+  };
+  sdk.onerror = () => {
+    sdkState = "failed";
+    sdkFallback();
+  };
+  document.head.append(sdk);
+  setTimeout(() => {
+    if (sdkState === "loading") {
+      sdkState = "failed";
+      sdkFallback();
+    }
+  }, 12000);
+  updateControls();
+  refresh();
+  setInterval(refresh, 30000);
+  setInterval(() => {
+    if (data) reconcile();
+  }, 15000);
+})();
