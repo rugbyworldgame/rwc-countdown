@@ -721,3 +721,69 @@
     if (data) reconcile();
   }, 15000);
 })();
+
+// Keep navigation and the primary player pinned while the previews scroll.
+(() => {
+  const rail = document.getElementById('tiles');
+  const nav = document.createElement('nav');
+  nav.className = 'rail-nav';
+  nav.hidden = true;
+  nav.setAttribute('aria-label','Листать другие матчи');
+  nav.innerHTML = '<button aria-label="Предыдущий матч">❮</button><div><span aria-live="polite"></span><small>Проведите пальцем или нажмите стрелку</small></div><button aria-label="Следующий матч">❯</button>';
+  rail.append(nav);
+  const [prev,next] = nav.querySelectorAll('button');
+  const label = nav.querySelector('span'), hint = nav.querySelector('small');
+  const mobile = matchMedia('(max-width:700px) and (orientation:portrait)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let seen = false, demo = false, animation;
+  try { seen = !!localStorage.getItem('rugby-rail-seen'); } catch {}
+  function used(){
+    cancelAnimationFrame(animation);
+    if(seen) return;
+    seen = true;
+    hint.hidden = true;
+    try { localStorage.setItem('rugby-rail-seen','1'); } catch {}
+  }
+  function update(){
+    const items = [...rail.querySelectorAll('.tile:not(.active)')];
+    const max = rail.scrollWidth - rail.clientWidth;
+    nav.hidden = !mobile.matches || rail.dataset.layout !== 'focus' || max < 2 || items.length < 2;
+    if(nav.hidden) return;
+    const rect = rail.getBoundingClientRect();
+    const visible = items.map((item,i)=>{
+      const r = item.getBoundingClientRect();
+      return Math.min(rect.right,r.right)-Math.max(rect.left,r.left) >= r.width/2 ? i+1 : 0;
+    }).filter(Boolean);
+    const range = visible.length > 1 ? visible[0]+'–'+visible.at(-1) : visible[0];
+    const text = 'Другие матчи · '+range+' из '+items.length;
+    if(label.textContent !== text) label.textContent = text;
+    hint.hidden = seen;
+    prev.disabled = rail.scrollLeft <= 1;
+    next.disabled = rail.scrollLeft >= max-1;
+    if(!demo && !seen && !reduced.matches && rail.scrollLeft===0){
+      demo = true;
+      const start = performance.now();
+      function tick(now){
+        if(seen || nav.hidden || reduced.matches) return;
+        const t = Math.min(1,(now-start)/1050);
+        rail.scrollLeft = Math.min(34,max)*Math.sin(Math.PI*t)**2;
+        if(t<1) animation=requestAnimationFrame(tick);
+      }
+      animation=requestAnimationFrame(tick);
+    }
+  }
+  function move(direction){
+    used();
+    const step = rail.querySelector('.tile:not(.active)').offsetWidth + parseFloat(getComputedStyle(rail).columnGap);
+    rail.scrollBy({left:direction*step,behavior:reduced.matches?'instant':'smooth'});
+  }
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  rail.addEventListener('pointerdown',()=>cancelAnimationFrame(animation),{passive:true});
+  rail.addEventListener('scroll',update,{passive:true});
+  rail.addEventListener('touchmove',e=>{if(!nav.hidden && e.target.closest('.tile:not(.active)')) used()},{passive:true});
+  new ResizeObserver(update).observe(rail);
+  new MutationObserver(update).observe(rail,{attributes:true,childList:true});
+  mobile.addEventListener('change',update);
+  update();
+})();

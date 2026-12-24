@@ -786,3 +786,16 @@ a:hover {
     transition: none !important;
   }
 }
+.rail-nav { display:none }
+@media(max-width:700px) and (orientation:portrait){
+  .tiles[data-layout="focus"] .tile.active {order:-2}
+  .tiles[data-layout="focus"] .rail-nav {
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;left:0;order:-1;grid-column:1/-1;
+    width:100cqw;justify-self:start;text-align:center;
+    font-size:13px;font-weight:650;font-variant-numeric:tabular-nums
+  }
+  .rail-nav small {display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .rail-nav button {width:44px;height:44px;padding:0;color:var(--accent);font-size:26px;line-height:1}
+  .rail-nav button:disabled {opacity:.35}
+}

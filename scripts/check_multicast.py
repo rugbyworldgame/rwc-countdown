@@ -102,6 +102,19 @@ def run(base, browser):
     page.wait_for_timeout(300)
     assert page.locator('iframe').count() == 1
     assert page.locator('.tile.active').evaluate('(e)=>Math.abs(e.getBoundingClientRect().width-e.parentElement.clientWidth)<2')
+    page.wait_for_timeout(1150)
+    nav = page.locator('.rail-nav')
+    assert '1–2 из 5' in nav.inner_text()
+    x = page.locator('.tile.active').bounding_box()['x']
+    for _ in range(3):
+        nav.locator('button').last.click()
+        page.wait_for_timeout(450)
+    assert '4–5 из 5' in nav.inner_text(), nav.inner_text()
+    assert abs(page.locator('.tile.active').bounding_box()['x']-x)<1
+    assert nav.locator('button').last.is_disabled()
+    nav.locator('button').first.click()
+    page.locator('#demoCount').select_option('3')
+    assert nav.is_hidden()
     no_errors(page, errors)
 
     page, errors = setup(1440, 900, fixture)
