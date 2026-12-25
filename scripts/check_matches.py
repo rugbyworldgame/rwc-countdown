@@ -25,7 +25,8 @@ for path,text in outputs(data).items():
  ids=[a['id'] for t,a in p.tags if 'id' in a];assert len(ids)==len(set(ids))
  assert len([1 for t,a in p.tags if t=='h1'])==1
  assert text.count('/assets/js/analytics.js?')==1
- assert 'refLinkId=246672' in text and '2202 2068 8814 8090' in text
+ assert not any('refLinkId=' in a.get('href','') for t,a in p.tags if t=='a')
+ assert '2202 2068 8814 8090' in text
  event=next(json.loads(x) for x in re.findall(r'<script type="application/ld\+json" data-seo>(.*?)</script>',text) if json.loads(x)['@type']=='SportsEvent')
  match=next(m for m in data['matches'] if event['url'].endswith('/'+m['id']+'/'))
  assert [frame['src'] for frame in frames]==([match['video']] if match['video'] else [])

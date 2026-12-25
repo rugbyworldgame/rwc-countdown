@@ -13,8 +13,9 @@ for(const key of ['webvisor','clickmap','trackLinks','accurateTrackBounce'])asse
 assert.equal(calls().filter(a=>a[2]==='match_open').length,1);
 listeners['rugby:player-open']({detail:{playerId:'ellis-genge'}});
 assert.equal(calls().at(-1)[2],'player_card_open');
-listeners.click({target:{closest:()=>({matches:s=>s==='a',href:'https://danilexpert.taplink.ws/p/1105f4c/?refLinkId=246672',getAttribute:()=>''})}});
-assert.equal(calls().at(-1)[2],'balance_click');
+const beforeLink=calls().length;
+listeners.click({target:{closest:()=>({matches:s=>s==='a',getAttribute:()=>'/schedule'})}});
+assert.equal(calls().length,beforeLink);
 listeners.click({target:{closest:()=>({matches:s=>s==='#copySupportCard'})}});
 assert.equal(calls().at(-1)[3].action,'copy_attempt');
 window.ym=()=>{throw new Error('blocked');};
