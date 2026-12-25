@@ -73,7 +73,21 @@ if (document.querySelector('.lineups')) {
     // Keep the original compact-desktop burger and its tab order above 900px.
     const mobile = matchMedia('(max-width: 900px)');
     const header = host.querySelector('.site-header');
-    header?.querySelector('.support-site-link')?.remove();
+    // A compact link in both menus keeps the mobile player at its original height.
+    if (header && nav) {
+      const help = header.querySelector('.support-site-link') || document.createElement('a');
+      help.href = '#project-support';
+      help.className = 'nav-support';
+      help.textContent = '♡ Поддержать проект';
+      nav.append(help);
+      const desktop = header.querySelector('.desktop-nav');
+      if (desktop) {
+        const short = help.cloneNode(true);
+        short.textContent = '♡ Поддержать';
+        short.setAttribute('aria-label', 'Поддержать проект');
+        desktop.append(short);
+      }
+    }
     const match = nav?.querySelector('a[href="/match-center/"]');
     const library = nav?.querySelector('a[href="/library/"]');
     if (match && library && header) {
@@ -119,7 +133,7 @@ if (document.querySelector('.lineups')) {
       function arrange() {
         if (mobile.matches) {
           header.append(shortcut,app);
-          nav.prepend(match,library);
+          nav.prepend(match, library, nav.querySelector('.nav-support'));
         } else {
           app.remove();
           shortcut.remove();
@@ -143,6 +157,7 @@ if (document.querySelector('.lineups')) {
     });
     const current = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "") || "/";
     host.querySelectorAll("a").forEach(link => {
+      if (link.classList.contains('nav-support')) return;
       const target = new URL(link.href).pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "") || "/";
       if (target === current || (target !== "/" && current.startsWith(target))) link.setAttribute("aria-current", "page");
     });
@@ -152,20 +167,43 @@ if (document.querySelector('.lineups')) {
 (async function loadProjectSupport() {
   if (!document.querySelector('link[href^="/assets/css/support.css"]')) {
   const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet'; stylesheet.href = '/assets/css/support.css?v=20260920';
+  stylesheet.rel = 'stylesheet'; stylesheet.href = '/assets/css/support.css?v=20261225';
   document.head.appendChild(stylesheet);
   }
   try {
     let slot = document.getElementById('project-support-slot');
     if (!slot) {
-      slot = document.createElement('div'); slot.className = 'shell support-shell';
+      slot = document.createElement('div'); slot.id = 'project-support-slot'; slot.className = 'shell support-shell';
       const footer = document.querySelector('footer');
       if (footer) footer.before(slot); else document.body.appendChild(slot);
     }
-    if (!slot.querySelector('#project-support')) {
-      const response = await fetch('/support.html');
-      if (!response.ok) throw new Error('Support unavailable');
-      slot.innerHTML = await response.text();
+    if (!document.querySelector('link[href^="/assets/css/match-support.css"]')) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = '/assets/css/match-support.css?v=20261225';
+      document.head.append(css);
+    }
+    const legacy = slot.querySelector('.support-details');
+    if (legacy) legacy.open = true;
+    if (!slot.querySelector('#project-support') || legacy) {
+      const response = await fetch('/support.html?v=20261225').catch(() => null);
+      if (response?.ok) {
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const panel = doc.querySelector('#project-support.match-gift');
+        if (panel?.querySelector('#copySupportCard')) slot.replaceChildren(panel);
+      }
+    }
+    // Existing fixture pages contain their own permanent player and payment markup.
+    const intro = slot.querySelector('.gift-intro');
+    if (intro && !intro.querySelector('.gift-thanks')) {
+      intro.innerHTML = `<h2 id="support-title">Поддержать Матч-центр и Библиотеку регби</h2>
+            <p>Мы с Алексеем создали Матч-центр, собрали в Библиотеке архив матчей и написали программы для подготовки эфиров. Ваша поддержка помогает нам оплачивать сервисы для разработки, пополнять архив и делать сайт удобнее.</p>
+            <p class="gift-thanks">Спасибо всем, кто помогает разово или каждый месяц. Просмотр остаётся бесплатным.</p>`;
+    }
+    if (!slot.querySelector('#copySupportCard')) {
+      const fallback = document.createElement('a');
+      fallback.href = '/#project-support'; fallback.textContent = 'Поддержать проект';
+      slot.append(fallback);
+      return;
     }
     const button = slot.querySelector('#copySupportCard');
     const status = slot.querySelector('#supportStatus');
@@ -184,16 +222,20 @@ if (document.querySelector('.lineups')) {
     function revealSupport(event) {
       if (!event.target.closest('a[href="#project-support"]')) return;
       event.preventDefault();
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileNav?.classList.contains('open')) document.getElementById('menuToggle')?.click();
       const details = slot.querySelector('.support-details');
       if (details) details.open = true;
-      slot.querySelector('#project-support').scrollIntoView({block:'center'});
-      (details?.querySelector('summary') || button).focus({preventScroll:true});
+      const panel = slot.querySelector('#project-support');
+      panel.tabIndex = -1;
+      panel.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
     }
     document.addEventListener('click', revealSupport);
     if (location.hash === '#project-support') {
       const details = slot.querySelector('.support-details');
       if (details) details.open = true;
-      slot.scrollIntoView();
+      slot.querySelector('#project-support').scrollIntoView({block:'start'});
     }
   } catch { /* Navigation and page content remain available. */ }
 })();

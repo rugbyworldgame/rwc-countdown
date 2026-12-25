@@ -34,7 +34,7 @@ for path in pages:
  s=re.sub(r'<meta\b[^>]*(?:name=["\'](?:description|robots|theme-color|twitter:[^"\']+)["\']|property=["\']og:[^"\']+["\'])[^>]*>','',s,flags=re.I)
  s=re.sub(r'<link\b[^>]*rel=["\']canonical["\'][^>]*>','',s,flags=re.I)
  s=re.sub(r'<script type="application/ld\+json" data-seo>.*?</script>','',s,flags=re.S)
- s=re.sub(r'<link rel="stylesheet" href="/assets/css/(?:seo|support)\.css[^"\']*">','',s)
+ s=re.sub(r'<link rel="stylesheet" href="/assets/css/(?:seo|support|match-support)\.css[^"\']*">','',s)
  tags=f'<meta name="description" content="{html.escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta name="theme-color" content="#080d15">'
  for prop,value in {'og:type':'website','og:locale':'ru_RU','og:site_name':'Rugby 2027','og:title':title,'og:description':desc,'og:url':canonical}.items():
   tags+=f'<meta property="{prop}" content="{html.escape(value,quote=True)}">'
@@ -50,7 +50,7 @@ for path in pages:
   data.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate(crumbs,1)]})
  tags+=''.join('<script type="application/ld+json" data-seo>'+json.dumps(d,ensure_ascii=False)+'</script>' for d in data)
  s=re.sub(r'<noscript><style>@media\(max-width:1250px\).*?</noscript>','',s,flags=re.S)
- tags+='<link rel="stylesheet" href="/assets/css/support.css"><link rel="stylesheet" href="/assets/css/seo.css"><noscript><style>@media(max-width:1250px){.mobile-nav{display:flex;position:static;max-height:none;flex-wrap:wrap}.menu-toggle{display:none}.nav{flex-wrap:wrap;height:auto;padding-block:15px}}</style></noscript>'
+ tags+='<link rel="stylesheet" href="/assets/css/support.css"><link rel="stylesheet" href="/assets/css/match-support.css?v=20261225"><link rel="stylesheet" href="/assets/css/seo.css"><noscript><style>@media(max-width:1250px){.mobile-nav{display:flex;position:static;max-height:none;flex-wrap:wrap}.menu-toggle{display:none}.nav{flex-wrap:wrap;height:auto;padding-block:15px}}</style></noscript>'
  if 'fonts.googleapis.com/css2' not in s:
   tags+='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@500;600&amp;display=swap">'
  if 'rel="icon"' not in s: tags+='<link rel="icon" href="/favicon.svg" type="image/svg+xml">'

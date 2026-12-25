@@ -7,3 +7,12 @@
 #project-support{scroll-margin-top:110px}body>.support-shell{padding-top:25px;padding-bottom:25px}.support-site-link{display:block;text-align:center;padding:7px 12px;color:#c6b28e;font-size:12px;border-top:1px solid rgba(217,173,91,.12)}
 
 .site-header .mobile-nav.open{top:100%}
+
+#menu-container .nav-support { color: #e7c789; white-space: nowrap; font-weight: 700; }
+#menu-container .desktop-nav { gap: clamp(8px, 1vw, 14px); }
+#menu-container .desktop-nav .nav-support:hover {color: #fff1d2;}
+#menu-container .nav-support:focus-visible {outline: 2px solid #e7c789; outline-offset: 3px;}
+@media (min-width:1251px) {
+  #menu-container .nav { gap: 12px; }
+  #menu-container .desktop-nav { font-size: 12.5px; }
+}

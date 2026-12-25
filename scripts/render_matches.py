@@ -160,7 +160,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  archive_html='<div id="match-archive" class="shell match-archive"><a href="/match-center/archive/">Архив матчей</a></div>'
  config=[dict(id=x['id'],url=url(x),**timing(x)) for x in featured]
  # Classic head script selects once, before any iframe is parsed. No mid-view changes.
- entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url);}</script>' if entry and len(featured)>1 else ''
+ entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url+(location.hash==="#project-support"?location.hash:""));}</script>' if entry and len(featured)>1 else ''
  values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m,collapsed_days),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(**timing(m),fixtures=config))+'</script>')
  return re.sub(r'\{\{([a-z_]+)\}\}',lambda x:values[x[1]],template)
 

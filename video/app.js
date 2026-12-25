@@ -40,7 +40,8 @@ function status(m, now=Date.now()) {
 }
 async function support(parent,signal) {
   const box=el(parent,'section',null,'panel');
-  el(box,'h2','Поддержать проект');
+  el(box,'h2','Поддержать Матч-центр и Библиотеку регби');
+  el(box,'p','Помогите нам пополнять архив матчей, оплачивать сервисы для разработки и делать новые программы для эфиров. Просмотр остаётся бесплатным.');
   const fallback=link(box,'Поддержка матч-центра',site+'/match-center/#project-support','pill');
   try {
     const doc=new DOMParser().parseFromString(await read('/match-center/',signal,true),'text/html');
