@@ -92,3 +92,101 @@
     }
   });
 })();
+
+// Multiview entry uses the same schedule and video rules as /multicast/.
+(() => {
+  const heading = document.querySelector('.match-stream .stream-heading');
+  if (!heading) return;
+  const link = document.createElement('a');
+  link.href = '/multicast/';
+  link.textContent = 'Мультипросмотр';
+  link.style.cssText = 'display:none;align-items:center;justify-content:center;gap:10px;padding:10px 18px;margin:0 0 12px;border:1px solid #518e7b;border-radius:12px;background:#193830;color:#bbf6df;font:700 15px/1.5 system-ui;text-decoration:none';
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden','true');
+  icon.style.cssText = 'width:16px;height:16px;background:linear-gradient(currentColor 0 0) 0 0/7px 7px space';
+  link.prepend(icon);
+  heading.after(link);
+  function endOf(m) {
+    const start = Date.parse(m.start),
+      explicit = Date.parse(m.end);
+    if (Number.isFinite(explicit)) return explicit;
+    if (m.sessionTitle && Array.isArray(m.scheduleBlocks)) {
+      const games = m.scheduleBlocks.at(-1)?.games,
+        last = games?.at(-1)?.time;
+      if (
+        /^\d{1,2}:\d{2}$/.test(last || "") &&
+        /^\d{4}-\d{2}-\d{2}/.test(m.start)
+      ) {
+        let end = Date.parse(
+          m.start.slice(0, 10) + "T" + last.padStart(5, "0") + ":00+03:00",
+        );
+        if (end < start) end += 86400000;
+        if (Number.isFinite(end)) return end + 40 * 60000;
+      }
+    }
+    return start + 140 * 60000;
+  }
+  function validVideo(raw) {
+    try {
+      const u = new URL(raw);
+      return u.protocol === "https:" &&
+        ["vkvideo.ru", "vk.ru", "vk.com"].includes(u.hostname) &&
+        u.pathname === "/video_ext.php" &&
+        /^[-\d]+$/.test(u.searchParams.get("oid") || "") &&
+        /^\d+$/.test(u.searchParams.get("id") || "")
+        ? u.href
+        : null;
+    } catch {
+      return null;
+    }
+  }
+  function normal(m) {
+    return {
+      id: String(m.id),
+      title:
+        m.sessionTitle ||
+        m.selectorTitle ||
+        [m.home?.name, m.away?.name].filter(Boolean).join(" — ") ||
+        "Трансляция",
+      competition: m.competition || "",
+      start: Date.parse(m.start),
+      end: endOf(m),
+      status: m.status,
+      video: validVideo(m.video),
+    };
+  }
+  function inWindow(m, now) {
+    return (
+      !!m.video &&
+      !["cancelled", "postponed", "finished"].includes(m.status) &&
+      Number.isFinite(m.start) &&
+      Number.isFinite(m.end) &&
+      (m.start <= now || m.status === "live") &&
+      now < m.end
+    );
+  }
+
+  let matches = [], busy = false;
+  function show() {
+    const now = Date.now();
+    const count = matches.filter(m => inWindow(m,now)).length;
+    link.style.display = count >= 2 ? 'flex' : 'none';
+    link.setAttribute('aria-label','Мультипросмотр. Доступно трансляций: '+count);
+  }
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy = true;
+    try {
+      const response = await fetch('/data/matches.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+      if (!response.ok) return;
+      const data = await response.json();
+      const featured = new Set(data.featured);
+      matches = data.matches.filter(m => featured.has(m.id)).map(normal);
+    } catch { /* Keep ordinary playback independent of the schedule request. */ }
+    finally { busy = false; show(); }
+  }
+  refresh();
+  setInterval(refresh,30000);
+  setInterval(show,5000);
+  document.addEventListener('visibilitychange',refresh);
+})();

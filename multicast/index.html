@@ -8,7 +8,7 @@
     />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#0a1019" />
-    <title>Мультикаст трансляций — Видео Регби</title>
+    <title>Мультипросмотр — Видео Регби</title>
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="./style.css?v=2" />
     <script src="/assets/js/analytics.js?v=20260926" defer></script>
@@ -22,11 +22,11 @@
     <main class="app full" id="app">
       <div class="intro">
         <div>
-          <h1>Мультикаст трансляций<span class="beta">BETA</span></h1>
+          <h1>Мультипросмотр<span class="beta">BETA</span></h1>
           <p class="status" id="status" role="status">Загрузка расписания…</p>
         </div>
       </div>
-      <div class="controls" aria-label="Управление мультикастом">
+      <div class="controls" aria-label="Управление мультипросмотром">
         <div class="group" aria-label="Расположение">
           <button id="gridMode" type="button" aria-pressed="true">Сетка</button
           ><button id="focusMode" type="button" aria-pressed="false">
@@ -38,7 +38,7 @@
           Звук: выкл.
         </button>
         <span class="spacer"></span
-        ><button type="button" id="demoOpen">Тестовый режим</button
+        ><button type="button" hidden id="demoOpen">Тестовый режим</button
         ><button
           type="button"
           id="maximize"
@@ -77,7 +77,7 @@
           <div class="icon" aria-hidden="true">◉</div>
           <h2 id="emptyTitle">Сейчас нет трансляций</h2>
           <p id="emptyText">Новые матчи появятся здесь автоматически.</p>
-          <button id="emptyDemo" type="button">
+          <button hidden id="emptyDemo" type="button">
             Проверить на записях матчей
           </button>
         </section>
@@ -87,6 +87,6 @@
         ><a href="/match-center/">Обычный просмотр</a>
       </div>
     </main>
-    <script src="./app.js?v=2" defer></script>
+    <script src="./app.js?v=3" defer></script>
   </body>
 </html>

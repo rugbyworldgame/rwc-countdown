@@ -532,7 +532,7 @@
       ),
     );
     $("demoBar").hidden = !demo;
-    $("demoOpen").hidden = demo;
+    $("demoOpen").hidden = true;
     $("demoCount").value = String(count);
     const others = entries.filter((x) => !shown.includes(x.id));
     $("over").hidden = !others.length;
