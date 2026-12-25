@@ -2,23 +2,10 @@
   "version": 1,
   "collapsedDays": [],
   "featured": [
-    "2026-12-17-dax-grenoble",
-    "2026-12-18-nevers-provence",
-    "2026-12-18-oyonnax-colomiers",
-    "2026-12-18-newcastle-bath",
-    "2026-12-18-munster-scarlets",
-    "2026-12-18-brive-angouleme",
-    "2026-12-19-lyon-toulon",
-    "2026-12-19-stormers-lions",
-    "2026-12-19-leicester-sale-sharks",
-    "2026-12-19-clermont-montpellier",
-    "2026-12-19-sharks-bulls",
-    "2026-12-19-northampton-exeter",
-    "2026-12-19-leinster-glasgow",
-    "2026-12-19-connacht-edinburgh",
-    "2026-12-19-stade-francais-toulouse",
-    "2026-12-20-bristol-harlequins",
-    "2026-12-20-bordeaux-pau"
+    "2026-12-26-dragons-cardiff",
+    "2026-12-26-bristol-newcastle",
+    "2026-12-26-sale-gloucester",
+    "2026-12-26-ospreys-scarlets"
   ],
   "matches": [
     {
@@ -10380,6 +10367,350 @@
         ]
       },
       "watchUrl": "https://vkvideo.ru/live-175058841_456241391"
+    },
+    {
+      "id": "2026-12-26-dragons-cardiff",
+      "start": "2026-12-26T18:00:00+03:00",
+      "competition": "URC",
+      "season": "2026/27",
+      "round": 8,
+      "status": "scheduled",
+      "venue": "Родни Пэрейд",
+      "city": "Ньюпорт",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241405",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241405",
+      "introTitle": "Перед матчем",
+      "intro": "«Драгонс» принимает «Кардифф» на стадионе «Родни Пэрейд». Начало в 18:00 МСК.",
+      "officials": {
+        "referee": "Ben Breakspear",
+        "assistants": "Craig Evans и Rhys Jones",
+        "tmo": "Keith David"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада",
+          "url": "https://www.planetrugby.com/news/urc-round-eight-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments-2"
+        }
+      ],
+      "home": {
+        "name": "Драгонс",
+        "color": "#31343b",
+        "badge": "DRA",
+        "players": [
+          "Jordan Morris",
+          "Elliot Dee",
+          "Chris Coleman",
+          "Levi Douglas",
+          "Ben Carter (сокапитан)",
+          "Harrison Keddie",
+          "Thomas Young",
+          "Terrell Peita",
+          "Che Hope",
+          "Angus O’Brien (сокапитан)",
+          "Jared Rosser",
+          "Fetuli Paea",
+          "Fine Inisi",
+          "David Richards",
+          "Huw Anderson",
+          "Brodie Coghlan",
+          "Wyn Jones",
+          "Dillon Lewis",
+          "Matthew Screech",
+          "Harry Beddall",
+          "Rhodri Williams",
+          "Jac Lloyd",
+          "Joe Westwood"
+        ]
+      },
+      "away": {
+        "name": "Кардифф",
+        "color": "#276090",
+        "badge": "CAR",
+        "players": [
+          "Scott Sio",
+          "Liam Belcher (капитан)",
+          "Keiron Assiratti",
+          "Josh McNally",
+          "Rory Thornton",
+          "Alex Mann",
+          "Alun Lawrence",
+          "Taine Basham",
+          "Johan Mulder",
+          "Jarrod Evans",
+          "Tom Bowen",
+          "Ben Thomas",
+          "Steffan Emanuel",
+          "Iwan Stephens",
+          "Cam Winnett",
+          "Evan Lloyd",
+          "Rhys Barratt",
+          "Javan Sebastian",
+          "Tom Manz",
+          "Semisi Paea",
+          "Dan Thomas",
+          "Ellis Bevan",
+          "Le Roux Malan"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-26-bristol-newcastle",
+      "start": "2026-12-26T18:05:00+03:00",
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "round": 8,
+      "status": "scheduled",
+      "venue": "Эштон Гейт",
+      "city": "Бристоль",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241406",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241406",
+      "introTitle": "Перед матчем",
+      "intro": "«Бристоль» принимает «Ньюкасл» на стадионе «Эштон Гейт». Начало в 18:05 МСК.",
+      "officials": {
+        "referee": "Christophe Ridley",
+        "assistants": "Joe James и Gareth Holsgrove",
+        "tmo": "Stuart Terheege"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада",
+          "url": "https://www.premrugby.com/match-centre/294944/lineups"
+        }
+      ],
+      "home": {
+        "name": "Бристоль",
+        "color": "#23445a",
+        "badge": "BRI",
+        "players": [
+          "Ellis Genge",
+          "Gabriel Oghre",
+          "George Kloska",
+          "Pedro Rubiolo",
+          "Joe Batley",
+          "Steven Luatua",
+          "Fitz Harding",
+          "Luka Ivanishvili",
+          "Harry Randall",
+          "AJ MacGinty",
+          "Gabriel Ibitoye",
+          "James Williams",
+          "Benhard Janse van Rensburg",
+          "Kalaveti Ravouvou",
+          "Tom Jordan",
+          "Harry Thacker",
+          "Jake Woolmore",
+          "Jimmy Halliwell",
+          "Josh Caulfield",
+          "Joe Owen",
+          "Kieran Marmion",
+          "Matias Moroni",
+          "Glen Gammell"
+        ]
+      },
+      "away": {
+        "name": "Ньюкасл",
+        "color": "#31546c",
+        "badge": "NEW",
+        "players": [
+          "Pouri Rakete-Stones",
+          "George McGuigan",
+          "Francisco Moreno",
+          "Oscar Usher",
+          "Franco Molina",
+          "Sam Graham",
+          "Tom Christie",
+          "Ollie Leatherbarrow",
+          "Raffi Quirke",
+          "Zack Henry",
+          "Obi Ene",
+          "Will Rigg",
+          "Rhys Beeckmans",
+          "Christian Wade",
+          "Harrison Obatoyinbo",
+          "Samson Adejimi",
+          "Murray McCallum",
+          "James Harper",
+          "Finn Baker",
+          "Allan Ferrie",
+          "Simon Benitez Cruz",
+          "Brett Connon",
+          "Ethan Grayson"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-26-sale-gloucester",
+      "start": "2026-12-26T20:30:00+03:00",
+      "competition": "Премьершип",
+      "season": "2026/27",
+      "round": 8,
+      "status": "scheduled",
+      "venue": "КорпАк Стэдиум",
+      "city": "Солфорд",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241408",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241408",
+      "introTitle": "Перед матчем",
+      "intro": "«Сейл Шаркс» принимает «Глостер» на стадионе «КорпАк Стэдиум». Начало в 20:30 МСК.",
+      "officials": {
+        "referee": "Ian Tempest",
+        "assistants": "Hamish Smales и Neil Chivers",
+        "tmo": "Peter Allan"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада",
+          "url": "https://www.premrugby.com/match-centre/294945/lineups"
+        }
+      ],
+      "home": {
+        "name": "Сейл Шаркс",
+        "color": "#183654",
+        "badge": "SAL",
+        "players": [
+          "Bevan Rodd",
+          "Luke Cowan-Dickie",
+          "Asher Opoku-Fordjour",
+          "Ernst van Rhyn",
+          "Ben Bamber",
+          "Courtney Lawes",
+          "Ben Curry",
+          "Jacques Vermeulen",
+          "Xavier Roe",
+          "George Ford",
+          "Alex Wills",
+          "Rekeiti Ma'asi-White",
+          "Alex Lozowski",
+          "Arron Reed",
+          "Ponipati Loganimasi",
+          "Nathan Jibulu",
+          "Nicky Smith",
+          "Cebo Dlamini",
+          "Christ Tshiunza",
+          "Elia Canakaivata",
+          "Dom Hanson",
+          "Tom O'Flaherty",
+          "Sam Dugdale"
+        ]
+      },
+      "away": {
+        "name": "Глостер",
+        "color": "#b32135",
+        "badge": "GLO",
+        "players": [
+          "Val Rapava Ruskin",
+          "Dewi Lake",
+          "Afolabi Fasogbon",
+          "Freddie Thomas",
+          "Arthur Clark",
+          "Will Trenholm",
+          "Jac Morgan",
+          "Jack Clement",
+          "Caolan Englefield",
+          "Charlie Atkinson",
+          "Ben Loader",
+          "Seb Atkinson",
+          "Max Llewellyn",
+          "Will Knight",
+          "George Barton",
+          "Jack Innard",
+          "Dian Bleuler",
+          "Ciaran Knight",
+          "Deian Gwynne",
+          "Lewis Ludlow",
+          "Dan Robson",
+          "Josiah Edwards-Giraud",
+          "Ben Redshaw"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-26-ospreys-scarlets",
+      "start": "2026-12-26T20:30:00+03:00",
+      "competition": "URC",
+      "season": "2026/27",
+      "round": 8,
+      "status": "scheduled",
+      "venue": "Сент-Хеленс",
+      "city": "Суонси",
+      "country": "GB",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241407",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241407",
+      "introTitle": "Перед матчем",
+      "intro": "«Оспрейс» принимает «Скарлетс» на стадионе «Сент-Хеленс». Начало в 20:30 МСК.",
+      "officials": {
+        "referee": "Adam Jones",
+        "assistants": "Ben Connor и Marcus Caudle",
+        "tmo": "Aled Griffiths"
+      },
+      "sources": [
+        {
+          "label": "Составы и судейская бригада",
+          "url": "https://www.planetrugby.com/news/urc-round-eight-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments-2"
+        }
+      ],
+      "home": {
+        "name": "Оспрейс",
+        "color": "#30363d",
+        "badge": "OSP",
+        "players": [
+          "Gareth Thomas",
+          "Sam Parry (сокапитан)",
+          "Tom Botha",
+          "James Ratti",
+          "Ryan Smith",
+          "Liam Wright",
+          "Harri Deaves",
+          "Morgan Morris",
+          "Reuben Morgan-Williams",
+          "Lawson Creighton",
+          "Keelan Giles",
+          "Keiran Williams",
+          "Owen Watkin (сокапитан)",
+          "Marika Koroibete",
+          "Tom Rogers",
+          "Lewis Lloyd",
+          "Steffan Thomas",
+          "Ben Warren",
+          "Rhys Davies",
+          "Ross Moriarty",
+          "Luke Davies",
+          "Harri Wilde",
+          "Lalakai Foketi"
+        ]
+      },
+      "away": {
+        "name": "Скарлетс",
+        "color": "#31546c",
+        "badge": "SCA",
+        "players": [
+          "Corey Domachowski",
+          "Ryan Elias",
+          "Archer Holz",
+          "Tom Allen",
+          "Sam Lousi",
+          "Taine Plumtree",
+          "Josh Macleod (капитан)",
+          "Fletcher Anderson",
+          "Dane Blacker",
+          "Sam Costelow",
+          "Macs Page",
+          "Eddie James",
+          "Joe Roberts",
+          "Ellis Mee",
+          "Ioan Nicholas",
+          "John McKee",
+          "Josh Morse",
+          "Joe Apikotoa",
+          "Will Evans",
+          "Osian Williams",
+          "Archie Hughes",
+          "Carwyn Leggatt-Jones",
+          "Johnny Williams"
+        ]
+      }
     }
   ]
 }
