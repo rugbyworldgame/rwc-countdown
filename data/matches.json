@@ -10951,13 +10951,61 @@
         "name": "Эксетер",
         "color": "#35424b",
         "badge": "EXE",
-        "players": []
+        "players": [
+          "Nika Abuladze",
+          "Max Norey",
+          "Josh Iosefa-Scott",
+          "Dafydd Jenkins",
+          "Andrea Zambonin",
+          "Tom Hooper",
+          "Ross Vintcent",
+          "Greg Fisilau",
+          "Stephen Varney",
+          "Harvey Skinner",
+          "Charlie Poynton",
+          "Will Butt",
+          "Henry Slade",
+          "Olly Woodburn",
+          "Sam Harris",
+          "Louie Gulley",
+          "Ethan Burger",
+          "Bachuki Tchumbadze",
+          "Harry Wilson",
+          "Kane James",
+          "Sam Wolstenholme",
+          "Will Haydon-Wood",
+          "Immanuel Feyi-Waboso"
+        ]
       },
       "away": {
         "name": "Сарацинс",
         "color": "#af253b",
         "badge": "SAR",
-        "players": []
+        "players": [
+          "Rhys Carre",
+          "Theo Dan",
+          "Marcus Street",
+          "Hugh Tizard",
+          "George Martin",
+          "Maro Itoje",
+          "Juan-Martin Gonzalez",
+          "Ben Earl",
+          "Tom James",
+          "Fergus Burke",
+          "Tobias Elliott",
+          "Nick Tompkins",
+          "Lucio Cinti Luna",
+          "Noah Caluori",
+          "Elliot Daly",
+          "James Hadfield",
+          "Phil Brantingham",
+          "Corne Weilbach",
+          "Andy Onyeama-Christie",
+          "Nathan Michelow",
+          "Asa Stewart-Harris",
+          "Sione Vaenuku",
+          "Max Malins"
+        ]
       }
     },
     {
@@ -11017,7 +11065,7 @@
       "officials": {
         "referee": "Karl Dickson",
         "assistants": "Jamie Parr и James Clarke",
-        "tmo": "Dan Jones"
+        "tmo": "Daniel Jones"
       },
       "sources": [
         {
@@ -11033,13 +11081,61 @@
         "name": "Бат",
         "color": "#713743",
         "badge": "BAT",
-        "players": []
+        "players": [
+          "Beno Obano",
+          "Tom Dunn",
+          "Will Stuart",
+          "Quinn Roux",
+          "Charlie Ewels",
+          "Josh Bayliss",
+          "Sam Underhill",
+          "Miles Reid",
+          "Ben Spencer",
+          "Finn Russell",
+          "Will Muir",
+          "Cameron Redpath",
+          "Ollie Lawrence",
+          "Henry Arundell",
+          "Ciaran Donoghue",
+          "Kepueli Tuipulotu",
+          "Etienne Janeke",
+          "Archie Griffin",
+          "Ted Hill",
+          "Guy Pepper",
+          "Bernard van der Linde",
+          "Louie Hennessey",
+          "Jaco Coetzee"
+        ]
       },
       "away": {
         "name": "Лестер",
         "color": "#176548",
         "badge": "LEI",
-        "players": []
+        "players": [
+          "Archie van der Flier",
+          "Jamie Blamire",
+          "Joe Heyes",
+          "Elliott Stooke",
+          "Ollie Chessum",
+          "Aaron Wainwright",
+          "Finn Carnduff",
+          "Olly Cracknell",
+          "Jack van Poortvliet",
+          "Billy Searle",
+          "Ollie Hassell-Collins",
+          "Orlando Bailey",
+          "Solomone Kata",
+          "Adam Radwan",
+          "Freddie Steward",
+          "Sam Moli",
+          "Mako Vunipola",
+          "Will Hurd",
+          "Cameron Henderson",
+          "Tommy Reffell",
+          "Tom Whiteley",
+          "Joe Jenkins",
+          "Gabriel Hamer-Webb"
+        ]
       }
     },
     {
