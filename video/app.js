@@ -279,12 +279,35 @@ async function library(view,p,signal) {
   }
   input.oninput=filter; filter();
 }
+// Keep the app's back links and the phone's Back button on the same history.
+function cupLink(parent,text,href,cls) {
+  const a=link(parent,text,href,cls);
+  a.onclick=event=>{
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (cls==='back') {
+      if (history.state?.cupParent===a.hash) return history.back();
+      // The user opened a deep link directly. Stay in the app.
+      history.replaceState(null,'',a.hash);
+    } else {
+      history.replaceState({...history.state,cupScroll:window.scrollY},'');
+      history.pushState({cupParent:location.hash},'',a.hash);
+    }
+    render();
+  };
+  return a;
+}
 async function cup(view,p,signal) {
+  if (['schedule','participants','stadiums'].includes(p.get('view'))) {
+    const {cupSection}=await import('./cup.js');
+    return cupSection(view,p,signal,{el,link:cupLink,route,read});
+  }
   const data=await read('/data/world-cup-2027.json',signal);
   el(view,'h1','Кубок мира 2027');
-  const hero=link(view,'',site+'/schedule','hero');
+  const hero=cupLink(view,'',route('cup',{view:'schedule'}),'hero');
   el(hero,'small','Австралия · 2027'); el(hero,'strong','Расписание турнира'); el(hero,'span','Открыть расписание по Москве');
-  link(view,'Участники',site+'/participants','pill'); link(view,'Стадионы',site+'/stadiums','pill');
+  cupLink(view,'Участники',route('cup',{view:'participants'}),'pill');
+  cupLink(view,'Стадионы',route('cup',{view:'stadiums'}),'pill');
   el(view,'h2','Матчи турнира'); el(view,'p','Время местное для каждого стадиона.');
   for (const m of data.matches) {
     const row=el(view,'article',null,'row');
@@ -316,6 +339,10 @@ async function render(reset=true) {
       if (listing()) view.dataset.schedule = 'true';
       main.replaceChildren(view);
       restoreLibrarySearch(view);
+      if (key==='cup' && reset && history.state?.cupScroll) {
+        const top=history.state.cupScroll;
+        requestAnimationFrame(()=>{ if (view.isConnected) window.scrollTo(0,top); });
+      }
     }
   } catch (error) {
     if (signal.aborted) return;
@@ -326,6 +353,7 @@ async function render(reset=true) {
       el(main,'p','Не удалось загрузить матчи. Повторите попытку или откройте матч-центр на сайте.');
       link(main,'Матч-центр на сайте',site+'/match-center/','pill');
     } else {
+      if (key==='cup' && query) cupLink(main,'‹ Кубок мира 2027','#cup','back');
       el(main,'h1','Данные недоступны');
       el(main,'p','Проверьте подключение и обновите раздел.');
     }

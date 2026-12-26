@@ -26,3 +26,19 @@
 .archive-pager button{padding-inline:.65rem}
 .archive-pager button:disabled{opacity:.45;cursor:default}
 
+
+.cup-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.55rem}
+.cup-filters select{width:100%;min-width:0;padding-inline:.55rem}
+.cup-actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.5rem}
+.cup-actions button{color:var(--lime);padding:.5rem .85rem}
+.cup-actions button:disabled{color:var(--muted);opacity:.7;cursor:default}
+.cup-fixture time,.cup-venue strong{font-weight:700;color:var(--lime)}
+.cup-arena{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.cup-team{display:flex;align-items:center;gap:.9rem}
+.cup-team img{width:2.4rem;aspect-ratio:4/3;object-fit:contain;border-radius:.2rem}
+.cup-team::after{content:"›";margin-left:auto;font-size:1.55rem;color:var(--lime)}
+.cup-team strong{margin:0}
+.cup-venue h2{margin:.25rem 0}
+.cup-venue p{margin:.5rem 0}
+.cup-venue small+small{margin-top:.25rem}
+@media(min-width:34rem){.cup-filters select[name="venue"]{grid-column:1/-1}}

@@ -1,6 +1,6 @@
 const prefix = 'video-rugby:' + self.registration.scope + ':';
-const shell = prefix + '10';
-const files = ['../library/catalog-ui.js','../assets/js/match-selection.js','./','./app.css','./app.js','./library-search.js','./mark.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
+const shell = prefix + '11';
+const files = ['../library/catalog-ui.js','../assets/js/match-selection.js','./','./app.css','./app.js','./cup.js','./library-search.js','./mark.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 const assets = new Set(files.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(shell);
