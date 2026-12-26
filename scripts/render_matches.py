@@ -100,7 +100,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
   for side in ('home','away'):
    schema[-1][side+'Team']={'@type':'SportsTeam','name':m[side]['name']}
  else:
-  schema[-1]['sport']='Регби-7'
+  schema[-1]['sport']=m.get('sessionSport','Регби-7')
   if not entry:desc=m['intro']
  metadata=f'<meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}">'
  for k,v in {'type':'website','locale':'ru_RU','site_name':'Rugby 2027','title':title,'description':desc,'url':canonical}.items():metadata+=f'<meta property="og:{k}" content="{e(v)}">'
@@ -138,7 +138,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
   return h+'</article>'
  def facts(items):return '<dl class="match-facts">'+''.join('<div><dt>'+e(k)+'</dt><dd>'+e(v or 'Пока не подтверждено')+'</dd></div>' for k,v in items)+'</dl>'
  if m.get('sessionTitle'):
-  stream=stream.replace('Трансляция матча','Трансляция этапа')
+  stream=stream.replace('Трансляция матча','Трансляция тура' if m.get('sessionSport')=='Регби' else 'Трансляция этапа')
   stream_after=stream_after.replace('на этот матч','на этот эфир')
   if m.get('scheduleBlocks'):
    metadata += '<link rel="stylesheet" href="/assets/css/session-schedule.css?v=1">'

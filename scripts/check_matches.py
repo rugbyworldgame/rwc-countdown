@@ -33,7 +33,7 @@ for path,text in outputs(data).items():
  assert ('class="stream-help stream-pending"' in text)==(match['video'] is None)
  assert event['startDate']==match['start'] 
  if match.get('sessionTitle'):
-  assert 'homeTeam' not in event and 'awayTeam' not in event and event['sport']=='Регби-7'
+  assert 'homeTeam' not in event and 'awayTeam' not in event and event['sport']==match.get('sessionSport','Регби-7')
   assert 'class="lineups"' not in text
  else:
   assert all(event[k+'Team']['name']==match[k]['name'] for k in ('home','away'))

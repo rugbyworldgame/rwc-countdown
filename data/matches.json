@@ -5,7 +5,18 @@
     "2026-12-26-dragons-cardiff",
     "2026-12-26-bristol-newcastle",
     "2026-12-26-sale-gloucester",
-    "2026-12-26-ospreys-scarlets"
+    "2026-12-26-ospreys-scarlets",
+    "2026-12-27-pau-clermont",
+    "2026-12-27-vannes-la-rochelle",
+    "2026-12-27-top14-multicast",
+    "2026-12-27-edinburgh-glasgow",
+    "2026-12-27-exeter-saracens",
+    "2026-12-27-racing-92-stade-francais",
+    "2026-12-27-bath-leicester",
+    "2026-12-27-ulster-connacht",
+    "2026-12-27-munster-leinster",
+    "2026-12-27-toulouse-toulon",
+    "2026-12-28-harlequins-northampton"
   ],
   "matches": [
     {
@@ -10710,6 +10721,587 @@
           "Carwyn Leggatt-Jones",
           "Johnny Williams"
         ]
+      }
+    },
+    {
+      "id": "2026-12-27-pau-clermont",
+      "start": "2026-12-27T16:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241409",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241409",
+      "competition": "Top 14",
+      "round": 13,
+      "city": "По",
+      "venue": "Стад дю Амо",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«По» — «Клермон». Игра пройдёт на стадионе «Стад дю Амо», начало в 16:00 МСК.",
+      "officials": {
+        "referee": "Ludovic Cayre",
+        "assistants": "Cedric Hueso и Pierre Baptiste Nuchy",
+        "tmo": "Jean Luc Rebollal",
+        "fourth": "Florian Capelle",
+        "fifth": "Philippe Soupre"
+      },
+      "sources": [
+        {
+          "label": "Протокол Топ-14",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11907-pau-clermont/compositions"
+        }
+      ],
+      "home": {
+        "name": "По",
+        "color": "#286746",
+        "badge": "PAU",
+        "players": []
+      },
+      "away": {
+        "name": "Клермон",
+        "color": "#796413",
+        "badge": "ASM",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-27-vannes-la-rochelle",
+      "start": "2026-12-27T18:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241411",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241411",
+      "competition": "Top 14",
+      "round": 13,
+      "city": "Ванн",
+      "venue": "Стад де ла Рабин",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«Ванн» — «Ла-Рошель». Игра пройдёт на стадионе «Стад де ла Рабин», начало в 18:00 МСК.",
+      "officials": {
+        "referee": "Evan Urruzmendi",
+        "assistants": "Benoit Albert Bonnafous и Benjamin Assie",
+        "tmo": "Jean Lespes",
+        "fourth": "Clement Jossier",
+        "fifth": "Antoine LEBAS"
+      },
+      "sources": [
+        {
+          "label": "Протокол Топ-14",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11904-vannes-la-rochelle/compositions"
+        }
+      ],
+      "home": {
+        "name": "Ванн",
+        "color": "#214773",
+        "badge": "VAN",
+        "players": []
+      },
+      "away": {
+        "name": "Ла-Рошель",
+        "color": "#cba72c",
+        "badge": "SR",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-27-top14-multicast",
+      "start": "2026-12-27T18:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241410",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241410",
+      "sessionTitle": "Мультикаст Топ-14",
+      "selectorTitle": "Мультикаст Топ-14 · 13-й тур",
+      "selectorSubtitle": "Топ-14 · 13-й тур",
+      "sessionSport": "Регби",
+      "stage": "13-й тур",
+      "competition": "Top 14",
+      "country": "FR",
+      "city": "",
+      "venue": "Стадионы Топ-14",
+      "introTitle": "В одном эфире",
+      "intro": "Перекличка воскресных матчей 13-го тура Топ-14. Режиссёр Canal+ переключает трансляцию между стадионами.",
+      "sources": [
+        {
+          "label": "Календарь Топ-14",
+          "url": "https://top14.lnr.fr/calendrier-et-resultats/2026-2027/j13"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-edinburgh-glasgow",
+      "start": "2026-12-27T18:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241412",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241412",
+      "competition": "URC",
+      "round": 8,
+      "city": "Эдинбург",
+      "venue": "Маррифилд",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Эдинбург» — «Глазго». Игра пройдёт на стадионе «Маррифилд», начало в 18:00 МСК.",
+      "officials": {
+        "referee": "Mike Adamson",
+        "assistants": "Hollie Davidson и Sam Grove-White",
+        "tmo": "David Sutherland"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://www.planetrugby.com/news/urc-round-eight-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments-2"
+        },
+        {
+          "label": "Назначения URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-eight-referee-appointments-5/"
+        }
+      ],
+      "home": {
+        "name": "Эдинбург",
+        "color": "#263957",
+        "badge": "EDI",
+        "players": [
+          "James Whitcombe",
+          "Ewan Ashman",
+          "Paul Hill",
+          "Glen Young",
+          "Grant Gilchrist",
+          "Liam McConnell",
+          "Freddy Douglas",
+          "Magnus Bradbury (капитан)",
+          "Ben Vellacott",
+          "James Grayson",
+          "Duhan van der Merwe",
+          "Riley Higgins",
+          "Geordie Gwynn",
+          "Darcy Graham",
+          "Harry Paterson",
+          "Dylan Richardson",
+          "Alec Hepburn",
+          "Ollie Blyth-Lafferty",
+          "Callum Hunter-Hill",
+          "Tom Currie",
+          "Conor McAlpine",
+          "Mosese Tuipulotu",
+          "Piers O’Conor"
+        ]
+      },
+      "away": {
+        "name": "Глазго",
+        "color": "#387eab",
+        "badge": "GLA",
+        "players": [
+          "Nathan McBeth",
+          "Gregor Hiddleston",
+          "Zander Fagerson",
+          "Ruwald van der Merwe",
+          "Max Williamson",
+          "Jamie Ritchie",
+          "Macenzzie Duncan",
+          "Euan Ferrie",
+          "George Horne",
+          "Dan Lancaster",
+          "Jamie Dobie",
+          "Sione Tuipulotu",
+          "Stafford McDowall",
+          "Kyle Steyn (капитан)",
+          "Ollie Smith",
+          "Seb Stephen",
+          "Jake Shearer",
+          "Sam Talakai",
+          "Jare Oguntibeju",
+          "Ally Miller",
+          "Angus Fraser",
+          "Jack Oliver",
+          "Fergus Watson"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-27-exeter-saracens",
+      "start": "2026-12-27T18:05:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241413",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241413",
+      "competition": "Премьершип",
+      "round": 8,
+      "city": "Эксетер",
+      "venue": "Сэнди Парк",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Эксетер» — «Сарацинс». Игра пройдёт на стадионе «Сэнди Парк», начало в 18:05 МСК.",
+      "officials": {
+        "referee": "Matthew Carley",
+        "assistants": "George Selwood и Calum Howard",
+        "tmo": "David Rose"
+      },
+      "sources": [
+        {
+          "label": "Протокол Премьершипа",
+          "url": "https://www.premrugby.com/match-centre/294946/lineups"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://rugbyreferee.net/2026/12/24/christmas-2026-referee-appointments/"
+        }
+      ],
+      "home": {
+        "name": "Эксетер",
+        "color": "#35424b",
+        "badge": "EXE",
+        "players": []
+      },
+      "away": {
+        "name": "Сарацинс",
+        "color": "#af253b",
+        "badge": "SAR",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-27-racing-92-stade-francais",
+      "start": "2026-12-27T20:05:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241414",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241414",
+      "competition": "Top 14",
+      "round": 13,
+      "city": "Нантер",
+      "venue": "Пленитюд Арена",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«Расинг 92» — «Стад Франсе». Игра пройдёт на стадионе «Пленитюд Арена», начало в 20:05 МСК.",
+      "officials": {
+        "referee": "Thibault Santamaria",
+        "assistants": "Jonathan Dufort и Flavien Hourquet",
+        "tmo": "Stephane Boyer",
+        "fourth": "Charles Morel",
+        "fifth": "Corentin MARTINEZ"
+      },
+      "sources": [
+        {
+          "label": "Протокол Топ-14",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11908-racing-92-paris/compositions"
+        }
+      ],
+      "home": {
+        "name": "Расинг 92",
+        "color": "#31546c",
+        "badge": "R92",
+        "players": []
+      },
+      "away": {
+        "name": "Стад Франсе",
+        "color": "#31546c",
+        "badge": "SFP",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-27-bath-leicester",
+      "start": "2026-12-27T20:30:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241415",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241415",
+      "competition": "Премьершип",
+      "round": 8,
+      "city": "Бат",
+      "venue": "Рекриэйшн Граунд",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Бат» — «Лестер». Игра пройдёт на стадионе «Рекриэйшн Граунд», начало в 20:30 МСК.",
+      "officials": {
+        "referee": "Karl Dickson",
+        "assistants": "Jamie Parr и James Clarke",
+        "tmo": "Dan Jones"
+      },
+      "sources": [
+        {
+          "label": "Протокол Премьершипа",
+          "url": "https://www.premrugby.com/match-centre/294943/lineups"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://rugbyreferee.net/2026/12/24/christmas-2026-referee-appointments/"
+        }
+      ],
+      "home": {
+        "name": "Бат",
+        "color": "#713743",
+        "badge": "BAT",
+        "players": []
+      },
+      "away": {
+        "name": "Лестер",
+        "color": "#176548",
+        "badge": "LEI",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-27-ulster-connacht",
+      "start": "2026-12-27T20:30:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241416",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241416",
+      "competition": "URC",
+      "round": 8,
+      "city": "Белфаст",
+      "venue": "Аффидеа Стэдиум",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Ольстер» — «Коннахт». Игра пройдёт на стадионе «Аффидеа Стэдиум», начало в 20:30 МСК.",
+      "officials": {
+        "referee": "Andrew Brace",
+        "assistants": "Robbie Jenkinson и Jack MacNeice",
+        "tmo": "Olly Hodges"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://www.planetrugby.com/news/urc-round-eight-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments-2"
+        },
+        {
+          "label": "Назначения URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-eight-referee-appointments-5/"
+        }
+      ],
+      "home": {
+        "name": "Ольстер",
+        "color": "#bb2535",
+        "badge": "ULS",
+        "players": [
+          "Tom O’Toole",
+          "Tom Stewart",
+          "Keynan Knox",
+          "Ben Donnell",
+          "Eli Snyman",
+          "David McCann",
+          "Nick Timoney (капитан)",
+          "James McNabney",
+          "Nathan Doak",
+          "Jack Murphy",
+          "Jacob Stockdale",
+          "Stuart McCloskey",
+          "James Hume",
+          "Ethan McIlroy",
+          "Michael Lowry",
+          "Rob Herring",
+          "Eric O’Sullivan",
+          "Scott Wilson",
+          "Iain Henderson",
+          "Bryn Ward",
+          "Conor McKee",
+          "Jake Flannery",
+          "Zac Ward"
+        ]
+      },
+      "away": {
+        "name": "Коннахт",
+        "color": "#31546c",
+        "badge": "CON",
+        "players": [
+          "Billy Bohan",
+          "Eoin de Buitléar",
+          "Sam Illo",
+          "David O’Connor",
+          "Darragh Murray",
+          "Cian Prendergast (капитан)",
+          "Sean O’Brien",
+          "Paul Boyle",
+          "Ben Murphy",
+          "Ciarán Frawley",
+          "Mack Hansen",
+          "Cathal Forde",
+          "Byron Ralston",
+          "Shane Jennings",
+          "Sam Gilbert",
+          "Dave Heffernan",
+          "Jordan Duggan",
+          "Fiachna Barrett",
+          "Josh Murphy",
+          "Shamus Hurley-Langton",
+          "Caolin Blade",
+          "Sean Naughton",
+          "Shayne Bolton"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-27-munster-leinster",
+      "start": "2026-12-27T22:45:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241417",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241417",
+      "competition": "URC",
+      "round": 8,
+      "city": "Лимерик",
+      "venue": "Томонд Парк",
+      "country": "IE",
+      "introTitle": "Перед матчем",
+      "intro": "«Манстер» — «Ленстер». Игра пройдёт на стадионе «Томонд Парк», начало в 22:45 МСК.",
+      "officials": {
+        "referee": "Peter Martin",
+        "assistants": "Max Weston и Jonathan Erskine",
+        "tmo": "Mark Patton"
+      },
+      "sources": [
+        {
+          "label": "Составы команд",
+          "url": "https://www.planetrugby.com/news/urc-round-eight-predictions-teams-kick-off-times-how-to-watch-and-referee-appointments-2"
+        },
+        {
+          "label": "Назначения URC",
+          "url": "https://rugby365.com/laws-referees/news/urc-round-eight-referee-appointments-5/"
+        }
+      ],
+      "home": {
+        "name": "Манстер",
+        "color": "#b32135",
+        "badge": "MUN",
+        "players": [
+          "Josh Wycherley",
+          "Diarmuid Barron",
+          "Jack Aungier",
+          "Tom Ahern",
+          "Tadhg Beirne (капитан)",
+          "Jack O’Donoghue",
+          "John Hodnett",
+          "Brian Gleeson",
+          "Craig Casey",
+          "JJ Hanrahan",
+          "Rob Russell",
+          "Alex Nankivell",
+          "Tom Farrell",
+          "Seán O’Brien",
+          "Ben O’Connor",
+          "Max Clein",
+          "Jeremy Loughman",
+          "Michael Ala’alatoa",
+          "Fineen Wycherley",
+          "Gavin Coombes",
+          "Ben O’Donovan",
+          "Ross Thompson",
+          "Alex Kendellen"
+        ]
+      },
+      "away": {
+        "name": "Ленстер",
+        "color": "#195baa",
+        "badge": "LEI",
+        "players": [
+          "Alex Usanov",
+          "Dan Sheehan (капитан)",
+          "Andrew Porter",
+          "Joe McCarthy",
+          "James Ryan",
+          "Ryan Baird",
+          "Scott Penny",
+          "James Culhane",
+          "Fintan Gunne",
+          "Joey Carbery",
+          "Todd Lawlor",
+          "Charlie Tector",
+          "Ciaran Mangan",
+          "Tommy O’Brien",
+          "Hugo Keenan",
+          "Gus McCarthy",
+          "Peter Dooley",
+          "Niall Smyth",
+          "Alan Spicer",
+          "Josh Van Der Flier",
+          "Cormac Foley",
+          "Harry Byrne",
+          "Hugh Cooney"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-27-toulouse-toulon",
+      "start": "2026-12-27T23:05:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241418",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241418",
+      "competition": "Top 14",
+      "round": 13,
+      "city": "Тулуза",
+      "venue": "Стадиум де Тулуз",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«Тулуза» — «Тулон». Игра пройдёт на стадионе «Стадиум де Тулуз», начало в 23:05 МСК.",
+      "officials": {
+        "referee": "Luc Ramos",
+        "assistants": "Christophe Bultet и Vivien Praderie",
+        "tmo": "Cyril Lafon",
+        "fourth": "Berenice Loubet",
+        "fifth": "Jean Marc Ogrodowczyk Montels"
+      },
+      "sources": [
+        {
+          "label": "Протокол Топ-14",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11909-toulouse-toulon/compositions"
+        }
+      ],
+      "home": {
+        "name": "Тулуза",
+        "color": "#b52132",
+        "badge": "ST",
+        "players": []
+      },
+      "away": {
+        "name": "Тулон",
+        "color": "#a62129",
+        "badge": "RCT",
+        "players": []
+      }
+    },
+    {
+      "id": "2026-12-28-harlequins-northampton",
+      "start": "2026-12-28T20:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241419",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241419",
+      "competition": "Премьершип",
+      "round": 8,
+      "city": "Лондон",
+      "venue": "Альянц Стэдиум, Твикенем",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Арлекинс» — «Нортгемптон». Игра пройдёт на стадионе «Альянц Стэдиум, Твикенем», начало в 20:00 МСК.",
+      "officials": {
+        "referee": "Anthony Woodthorpe",
+        "assistants": "Craig Maxwell-Keys и Jamie Leahy",
+        "tmo": "Andrew Jackson"
+      },
+      "sources": [
+        {
+          "label": "Протокол Премьершипа",
+          "url": "https://www.premrugby.com/match-centre/294947/lineups"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://rugbyreferee.net/2026/12/24/christmas-2026-referee-appointments/"
+        }
+      ],
+      "home": {
+        "name": "Арлекинс",
+        "color": "#236b66",
+        "badge": "HAR",
+        "players": []
+      },
+      "away": {
+        "name": "Нортгемптон",
+        "color": "#257550",
+        "badge": "NOR",
+        "players": []
       }
     }
   ]
