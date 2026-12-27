@@ -11583,13 +11583,61 @@
         "name": "Арлекинс",
         "color": "#236b66",
         "badge": "HAR",
-        "players": []
+        "players": [
+          "Fin Baxter",
+          "Sam Riley",
+          "Titi Lamositele",
+          "James Dun",
+          "Harry Browne",
+          "Chandler Cunningham-South",
+          "Seb Driscoll",
+          "Zach Carr",
+          "Will Porter",
+          "Marcus Smith",
+          "Cadan Murley (капитан)",
+          "Bryn Bradley",
+          "Luke Northmore",
+          "Rodrigo Isgró",
+          "Cameron Anderson",
+          "Jack Walker",
+          "Will Hobson",
+          "Ollie Streeter",
+          "Kieran Treadwell",
+          "Will Evans",
+          "Lucas Friday",
+          "Josh Bellamy",
+          "Oscar Beard"
+        ]
       },
       "away": {
         "name": "Нортгемптон",
         "color": "#257550",
         "badge": "NOR",
-        "players": []
+        "players": [
+          "Danilo Fischetti",
+          "Curtis Langdon",
+          "Ion Neculai",
+          "Alex Coles",
+          "Ed Prowse",
+          "Josh Kemeny",
+          "Tom Pearson",
+          "Henry Pollock",
+          "Archie McParland",
+          "Fin Smith",
+          "George Hendy",
+          "Fraser Dingwall (капитан)",
+          "Tom Litchfield",
+          "Tommy Freeman",
+          "James Pater",
+          "Craig Wright",
+          "Emmanuel Iyogun",
+          "Luke Green",
+          "Tom Lockett",
+          "Callum Chick",
+          "Jonny Weimann",
+          "Edoardo Todaro",
+          "Ollie Sleightholme"
+        ]
       }
     }
   ]
