@@ -52,6 +52,19 @@ def run(base, browser):
                        content_type='application/json', body=json.dumps(live)))
         return page, errors
 
+    def check_player_tools(page):
+        # The host page offers only an internal match link. VK controls inside
+        # the video embed belong to the provider and are outside this check.
+        links = page.locator('#playerTools a')
+        assert links.count() == 1
+        assert links.inner_text() == 'Страница матча'
+        target = links.get_attribute('href')
+        assert target.startswith('/match-center/') and target.endswith('/#watch')
+        assert target == page.locator('#ordinary').get_attribute('href')
+        assert page.locator('a[href]').evaluate_all(
+            "links => links.every(a => !/(^|[.])vk(video[.]ru|[.](ru|com))$/i.test(a.hostname))")
+        assert page.locator('#retryPlayer').is_visible()
+
     def no_errors(page, errors):
         assert not errors, errors
         page.close()
@@ -79,6 +92,7 @@ def run(base, browser):
     assert page.locator('iframe').count() == 6
     assert page.locator('iframe[data-mock-muted="0"]').count() == 1
     assert page.locator('.tile.active iframe[data-mock-muted="0"]').count() == 1
+    check_player_tools(page)
     page.locator('#audio').click()
     assert page.locator('iframe[data-mock-muted="0"]').count() == 0
     page.locator('.tile-info').nth(1).click()
@@ -106,6 +120,7 @@ def run(base, browser):
     page.wait_for_timeout(300)
     assert page.locator('iframe').count() == 1
     assert page.locator('.tile.active').evaluate('(e)=>Math.abs(e.getBoundingClientRect().width-e.parentElement.clientWidth)<2')
+    check_player_tools(page)
     page.wait_for_timeout(1150)
     nav = page.locator('.rail-nav')
     assert '1–2 из 5' in nav.inner_text()
@@ -189,6 +204,7 @@ def run(base, browser):
         page.clock.fast_forward(delta)
         page.wait_for_timeout(160)
         assert page.evaluate('originalFrames.length===2 && originalFrames.every(e=>e.isConnected)')
+    check_player_tools(page)
     assert page.locator('.active .state').inner_text() == 'Окно продлено'
     assert page.locator('#ordinary').get_attribute('href') == '/match-center/' + pair[1]['id'] + '/#watch'
     assert page.locator('.sitebar .back').get_attribute('href') == page.locator('#ordinary').get_attribute('href')
@@ -207,11 +223,12 @@ def run(base, browser):
     page.locator('.tile-info').nth(2).click()
     assert page.locator('iframe').count() == 1
     assert 'Статус видео неизвестен' in page.locator('#playback').inner_text()
-    assert page.locator('#openVk').is_visible()
+    check_player_tools(page)
     page.locator('#retryPlayer').click()
+    check_player_tools(page)
     assert page.locator('iframe').count() == 1
     no_errors(page, errors)
-    print('Multicast: 1–6 equal windows, centered five, desktop fit, mobile, eco, SDK fallback, one audible player, overflow selection and schedule updates PASS')
+    print('Multicast: 1–6 equal windows, centered five, desktop fit, mobile, eco, internal match link only, SDK fallback, one audible player, overflow selection and schedule updates PASS')
 
 
 if __name__ == '__main__':

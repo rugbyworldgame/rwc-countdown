@@ -36,17 +36,6 @@
   function setText(el, value) {
     if (el.textContent !== value) el.textContent = value;
   }
-  function watchUrl(m) {
-    // All published embeds include a numeric owner and video ID.
-    const q = new URL(m.video).searchParams;
-    const id = q.get("oid") + "_" + q.get("id");
-    try {
-      const url = new URL(m.raw.watchUrl);
-      if (url.protocol === "https:" && ["vkvideo.ru","vk.ru","vk.com"].includes(url.hostname)
-          && ["/video" + id, "/live" + id].includes(url.pathname)) return url.href;
-    } catch {}
-    return "https://vkvideo.ru/video" + id;
-  }
   function validVideo(raw) {
     try {
       const u = new URL(raw);
@@ -404,9 +393,8 @@
     $("notice").hidden = !sdkFailed && (started || !c);
     if (!c) return;
     $("openMatch").href = matchPath(c.m.id);
-    $("openVk").href = watchUrl(c.m);
     $("retryPlayer").hidden = !started;
-    for (const name of ["openMatch", "openVk", "retryPlayer"]) {
+    for (const name of ["openMatch", "retryPlayer"]) {
       const el = $(name);
       el.setAttribute("aria-label", el.textContent + " · " + c.m.title);
     }
