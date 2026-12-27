@@ -77,5 +77,31 @@
       "text": "Константин Николаевич К., большое спасибо за поддержку наших трансляций! — С Новым годом!"
     }
   ],
-  "retention_hours": 24
+  "retention_hours": 24,
+  "appearance": {
+    "font_size": 46,
+    "wrapped_font_size": 38,
+    "shadow_opacity": 0.76,
+    "shadow_blur": 2,
+    "themes": {
+      "green": {
+        "background": "#173f35",
+        "opacity": 0.68,
+        "text": "#ffffff",
+        "holiday": "#f3cf77"
+      },
+      "blue": {
+        "background": "#172f4b",
+        "opacity": 0.73,
+        "text": "#ffffff",
+        "holiday": "#f3cf77"
+      },
+      "amber": {
+        "background": "#49321c",
+        "opacity": 0.75,
+        "text": "#ffffff",
+        "holiday": "#f3cf77"
+      }
+    }
+  }
 }
