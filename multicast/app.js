@@ -48,7 +48,7 @@
         if (Number.isFinite(end)) return end + 40 * 60000;
       }
     }
-    return start + 140 * 60000;
+    return start + 130 * 60000;
   }
   function validVideo(raw) {
     try {
@@ -470,13 +470,30 @@
         : "По расписанию";
     c.comp.textContent = m.competition || timeFmt.format(m.start) + " МСК";
   }
+  let windowLimit = 0;
+  const picker = $("windowCount");
+  picker.onchange = () => {
+    windowLimit = Number(picker.value);
+    reconcile();
+  };
   function reconcile() {
     if (!data) return;
     entries = makeEntries();
     const ids = new Set(entries.map((m) => m.id));
-    shown = shown.filter((id) => ids.has(id)).slice(0, 6);
+    const available = Math.min(6, entries.length);
+    $("windowLabel").hidden = demo || available < 2;
+    if (windowLimit > available || demo) windowLimit = 0;
+    while (picker.options.length > available + 1) picker.remove(picker.options.length - 1);
+    while (picker.options.length <= available) picker.add(new Option(String(picker.options.length)));
+    picker.value = String(windowLimit);
+    const limit = windowLimit || available;
+    shown = shown.filter((id) => ids.has(id)).slice(0, limit);
+    if (limit && ids.has(selected) && !shown.includes(selected)) {
+      if (shown.length === limit) shown.pop();
+      shown.push(selected);
+    }
     for (const m of entries) {
-      if (shown.length >= 6) break;
+      if (shown.length >= limit) break;
       if (!shown.includes(m.id)) shown.push(m.id);
     }
     const selectionChanged = !shown.includes(selected);
@@ -524,8 +541,8 @@
     $("status").append(
       strong,
       document.createTextNode(
-        entries.length > 6
-          ? " · на экране 6"
+        entries.length > shown.length
+          ? " · на экране " + shown.length
           : failed
             ? " · данные могут быть устаревшими"
             : "",
@@ -538,7 +555,7 @@
     $("over").hidden = !others.length;
     const option = document.createElement("option");
     option.value = "";
-    option.textContent = "Выберите матч для замены выбранного";
+    option.textContent = "Заменить выбранный матч";
     $("other").replaceChildren(option);
     for (const m of others) {
       const o = document.createElement("option");

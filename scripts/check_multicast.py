@@ -121,6 +121,15 @@ def run(base, browser):
     page.goto(base)
     page.wait_for_selector('.tile')
     assert page.locator('.tile').count() == 6
+    picker = page.locator('#windowCount')
+    assert picker.is_visible()
+    page.locator('.tile-info').nth(4).click()
+    name = page.locator('.active .title').inner_text()
+    for n in range(1,7):
+        picker.select_option(str(n))
+        assert page.locator('.tile').count() == n
+        assert page.locator('.active .title').inner_text() == name
+    picker.select_option('0')
     assert page.locator('#other option').count() == 3
     page.locator('#other').select_option(index=1)
     assert page.locator('.tile').count() == 6

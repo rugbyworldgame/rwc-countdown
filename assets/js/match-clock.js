@@ -124,7 +124,7 @@
         if (Number.isFinite(end)) return end + 40 * 60000;
       }
     }
-    return start + 140 * 60000;
+    return start + 130 * 60000;
   }
   function validVideo(raw) {
     try {
