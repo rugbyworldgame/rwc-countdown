@@ -79,7 +79,7 @@ def selector(featured,current,collapsed_days):
  return '<nav class="shell match-selector" aria-label="Выбор матча">'+''.join(groups)+'</nav>'
 
 def timing(m):
- cfg=dict(start=m['start'],status=m['status'],session=bool(m.get('sessionTitle')))
+ cfg=dict(hasVideo=bool(m.get('video')),start=m['start'],status=m['status'],session=bool(m.get('sessionTitle')))
  if m.get('end'):
   cfg['end']=m['end']
  elif cfg['session'] and m.get('scheduleBlocks'):
@@ -105,7 +105,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  for k,v in {'type':'website','locale':'ru_RU','site_name':'Rugby 2027','title':title,'description':desc,'url':canonical}.items():metadata+=f'<meta property="og:{k}" content="{e(v)}">'
  metadata+=''.join('<script type="application/ld+json" data-seo>'+js(x)+'</script>' for x in schema)
  def badge(t):return f'<span aria-hidden="true" style="background:{t["color"]};color:#fff">{e(t["badge"])}</span>'
- initial_label={'finished':('Сессия завершена' if m.get('sessionTitle') else 'Матч завершён'),'cancelled':'Матч отменён','postponed':'Матч перенесён','live':'В эфире'}.get(m['status'],f'По расписанию — {time(m)} МСК')
+ initial_label={'finished':('Сессия завершена' if m.get('sessionTitle') else 'Матч завершён'),'cancelled':'Матч отменён','postponed':'Матч перенесён','live':'В эфире'}.get(m['status'],f'Начало · {time(m)} МСК')
  if m.get('sessionTitle'):
   scoreboard=f'<section class="match-scoreboard"><div class="shell"><div class="match-competition">{e(m["competition"])} · {e(stage)}</div><p>{shortdate(m)} · {time(m)} МСК · {e(m["venue"])}</p></div></section>'
  else:
@@ -157,7 +157,7 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  <section class="match-info" aria-labelledby="info-title"><div class="match-section-heading"><span>Всё в одном месте</span><h2 id="info-title">Основная информация</h2></div>'''+facts([('Дата',shortdate(m)+f' {date(m).year} года'),('Начало',time(m)+' МСК'),('Турнир',m['competition']),('Сезон и тур',f'{m["season"]} · {stage}'),('Главный арбитр',m['officials'].get('referee')),('Стадион',f'«{m["venue"]}», {m["city"]}')])+'''</section><section class="lineups" aria-labelledby="lineups-title"><div class="match-section-heading"><span>Заявки команд</span><h2 id="lineups-title">Составы</h2></div><div class="lineup-grid">'''+roster(home)+roster(away)+'''</div></section><section class="match-info" aria-labelledby="officials-title"><div class="match-section-heading"><span>Назначения на матч</span><h2 id="officials-title">Судейская бригада</h2></div>'''+facts([(k,m['officials'].get(v)) for k,v in [('Главный арбитр','referee'),('Боковые судьи','assistants'),('Видеорефери','tmo'),('Четвёртый судья','fourth'),('Пятый судья','fifth')] if v not in ('fourth','fifth') or m['officials'].get(v)])+'<p class="stream-help">Источники: '+' · '.join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a>' for x in m['sources'])+'</p></section></section>'
  archive_jump='<div class="shell archive-shortcut"><a href="/match-center/archive/">Архив матчей</a></div>'
  archive_html='<div id="match-archive" class="shell match-archive"><a href="/match-center/archive/">Архив матчей</a></div>'
- config=[dict(id=x['id'],url=url(x),hasVideo=bool(x.get('video')),**timing(x)) for x in featured]
+ config=[dict(id=x['id'],url=url(x),**timing(x)) for x in featured]
  # Classic head script selects once, before any iframe is parsed. No mid-view changes.
  entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url+(["#project-support","#watch"].includes(location.hash)?location.hash:""));}</script>' if entry and len(featured)>1 else ''
  values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m,collapsed_days),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(id=m['id'],**timing(m),fixtures=config))+'</script>')

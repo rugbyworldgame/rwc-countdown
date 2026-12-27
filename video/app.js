@@ -215,6 +215,10 @@ function multiLink(parent,active,current) {
   if (active.length<2 || !current) return;
   return link(parent,'Мультипросмотр · '+active.length,site+'/multicast/?match='+encodeURIComponent(current.id),'pill multi-shortcut');
 }
+function addMatchStatus(parent,m,now) {
+  const active=RugbyMatchSelection.inWindow(m,now);
+  return el(parent,'span',RugbyMatchSelection.label(m,now),active?'on-air':'');
+}
 function listMatches(parent,data,now) {
   const {list,active}=currentMatches(data,now);
   const highlights=active.slice();
@@ -226,7 +230,9 @@ function listMatches(parent,data,now) {
   multiLink(parent,active,active[0]);
   for (const match of highlights) {
     const hero=link(parent,'',route('matches',{id:match.id}),'hero');
-    el(hero,'small',RugbyMatchSelection.label(match,now)+' · '+match.competition+' · '+clock.format(new Date(match.start))+' МСК');
+    const info=el(hero,'small');
+    addMatchStatus(info,match,now);
+    info.append(' · '+match.competition+' · '+clock.format(new Date(match.start))+' МСК');
     el(hero,'strong',matchName(match));
     el(hero,'span','Открыть трансляцию');
   }
@@ -238,7 +244,7 @@ function listMatches(parent,data,now) {
     last=label;
     const row=link(parent,'',route('matches',{id:m.id}));
     el(row,'small',clock.format(start)+' МСК · '+m.competition);
-    el(row,'strong',matchName(m)); el(row,'small',RugbyMatchSelection.label(m,now));
+    el(row,'strong',matchName(m)); addMatchStatus(el(row,'small'),m,now);
   }
 }
 // Leave unchanged links and the embedded player mounted, including on network retries.
@@ -292,8 +298,11 @@ async function matches(view,p,signal) {
     update=(data,now)=>{
       const match=data.matches.find(x=>x.id===id) || m;
       const start=new Date(match.start);
-      const text=[match.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК',RugbyMatchSelection.label(match,now)].join(' · ');
-      if (meta.textContent!==text) meta.textContent=text;
+      const info=[match.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК'].join(' · ')+' · ';
+      if (meta.textContent!==info+RugbyMatchSelection.label(match,now)) {
+        meta.textContent=info;
+        addMatchStatus(meta,match,now);
+      }
       const {active}=currentMatches(data,now);
       updateLinks(options,box=>multiLink(box,active,active.find(x=>x.id===id)),focusTarget);
     };

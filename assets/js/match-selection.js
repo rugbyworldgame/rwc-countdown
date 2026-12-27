@@ -26,14 +26,17 @@
   }
   function state(m, now = Date.now()) {
     if (finished(m, now)) return 'finished';
-    if (['postponed','cancelled','live'].includes(m.status)) return m.status;
-    return now >= Date.parse(m.start) ? 'started' : 'scheduled';
+    if (['postponed','cancelled'].includes(m.status)) return m.status;
+    if (m.status !== 'live' && !(now >= Date.parse(m.start))) return 'scheduled';
+    if (!hasVideo(m)) return 'pending';
+    return m.status === 'live' ? 'live' : 'started';
   }
   function label(m, now = Date.now()) {
     const session = m.session || m.sessionTitle;
     switch(state(m, now)) {
-      case 'live': return 'В эфире';
-      case 'started': return 'По расписанию';
+      case 'live':
+      case 'started': return 'В эфире';
+      case 'pending': return 'Ожидаем трансляцию';
       case 'finished': {
         const done = session ? 'Сессия завершена' : 'Матч завершён';
         return m.status === 'finished' || m.end ? done : done + ' по расписанию';
@@ -43,15 +46,19 @@
       default: return 'Предстоит';
     }
   }
-  function inWindow(m, now = Date.now()) {
-    if (!m.video || !Number.isFinite(Date.parse(m.start)) ||
-        !['started','live'].includes(state(m,now))) return false;
+  // The embedded schedule carries a flag, the full feed carries the VK embed.
+  function hasVideo(m) {
+    if (typeof m.hasVideo === 'boolean') return m.hasVideo;
+    if (!m.video) return false;
     try {
       const u = new URL(m.video);
       return u.protocol === 'https:' && ['vkvideo.ru','vk.ru','vk.com'].includes(u.hostname) &&
         u.pathname === '/video_ext.php' && /^-?\d+$/.test(u.searchParams.get('oid') || '') &&
         /^\d+$/.test(u.searchParams.get('id') || '');
     } catch { return false; }
+  }
+  function inWindow(m, now = Date.now()) {
+    return Number.isFinite(Date.parse(m.start)) && ['started','live'].includes(state(m,now));
   }
   function choose(matches,now = Date.now()){
     const list=matches.filter(m=>!['cancelled','postponed'].includes(m.status))
@@ -70,5 +77,5 @@
     }
     return data.featured.every(id=>ids.has(id)) && new Set(data.featured).size===data.featured.length;
   }
-  root.RugbyMatchSelection={choose,finished,endOf,state,label,inWindow,validSchedule};
+  root.RugbyMatchSelection={choose,finished,endOf,state,label,hasVideo,inWindow,validSchedule};
 })(globalThis);

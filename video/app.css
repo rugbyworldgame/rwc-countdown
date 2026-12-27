@@ -48,3 +48,12 @@
 .schedule-warning span{flex:1 1 14rem;overflow-wrap:anywhere}
 .schedule-warning button{min-height:44px;background:#ffe5ad;color:#372d1d;font-weight:700}
 main a,main button{scroll-margin-block:1rem calc(6rem + env(safe-area-inset-bottom))}
+
+.on-air { white-space:nowrap; color:#ff9097; font-weight:750 }
+.on-air::before {
+  content:""; display:inline-block; width:8px; height:8px;
+  margin-inline-end:.42em; vertical-align:.06em; border-radius:50%; background:#ff414b;
+}
+.hero small span { font-size:inherit }
+.hero .on-air { color:#102c29 }
+.hero .on-air::before { background:#c41025 }

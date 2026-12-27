@@ -323,17 +323,20 @@ a:hover {
   flex: none;
   color: #b6c5d5;
 }
-.state.live {
-  color: #ff858c;
+.state.live, .status.on-air strong {
+  color: #ff9097;
+  font-weight: 700;
 }
-.state.live:before {
+.state.live::before, .status.on-air strong::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ff626b;
+  background: #ff414b;
 }
-.state.estimated {
+.status.on-air strong::before { margin-inline-end: .45em; vertical-align: .06em; }
+.state.extended {
   color: #efc979;
 }
 .tile-action {

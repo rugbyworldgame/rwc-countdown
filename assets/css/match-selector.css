@@ -24,12 +24,12 @@
 :is(#matchCountdown:is([data-state="live"], [data-state="started"]) #countdownLabel, .stream-time:is([data-state="live"], [data-state="started"]), .card-status:is([data-state="live"], [data-state="started"]))::before {
   content: "";
   display: inline-block;
-  width: .55em;
-  height: .55em;
+  width: 8px;
+  height: 8px;
   margin-inline-end: .45em;
-  vertical-align: .1em;
+  vertical-align: .06em;
   border-radius: 50%;
-  background: currentColor;
+  background: #ff414b;
 }
 .stream-time[data-state="scheduled"]::before {
   content: "";

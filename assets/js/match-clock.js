@@ -40,8 +40,7 @@
   addLink(document.querySelector('.match-stream .stream-heading'),false);
   let liveData;
   function showLinks(now) {
-    const active = liveData ? liveData.filter(m=>schedule.inWindow(m,now)) :
-      initial.fixtures.filter(m=>m.hasVideo && ['started','live'].includes(schedule.state(m,now)));
+    const active = (liveData || initial.fixtures).filter(m=>schedule.inWindow(m,now));
     const selected = active.some(m=>m.id===matchId);
     for (const link of links) {
       link.hidden=active.length<2;
@@ -50,7 +49,7 @@
       const text='Мультипросмотр · '+active.length;
       if (link.textContent!==text) link.textContent=text;
       if (link.getAttribute('href')!==href) link.href=href;
-      link.setAttribute('aria-label','Мультипросмотр. Трансляций по расписанию: '+active.length);
+      link.setAttribute('aria-label','Мультипросмотр. В эфире · '+active.length);
     }
   }
   function tick() {
@@ -112,7 +111,7 @@
       for (const fixture of fixtures.values()) {
         const m=byId.get(fixture.id);
         if (!m) continue;
-        Object.assign(fixture,{status:m.status,start:m.start,end:m.end,session:!!m.sessionTitle,
+        Object.assign(fixture,{status:m.status,start:m.start,end:m.end,hasVideo:schedule.hasVideo(m),session:!!m.sessionTitle,
           lastGameTime:m.scheduleBlocks?.at(-1)?.games?.at(-1)?.time});
       }
       if (byId.has(matchId)) current=byId.get(matchId);

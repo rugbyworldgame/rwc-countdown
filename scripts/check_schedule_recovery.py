@@ -54,6 +54,8 @@ def run(browser):
         page.goto(BASE + '/video/')
         heroes = page.locator('.hero')
         expect(heroes).to_have_count(3)
+        expect(page.locator('.hero .on-air')).to_have_text(['В эфире'] * 3)
+        expect(page.locator('a.row .on-air')).to_have_text(['В эфире'] * 3)
         heroes.nth(1).focus()
         page.clock.fast_forward(61000)
         expect(heroes.nth(1)).to_be_focused()
@@ -72,9 +74,11 @@ def run(browser):
         heroes.nth(1).click()
         expect(page.locator('a.multi-shortcut')).to_have_attribute(
             'href', 'https://rugby2027.ru/multicast/?match=' + matches[1]['id'])
+        expect(page.locator('main p .on-air')).to_have_text('В эфире')
         page.evaluate('window.initialFrame=document.querySelector("iframe")')
         page.clock.fast_forward(150 * 60000)
         expect(page.locator('main p').first).to_contain_text('Матч завершён по расписанию')
+        expect(page.locator('main .on-air')).to_have_count(0)
         assert page.evaluate('!!initialFrame && initialFrame===document.querySelector("iframe")')
 
         page.goto(BASE + '/match-center/archive/')

@@ -45,7 +45,12 @@ const fixture={id:'a', status:'scheduled', start:'2026-12-27T20:30:00+03:00',
 const start=Date.parse(fixture.start), end=start+140*60000;
 assert.equal(endOf(fixture),end);
 assert.equal(label(fixture,start-1),'Предстоит');
-assert.equal(label(fixture,start),'По расписанию');
+assert.equal(label(fixture,start),'В эфире');
+assert.equal(label(fixture,end-1),'В эфире');
+assert.equal(label(fixture,end),'Матч завершён по расписанию');
+assert.equal(label({start:fixture.start,hasVideo:true},start),'В эфире');
+assert.equal(label({...fixture,video:null},start),'Ожидаем трансляцию');
+assert.equal(label({...fixture,video:'https://invalid.example/'},start),'Ожидаем трансляцию');
 assert.equal(inWindow(fixture,start+130*60000),true);
 assert.equal(inWindow(fixture,end-1),true);
 assert.equal(inWindow(fixture,end),false);

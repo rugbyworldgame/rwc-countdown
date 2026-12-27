@@ -76,6 +76,8 @@ def run(base, browser):
         page.locator('#demoCount').select_option(str(n))
         page.wait_for_timeout(60)
         assert page.locator('.tile').count() == n
+        assert page.locator('.state').all_inner_texts() == ['ЗАПИСЬ'] * n
+        assert page.locator('.state.live, #status.on-air').count() == 0
         sizes = page.locator('.tile').evaluate_all('(es)=>es.map(e=>({w:e.getBoundingClientRect().width,y:e.getBoundingClientRect().y,x:e.getBoundingClientRect().x,b:e.getBoundingClientRect().bottom}))')
         assert max(s['w'] for s in sizes) - min(s['w'] for s in sizes) < 1, (n, sizes)
         if n == 5:
@@ -148,6 +150,8 @@ def run(base, browser):
     page.goto(base)
     page.wait_for_selector('.tile')
     assert page.locator('.tile').count() == 6
+    assert page.locator('.state.live').all_inner_texts() == ['В эфире'] * 6
+    assert 'В эфире 8 трансляций' in page.locator('#status.on-air').inner_text()
     page.locator('.tile-info').first.click()
     old = page.locator('.tile.active .title').inner_text()
     page.locator('.tile.active .hide-match').click()
@@ -206,6 +210,7 @@ def run(base, browser):
         assert page.evaluate('originalFrames.length===2 && originalFrames.every(e=>e.isConnected)')
     check_player_tools(page)
     assert page.locator('.active .state').inner_text() == 'Окно продлено'
+    assert page.locator('.state.live, #status.on-air').count() == 0
     assert page.locator('#ordinary').get_attribute('href') == '/match-center/' + pair[1]['id'] + '/#watch'
     assert page.locator('.sitebar .back').get_attribute('href') == page.locator('#ordinary').get_attribute('href')
     pair[1]['status'] = 'finished'

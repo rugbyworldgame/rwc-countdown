@@ -540,9 +540,8 @@
     c.m = m;
     setText(c.title, m.title);
     c.title.title = m.title;
-    c.state.className =
-      "state" + (!demo ? (m.status === "live" ? " live" : " estimated") : "");
-    setText(c.state, demo ? "ЗАПИСЬ" : m.extended ? "Окно продлено" : schedule.label(m.raw, Date.now()));
+    c.state.className = demo ? "state" : m.extended ? "state extended" : "state live";
+    setText(c.state, demo ? "ЗАПИСЬ" : m.extended ? "Окно продлено" : "В эфире");
     setText(c.comp, m.competition || timeFmt.format(m.start) + " МСК");
   }
   const hiddenIds = new Set();
@@ -684,13 +683,16 @@
       $("emptyTitle").textContent = "Все матчи скрыты";
       $("emptyText").textContent = "Откройте «Скрытые матчи», чтобы вернуть трансляции.";
     }
-    let summary = demo
-      ? `${shown.length} записей для теста`
-      : `${entries.length} ${entries.length === 1 ? "трансляция" : entries.length >= 2 && entries.length <= 4 ? "трансляции" : "трансляций"} по расписанию`;
-    if (!demo && entries.some((m) => m.status === "live"))
-      summary = `${entries.length} доступно · ${entries.filter((m) => m.status === "live").length} в эфире`;
-    if (hidden.length || entries.some(m => m.extended)) summary = "На экране " + shown.length + " из " + allMatches.length;
-    else if (entries.length > shown.length) summary += " · на экране " + shown.length;
+    const countLive = demo ? 0 : allMatches.filter(m => !m.extended).length;
+    const plural = new Intl.PluralRules("ru").select(countLive);
+    const noun = plural === "one" ? "трансляция" : plural === "few" ? "трансляции" : "трансляций";
+    let summary = demo ? `${shown.length} записей для теста`
+      : countLive ? `В эфире ${countLive} ${noun}` : "";
+    if (!demo && (!countLive || shown.length !== countLive || hidden.length || entries.some(m => m.extended))) {
+      const visible = "На экране " + shown.length + " из " + allMatches.length;
+      summary = countLive ? summary + " · " + visible.toLowerCase() : allMatches.length ? visible : "Сейчас нет трансляций";
+    }
+    $("status").classList.toggle("on-air", countLive > 0);
     if (failed) summary += " · данные могут быть устаревшими";
     if ($("status").textContent !== summary) {
       const strong = document.createElement("strong");
@@ -723,7 +725,7 @@
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
       if (!schedule?.inWindow) {
-        await import("/assets/js/match-selection.js?v=20261227-audit&retry=" + Date.now());
+        await import("/assets/js/match-selection.js?v=20261227-live&retry=" + Date.now());
         schedule = window.RugbyMatchSelection;
         if (!schedule?.inWindow) throw Error("schedule module");
       }
