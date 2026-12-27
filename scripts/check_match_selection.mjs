@@ -38,3 +38,30 @@ for(const [at,id] of [
  ['2026-11-02T12:00:00+03:00','sunday']
 ]) assert.equal(choose([...weekend].reverse(),Date.parse(at)).id,id,at);
 console.log('Multi-day selection: Moscow midnight, pre-match entry and subsequent starts PASS');
+
+const {state, label, endOf, inWindow, validSchedule}=globalThis.RugbyMatchSelection;
+const fixture={id:'a', status:'scheduled', start:'2026-12-27T20:30:00+03:00',
+  home:{name:'A'},away:{name:'B'},video:'https://vkvideo.ru/video_ext.php?oid=-1&id=2'};
+const start=Date.parse(fixture.start), end=start+140*60000;
+assert.equal(endOf(fixture),end);
+assert.equal(label(fixture,start-1),'Предстоит');
+assert.equal(label(fixture,start),'По расписанию');
+assert.equal(inWindow(fixture,start+130*60000),true);
+assert.equal(inWindow(fixture,end-1),true);
+assert.equal(inWindow(fixture,end),false);
+assert.equal(inWindow({...fixture,video:null},start),false);
+assert.equal(inWindow({...fixture,video:'https://invalid.example/'},start),false);
+for (const status of ['finished','postponed','cancelled']) {
+  assert.equal(state({...fixture,status},end+1),status);
+  assert.equal(inWindow({...fixture,status},start),false);
+}
+const live={...fixture,status:'live'};
+assert.equal(label(live,end+1),'В эфире');
+assert.equal(state({...live,end:new Date(end).toISOString()},end),'finished');
+const midnight=Date.parse('2026-12-28T00:50:00+03:00');
+assert.equal(endOf({...fixture,sessionTitle:'A',scheduleBlocks:[{games:[{time:'00:10'}]}]}),midnight);
+assert.equal(endOf({...fixture,session:true,lastGameTime:'00:10'}),midnight);
+assert.equal(validSchedule({matches:[fixture],featured:['a']}),true);
+assert.equal(validSchedule({matches:[fixture],featured:['b']}),false);
+assert.equal(validSchedule({matches:[fixture,fixture],featured:[]}),false);
+console.log('Shared schedule: 130/140 minutes, manual state, video, midnight and partial updates PASS');

@@ -1,4 +1,4 @@
-"""Optional browser smoke test for the hidden multicast beta.
+"""Optional browser smoke test for the multicast beta.
 Run from any directory: python scripts/check_multicast.py
 Requires Python Playwright and its Chromium (or set CHROMIUM_PATH).
 All VK frames and the SDK are mocked: no real stream traffic is generated.
@@ -80,6 +80,10 @@ def run(base, browser):
     assert page.locator('iframe[data-mock-muted="0"]').count() == 1
     assert page.locator('.tile.active iframe[data-mock-muted="0"]').count() == 1
     page.locator('#audio').click()
+    assert page.locator('iframe[data-mock-muted="0"]').count() == 0
+    page.locator('.tile-info').nth(1).click()
+    page.wait_for_timeout(120)
+    assert page.locator('#audio').get_attribute('aria-pressed') == 'false'
     assert page.locator('iframe[data-mock-muted="0"]').count() == 0
     page.locator('#audio').click()
     page.wait_for_timeout(100)
@@ -166,6 +170,34 @@ def run(base, browser):
     assert page.locator('#empty').is_visible()
     no_errors(page, errors)
 
+    # Scheduled end must not destroy an open frame, including a muted one.
+    pair = [{**m, 'start': (now - timedelta(minutes=129)).isoformat()} for m in matches[:2]]
+    for m in pair:
+        m.pop('end', None)
+    sample = dict(matches=pair, featured=[m['id'] for m in pair])
+    page, errors = setup(1200, 850, sample)
+    page.clock.install(time=now)
+    page.goto(base + '?match=' + pair[1]['id'])
+    button = page.locator('.active .placeholder button')
+    button.focus()
+    page.clock.fast_forward(16000)
+    assert button.evaluate('e=>e===document.activeElement')
+    button.click()
+    page.wait_for_timeout(200)
+    page.evaluate('window.originalFrames=Array.from(document.querySelectorAll("iframe"))')
+    for delta in [60000, 640000]:
+        page.clock.fast_forward(delta)
+        page.wait_for_timeout(160)
+        assert page.evaluate('originalFrames.length===2 && originalFrames.every(e=>e.isConnected)')
+    assert page.locator('.active .state').inner_text() == 'Окно продлено'
+    assert page.locator('#ordinary').get_attribute('href') == '/match-center/' + pair[1]['id'] + '/#watch'
+    assert page.locator('.sitebar .back').get_attribute('href') == page.locator('#ordinary').get_attribute('href')
+    pair[1]['status'] = 'finished'
+    page.evaluate("window.dispatchEvent(new Event('online'))")
+    page.wait_for_function("document.querySelectorAll('iframe').length===1")
+    assert page.locator('#ordinary').get_attribute('href') == '/match-center/' + pair[0]['id'] + '/#watch'
+    no_errors(page, errors)
+
     page, errors = setup(1200, 850, blocked=True)
     page.goto(base + '?demo=6')
     page.wait_for_selector('.tile')
@@ -173,6 +205,10 @@ def run(base, browser):
     page.wait_for_timeout(250)
     assert page.locator('iframe').count() == 1
     page.locator('.tile-info').nth(2).click()
+    assert page.locator('iframe').count() == 1
+    assert 'Статус видео неизвестен' in page.locator('#playback').inner_text()
+    assert page.locator('#openVk').is_visible()
+    page.locator('#retryPlayer').click()
     assert page.locator('iframe').count() == 1
     no_errors(page, errors)
     print('Multicast: 1–6 equal windows, centered five, desktop fit, mobile, eco, SDK fallback, one audible player, overflow selection and schedule updates PASS')

@@ -13,10 +13,13 @@ function add(parent,tag,text) {
   parent.append(el);
   return el;
 }
-async function read(file) {
-  const response = await fetch('archive/' + file + '.json');
-  if (!response.ok) throw Error(file);
+async function readJson(path,signal) {
+  const response=await fetch(path,{signal});
+  if (!response.ok) throw Error(path);
   return response.json();
+}
+function read(file) {
+  return readJson('archive/' + file + '.json');
 }
 function link(parent,label,values) {
   const a = add(parent,'a',label);
@@ -114,11 +117,24 @@ async function main() {
     if (exactTeam) eligible=new Set((profiles[exactTeam] || []).filter(([d,s,a])=>
       (!context.disc || d===context.disc) && (!context.sex || s===context.sex) && a===exactAge).map(row=>row[3]));
   }
-  const terms=normalize(query).split(' ');
-  const results=[];
-  const pending=[];
   const status=add(root,'p',query?'Идёт поиск…':'Нажмите на название или «+», чтобы раскрыть раздел.');
   if (query) link(root,'← Все турниры',{});
+  if (query && (!stage || season)) {
+    root.removeAttribute('aria-live');
+    const {createIndexSearch,mountIndexResults}=await import('/video/library-search.js?v=20261227-audit');
+    const job=createIndexSearch(catalog,{...context,q:query,team:exactTeam,age:exactAge},eligible);
+    const retry=add(root,'button','Догрузить недостающие сезоны');
+    const list=add(root,'div');
+    list.className='library-results';
+    const more=add(root,'button','Показать ещё');
+    const controller=new AbortController();
+    window.addEventListener('pagehide',event=>{
+      if (!event.persisted) controller.abort();
+    },{once:true});
+    return mountIndexResults(job,readJson,controller.signal,{status,list,more,retry,append(row){
+      listing(list,row.t,row.y,row.w,row.n,row.name,row.detail);
+    }});
+  }
   for (const [id,t] of Object.entries(catalog)) {
     if ((eligible && !eligible.has(id)) || filter && id!==filter) continue;
     const box=query?null:section(root,t.title+' · '+t.en);
@@ -131,39 +147,10 @@ async function main() {
         if (hit?.[3].includes(year)) link(root,year,{q:stage,stage,tour:id,season:year});
         continue;
       }
-      if (!query) {
-        browse(box,id,year,meta);
-        continue;
-      }
-      if (/^\d{4}$/.test(query) && meta.years && !meta.years.includes(query)) continue;
-      pending.push({id,t,year,meta});
+      browse(box,id,year,meta);
     }
   }
-  for (let i=0; i<pending.length; i+=6) {
-    const batch=pending.slice(i,i+6);
-    const indexes=await Promise.all(batch.map(({meta})=>read(meta.file+'.search')));
-    for (const [position,{id,t,year}] of batch.entries()) {
-      const index=indexes[position];
-      for (const [w,num,name,label,aliases,teams=[],sex] of index) {
-        if (exactTeam && ((context.sex && sex!==context.sex) || !teams.some(([name,age])=>name===exactTeam && age===exactAge))) continue;
-        if (stage && label.split(',')[0]!==stage) continue;
-        if (!season && /^\d{4}$/.test(query) && !name.includes(query)) continue;
-        const text=normalize([t.title,t.en,year,label,name,aliases,...teams.flat()].join(' '));
-        if (terms.every(term=>text.includes(term))) results.push([id,year,w,num,name,[t.title,year,label].filter(Boolean).join(' · ')]);
-      }
-    }
-  }
-  if (stage && !season) { status.textContent=stage+' · Выберите сезон'; return; }
-  if (!query) return;
-  status.textContent='Найдено записей: '+results.length;
-  const list=add(root,'div');
-  const more=add(root,'button','Показать ещё');
-  function next() {
-    for (const row of results.splice(0,50)) listing(list,...row);
-    more.hidden=!results.length;
-  }
-  more.onclick=next;
-  next();
+  if (stage && !season) status.textContent=stage+' · Выберите сезон';
 }
 let profiles;
 function getProfiles() { return profiles ||= read('profiles').catch(error=>{profiles=null; throw error;}); }
@@ -173,6 +160,9 @@ function getHints() {
 }
 function setupSuggestions(catalog) {
   const field=form.elements.q;
+  const tip=add(form,'small','Общий поиск учитывает и город проведения. Для поиска по команде выберите её в подсказках.');
+  tip.id='library-search-tip';
+  field.setAttribute('aria-describedby',tip.id);
   const list=document.querySelector('#suggestions');
   let selected=-1, revision=0;
   let scope=filter;
@@ -257,5 +247,10 @@ function setupSuggestions(catalog) {
   });
 }
 
-main().catch(()=>link(root,'Запись недоступна. Вернуться к каталогу',{}));
+main().catch(()=>{
+  root.replaceChildren();
+  add(root,'p',params.has('n')?'Запись недоступна.':query?'Не удалось начать поиск.':'Не удалось загрузить каталог.');
+  add(root,'button','Повторить').onclick=()=>location.reload();
+  if (location.search) link(root,'Вернуться к каталогу',{});
+});
 

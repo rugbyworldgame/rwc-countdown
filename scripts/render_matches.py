@@ -25,6 +25,9 @@ def validate(data):
   ids.add(m['id'])
   assert m['status'] in ['scheduled','live','finished','postponed','cancelled']
   assert datetime.fromisoformat(m['start']).utcoffset() is not None
+  if m.get('end'):
+   end=datetime.fromisoformat(m['end'])
+   assert end.utcoffset() is not None and end>date(m),'End must be after start and include a UTC offset'
   if m['video'] is None:
    assert 'watchUrl' not in m
   else:
@@ -76,15 +79,11 @@ def selector(featured,current,collapsed_days):
  return '<nav class="shell match-selector" aria-label="Выбор матча">'+''.join(groups)+'</nav>'
 
 def timing(m):
- from datetime import timedelta
  cfg=dict(start=m['start'],status=m['status'],session=bool(m.get('sessionTitle')))
  if m.get('end'):
   cfg['end']=m['end']
  elif cfg['session'] and m.get('scheduleBlocks'):
-  h,minute=map(int,m['scheduleBlocks'][-1]['games'][-1]['time'].split(':'))
-  last=date(m).replace(hour=h,minute=minute,second=0)
-  if last<date(m):last+=timedelta(days=1)
-  cfg['end']=(last+timedelta(minutes=40)).isoformat()
+  cfg['lastGameTime']=m['scheduleBlocks'][-1]['games'][-1]['time']
  return cfg
 
 def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
@@ -158,10 +157,10 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
  <section class="match-info" aria-labelledby="info-title"><div class="match-section-heading"><span>Всё в одном месте</span><h2 id="info-title">Основная информация</h2></div>'''+facts([('Дата',shortdate(m)+f' {date(m).year} года'),('Начало',time(m)+' МСК'),('Турнир',m['competition']),('Сезон и тур',f'{m["season"]} · {stage}'),('Главный арбитр',m['officials'].get('referee')),('Стадион',f'«{m["venue"]}», {m["city"]}')])+'''</section><section class="lineups" aria-labelledby="lineups-title"><div class="match-section-heading"><span>Заявки команд</span><h2 id="lineups-title">Составы</h2></div><div class="lineup-grid">'''+roster(home)+roster(away)+'''</div></section><section class="match-info" aria-labelledby="officials-title"><div class="match-section-heading"><span>Назначения на матч</span><h2 id="officials-title">Судейская бригада</h2></div>'''+facts([(k,m['officials'].get(v)) for k,v in [('Главный арбитр','referee'),('Боковые судьи','assistants'),('Видеорефери','tmo'),('Четвёртый судья','fourth'),('Пятый судья','fifth')] if v not in ('fourth','fifth') or m['officials'].get(v)])+'<p class="stream-help">Источники: '+' · '.join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["label"])}</a>' for x in m['sources'])+'</p></section></section>'
  archive_jump='<div class="shell archive-shortcut"><a href="/match-center/archive/">Архив матчей</a></div>'
  archive_html='<div id="match-archive" class="shell match-archive"><a href="/match-center/archive/">Архив матчей</a></div>'
- config=[dict(id=x['id'],url=url(x),**timing(x)) for x in featured]
+ config=[dict(id=x['id'],url=url(x),hasVideo=bool(x.get('video')),**timing(x)) for x in featured]
  # Classic head script selects once, before any iframe is parsed. No mid-view changes.
- entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url+(location.hash==="#project-support"?location.hash:""));}</script>' if entry and len(featured)>1 else ''
- values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m,collapsed_days),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(**timing(m),fixtures=config))+'</script>')
+ entry_script='<script>if(window.RugbyMatchSelection){const m=RugbyMatchSelection.choose('+js(config)+',Date.now());if(m)location.replace(m.url+(["#project-support","#watch"].includes(location.hash)?location.hash:""));}</script>' if entry and len(featured)>1 else ''
+ values=dict(title=e(title),metadata=metadata,entry_script=entry_script,selector=archive_jump+selector(featured,m,collapsed_days),scoreboard=scoreboard,stream=stream,stream_after=stream_after,content=content,archive=archive_html,timer_config='<script id="match-config" type="application/json">'+js(dict(id=m['id'],**timing(m),fixtures=config))+'</script>')
  return re.sub(r'\{\{([a-z_]+)\}\}',lambda x:values[x[1]],template)
 
 def archive_page(matches,template):
@@ -178,7 +177,7 @@ def archive_page(matches,template):
  page=re.sub(r'(<main id="main-content">).*?</main>',lambda m:m[1]+body+'</main>',template,flags=re.S)
  page=page.replace('href="#project-support"','href="/#project-support"').replace('{{title}}',title).replace('{{metadata}}',meta+'<link rel="stylesheet" href="/assets/css/archive.css">')
  page=re.sub(r'<script src="/assets/js/match-selection[^<]+</script>{{entry_script}}','',page)
- return re.sub(r'{{timer_config}}<script[^>]*></script>','<script src="/assets/js/archive.js" defer></script>',page)
+ return re.sub(r'{{timer_config}}<script[^>]*></script>','<script src="/assets/js/archive.js?v=20261227-audit" defer></script>',page)
 
 def outputs(data):
  validate(data)

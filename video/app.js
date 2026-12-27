@@ -1,5 +1,5 @@
 // The preview and the installed app both read the published editorial sources.
-import {mountLibrarySearch,restoreLibrarySearch,searchContext} from './library-search.js';
+import {mountLibrarySearch,restoreLibrarySearch,searchContext} from './library-search.js?v=20261227-audit';
 const site = 'https://rugby2027.ru';
 const main = document.querySelector('main');
 const day = new Intl.DateTimeFormat('ru', {weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Moscow'});
@@ -32,11 +32,21 @@ async function read(path, signal, html=false) {
   return html ? response.text() : response.json();
 }
 const matchName = m => m.sessionTitle || [m.home.name,m.away.name].join(' — ');
-function status(m, now=Date.now()) {
-  if (m.status==='cancelled') return 'Отменён';
-  if (m.status==='postponed') return 'Перенесён';
-  if (RugbyMatchSelection.finished(m,now)) return 'Завершён';
-  return m.status==='live' || Date.parse(m.start)<=now ? 'В эфире' : 'Предстоит';
+const scheduleKey = 'rugby-schedule-20261227';
+const validSchedule = data => RugbyMatchSelection.validSchedule(data);
+let latestSchedule;
+function directVK(m) {
+  try {
+    const target=new URL(m.watchUrl);
+    if (target.protocol==='https:' && ['vkvideo.ru','vk.com','vk.ru'].includes(target.hostname)) return target.href;
+  } catch {}
+  if (!m.video) return null;
+  try {
+    const q=new URL(m.video).searchParams;
+    const oid=q.get('oid'), id=q.get('id');
+    if (/^-?\d+$/.test(oid) && /^\d+$/.test(id)) return 'https://vkvideo.ru/video'+oid+'_'+id;
+  } catch {}
+  return null;
 }
 async function support(parent,signal) {
   const box=el(parent,'section',null,'panel');
@@ -92,11 +102,12 @@ async function loadSchedule(signal) {
     signal.addEventListener('abort', cancel, {once:true});
     const timeout = setTimeout(cancel, 15000);
     try {
-      if (!globalThis.RugbyMatchSelection) {
+      if (!globalThis.RugbyMatchSelection?.inWindow || !globalThis.RugbyMatchSelection?.label) {
         await import('../assets/js/match-selection.js?retry=' + Date.now());
       }
+      if (!globalThis.RugbyMatchSelection?.inWindow || !globalThis.RugbyMatchSelection?.label) throw Error('schedule helpers');
       const data = await read('/data/matches.json', controller.signal);
-      if (!Array.isArray(data.matches) || !Array.isArray(data.featured)) throw Error('schedule');
+      if (!validSchedule(data)) throw Error('schedule');
       return data;
     } catch (error) {
       if (signal.aborted || attempt === 1) throw error;
@@ -175,39 +186,47 @@ function matchArchive(view,data,p) {
   prev.onclick=()=>move(-1); next.onclick=()=>move(1);
   show();
 }
-async function matches(view,p,signal) {
-  const data=await loadSchedule(signal);
-  if (signal.aborted) return;
-  if (p.has('id')) {
-    const m=data.matches.find(x=>x.id===p.get('id'));
-    if (!m) throw Error('match');
-    const backParams=new URLSearchParams(p); backParams.delete('id');
-    const fromArchive=p.get('archive')==='1';
-    link(view,fromArchive?'‹ Архив матчей':'‹ Матч-центр',fromArchive?route('matches',backParams):'#matches','back');
-    el(view,'h1',matchName(m));
-    const start=new Date(m.start);
-    el(view,'p',[m.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК',status(m)].join(' · '));
-    if (m.video) player(view,m.video,matchName(m));
-    if (m.officials?.referee) el(view,'p','Судья · '+m.officials.referee);
-    link(view,'Страница матча',site+'/match-center/'+encodeURIComponent(m.id)+'/','pill');
-    void support(view,signal);
-    return;
+// Keep only the last validated public schedule in this tab, never the player state.
+async function scheduleSnapshot(signal) {
+  try {
+    const data=await loadSchedule(signal);
+    if (signal.aborted) throw signal.reason;
+    latestSchedule={data,updated:Date.now()};
+    try { sessionStorage.setItem(scheduleKey,JSON.stringify(latestSchedule)); } catch {}
+    return latestSchedule;
+  } catch (error) {
+    if (signal.aborted || !globalThis.RugbyMatchSelection?.inWindow || !globalThis.RugbyMatchSelection?.label) throw error;
+    if (!latestSchedule) {
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(scheduleKey));
+        if (validSchedule(saved?.data) && Number.isFinite(saved.updated)) latestSchedule=saved;
+      } catch {}
+    }
+    if (!latestSchedule) throw error;
+    return {...latestSchedule,stale:true};
   }
-  if (p.get('archive')==='1') { matchArchive(view,data,p); return; }
-  el(view,'h1','Матч-центр');
-  link(view,'Архив матчей',route('matches',{archive:'1'}),'pill archive-shortcut');
+}
+function currentMatches(data,now) {
   const ids=new Set(data.featured);
   const list=data.matches.filter(m=>ids.has(m.id)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-  const now=Date.now();
-  const highlights=list.filter(m=>status(m,now)==='В эфире');
+  return {list,active:list.filter(m=>RugbyMatchSelection.inWindow(m,now))};
+}
+function multiLink(parent,active,current) {
+  if (active.length<2 || !current) return;
+  return link(parent,'Мультипросмотр · '+active.length,site+'/multicast/?match='+encodeURIComponent(current.id),'pill multi-shortcut');
+}
+function listMatches(parent,data,now) {
+  const {list,active}=currentMatches(data,now);
+  const highlights=active.slice();
   if (!highlights.length) {
     const focus=list.find(m=>m.id===data.defaultMatch) || RugbyMatchSelection.choose(list,now);
-    if (!focus) { el(view,'p','В расписании пока нет матчей.'); return; }
+    if (!focus) { el(parent,'p','В расписании пока нет матчей.'); return; }
     highlights.push(focus);
   }
+  multiLink(parent,active,active[0]);
   for (const match of highlights) {
-    const hero=link(view,'',route('matches',{id:match.id}),'hero');
-    el(hero,'small',status(match,now)+' · '+match.competition);
+    const hero=link(parent,'',route('matches',{id:match.id}),'hero');
+    el(hero,'small',RugbyMatchSelection.label(match,now)+' · '+match.competition+' · '+clock.format(new Date(match.start))+' МСК');
     el(hero,'strong',matchName(match));
     el(hero,'span','Открыть трансляцию');
   }
@@ -215,12 +234,119 @@ async function matches(view,p,signal) {
   for (const m of list) {
     const start=new Date(m.start);
     const label=day.format(start);
-    if (last!==label) el(view,'h2',label);
+    if (last!==label) el(parent,'h2',label);
     last=label;
-    const row=link(view,'',route('matches',{id:m.id}));
+    const row=link(parent,'',route('matches',{id:m.id}));
     el(row,'small',clock.format(start)+' МСК · '+m.competition);
-    el(row,'strong',matchName(m)); el(row,'small',status(m,now));
+    el(row,'strong',matchName(m)); el(row,'small',RugbyMatchSelection.label(m,now));
   }
+}
+// Leave unchanged links and the embedded player mounted, including on network retries.
+function updateLinks(container,draw,fallback) {
+  const fresh=document.createElement('div');
+  draw(fresh);
+  if (fresh.isEqualNode(container)) return;
+  const focus=container.contains(document.activeElement) ? document.activeElement : null;
+  const links=Array.from(container.querySelectorAll('a'));
+  let prev=null;
+  for (const next of [...fresh.children]) {
+    const existing=next.tagName==='A' && links.find(a=>a.className===next.className && a.href===next.href);
+    const node=existing || next;
+    if (existing && !existing.isEqualNode(next)) existing.replaceChildren(...next.childNodes);
+    const ref=prev ? prev.nextSibling : container.firstChild;
+    if (node!==ref) container.insertBefore(node,ref);
+    prev=node;
+  }
+  while (container.lastChild!==prev) container.lastChild.remove();
+  if (focus && document.activeElement!==focus) {
+    const candidates=[...container.querySelectorAll('a')];
+    const target=candidates.find(a=>a===focus) || candidates.find(a=>a.href===focus.href) ||
+      candidates.find(a=>a.className===focus.className) || fallback;
+    target?.focus({preventScroll:target===focus});
+  }
+}
+async function matches(view,p,signal) {
+  let snapshot=await scheduleSnapshot(signal);
+  if (signal.aborted) return;
+  const warning=el(view,'div',null,'schedule-warning');
+  const message=el(warning,'span');
+  message.setAttribute('role','status');
+  const retry=el(warning,'button','Повторить');
+  const fromArchive=p.get('archive')==='1';
+  let update,focusTarget;
+  if (p.has('id')) {
+    const id=p.get('id');
+    const m=snapshot.data.matches.find(x=>x.id===id);
+    if (!m) throw Error('match');
+    const backParams=new URLSearchParams(p); backParams.delete('id');
+    focusTarget=link(view,fromArchive?'‹ Архив матчей':'‹ Матч-центр',fromArchive?route('matches',backParams):'#matches','back');
+    el(view,'h1',matchName(m));
+    const meta=el(view,'p');
+    const options=el(view,'div');
+    if (m.video) player(view,m.video,matchName(m));
+    const direct=directVK(m);
+    if (direct) link(view,'Открыть в VK',direct,'pill');
+    link(view,'Страница матча',site+'/match-center/'+encodeURIComponent(m.id)+'/#watch','pill');
+    if (m.officials?.referee) el(view,'p','Судья · '+m.officials.referee);
+    void support(view,signal);
+    update=(data,now)=>{
+      const match=data.matches.find(x=>x.id===id) || m;
+      const start=new Date(match.start);
+      const text=[match.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК',RugbyMatchSelection.label(match,now)].join(' · ');
+      if (meta.textContent!==text) meta.textContent=text;
+      const {active}=currentMatches(data,now);
+      updateLinks(options,box=>multiLink(box,active,active.find(x=>x.id===id)),focusTarget);
+    };
+  } else if (fromArchive) {
+    matchArchive(view,snapshot.data,p);
+    focusTarget=view.querySelector('a.back');
+    update=()=>{};
+  } else {
+    el(view,'h1','Матч-центр');
+    focusTarget=link(view,'Архив матчей',route('matches',{archive:'1'}),'pill archive-shortcut');
+    const rows=el(view,'div');
+    update=(data,now)=>updateLinks(rows,box=>listMatches(box,data,now),focusTarget);
+  }
+  function paint() {
+    update(snapshot.data,Date.now());
+    if (!snapshot.stale && retry===document.activeElement) focusTarget?.focus({preventScroll:true});
+    warning.hidden=!snapshot.stale;
+    if (snapshot.stale) {
+      const shown=new Date(snapshot.updated);
+      const text='Не удалось обновить расписание. Последние данные от '+archiveDate.format(shown)+', '+clock.format(shown)+' МСК. Данные могут устареть.';
+      if (message.textContent!==text) message.textContent=text;
+    }
+  }
+  paint();
+  // Archive filters keep their own state in the URL. No need to poll past games.
+  if (fromArchive && !p.has('id')) { retry.onclick=()=>render(false); return; }
+  let busy=false;
+  async function refresh() {
+    if (busy || signal.aborted) return;
+    busy=true;
+    try {
+      snapshot=await scheduleSnapshot(signal);
+      if (!signal.aborted) paint();
+    } catch (error) {
+      // Navigation aborts the request and hands ownership of the view to the next route.
+      if (!signal.aborted) {
+        snapshot={...snapshot,stale:true};
+        paint();
+      }
+    } finally { busy=false; }
+  }
+  retry.onclick=refresh;
+  const onReturn=()=>{ if (!document.hidden) { paint(); refresh(); } };
+  window.addEventListener('online',onReturn,{signal});
+  window.addEventListener('offline',()=>{ snapshot={...snapshot,stale:true}; paint(); },{signal});
+  document.addEventListener('visibilitychange',onReturn,{signal});
+  window.addEventListener('pageshow',e=>{ if (e.persisted) onReturn(); },{signal});
+  const timer=setInterval(()=>{
+    if (document.hidden) return;
+    paint();
+    if (!fromArchive || snapshot.stale) refresh();
+  },60000);
+  signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
 }
 async function library(view,p,signal) {
   const catalog=await read('/library/archive/catalog.json',signal);
@@ -326,17 +452,13 @@ async function render(reset=true) {
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash==='#'+key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   }
-  const refreshing = !reset && listing() && main.querySelector('[data-schedule]');
-  if (!refreshing) {
-    main.replaceChildren();
-    el(main,'p','Загрузка…').setAttribute('role','status');
-  }
+  main.replaceChildren();
+  el(main,'p','Загрузка…').setAttribute('role','status');
   if (reset) window.scrollTo(0,0);
   const view=document.createElement('section');
   try {
     await pages[key](view,new URLSearchParams(query),signal);
     if (!signal.aborted) {
-      if (listing()) view.dataset.schedule = 'true';
       main.replaceChildren(view);
       restoreLibrarySearch(view);
       if (key==='cup' && reset && history.state?.cupScroll) {
@@ -357,10 +479,9 @@ async function render(reset=true) {
       el(main,'h1','Данные недоступны');
       el(main,'p','Проверьте подключение и обновите раздел.');
     }
-    el(main,'button','Повторить').onclick=()=>render(false);
+    el(main,'button','Повторить','retry-section').onclick=()=>render(false);
   }
 }
-const listing=()=>['','#matches'].includes(location.hash);
 window.addEventListener('hashchange',()=>render());
 document.querySelector('nav a[href="#matches"]').addEventListener('click', event => {
   if (location.hash === '#matches') {
@@ -368,11 +489,12 @@ document.querySelector('nav a[href="#matches"]').addEventListener('click', event
     render();
   }
 });
-window.addEventListener('offline',()=>{ if (listing()) render(false); });
-window.addEventListener('online',()=>{ if (!main.querySelector('iframe')) render(false); });
-document.addEventListener('visibilitychange',()=>{if (!document.hidden && listing()) render(false);});
-window.addEventListener('pageshow',event=>{if (event.persisted && listing()) render(false);});
-setInterval(()=>{if (!document.hidden && listing()) render(false);},60000);
+function retryUnavailable() {
+  if (!document.hidden && main.querySelector('.retry-section')) render(false);
+}
+window.addEventListener('online',retryUnavailable);
+document.addEventListener('visibilitychange',retryUnavailable);
+setInterval(()=>{ if (['', '#matches'].includes(location.hash)) retryUnavailable(); },60000);
 const install=document.querySelector('#install');
 const standalone=matchMedia('(display-mode: standalone)');
 const help = document.querySelector('#install-help');

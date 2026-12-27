@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#0a1019" />
     <title>Мультипросмотр — Видео Регби</title>
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="./style.css?v=2" />
+    <link rel="stylesheet" href="./style.css?v=20261227-audit" />
     <script src="/assets/js/analytics.js?v=20260926" defer></script>
     <link rel="stylesheet" href="/assets/css/match-support.css?v=20261225" />
     <style>
@@ -85,7 +85,7 @@
         <button type="button" id="restoreAll">Вернуть все</button>
         <div id="hiddenList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
       </div>
-      <p class="notice" id="notice">
+      <p class="notice" id="notice" role="status">
         Выберите матч, чтобы начать просмотр. Звук только у выбранного плеера.
       </p>
       <div class="overflow-choice" id="over" hidden>
@@ -93,6 +93,12 @@
         ><select id="other">
           <option value="">Выберите матч для замены выбранного</option>
         </select>
+      </div>
+      <div class="player-tools" id="playerTools" hidden>
+        <span id="playback" role="status"></span>
+        <a id="openMatch" href="/match-center/">Страница матча</a>
+        <a id="openVk" target="_blank" rel="noopener noreferrer">Открыть в VK</a>
+        <button id="retryPlayer" type="button" hidden>Повторить</button>
       </div>
       <div class="arena">
         <div class="tiles" id="tiles" data-layout="grid" data-count="0"></div>
@@ -107,7 +113,7 @@
       </div>
       <div class="footer">
         <span id="updated">Расписание: Матч-центр · время МСК</span
-        ><a href="/match-center/">Обычный просмотр</a>
+        ><a id="ordinary" href="/match-center/">Обычный просмотр</a>
       </div>
     </main>
     <div id="project-support-slot" style="width:calc(100% - 24px);max-width:1120px;margin:0 auto 28px">
@@ -133,6 +139,7 @@
         </aside>
     </div>
     <script src="/menu.js?v=20261225" defer></script>
-    <script src="./app.js?v=5" defer></script>
+    <script src="/assets/js/match-selection.js?v=20261227-audit" defer></script>
+    <script src="./app.js?v=20261227-audit" defer></script>
   </body>
 </html>

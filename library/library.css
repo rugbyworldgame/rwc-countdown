@@ -52,3 +52,7 @@ form[role=search] select{font:inherit;max-width:100%;margin-bottom:8px;padding:8
 #catalog > details input, #catalog > details select { max-width: 100%; padding: .55rem; font: inherit; }
 #catalog > details a { display: block; padding: .45rem 0; }
 #suggestions { max-height: min(52vh, 30rem); overflow-y: auto; }
+#library-search-tip{display:block;color:var(--muted);margin-top:.55rem;line-height:1.5}
+#content button[hidden]{display:none}
+#content button{max-width:100%;font:inherit}
+#content .library-results a{border-bottom:1px solid var(--line)}

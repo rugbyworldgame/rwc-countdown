@@ -799,3 +799,33 @@ a:hover {
   .rail-nav button {width:44px;height:44px;padding:0;color:var(--accent);font-size:26px;line-height:1}
   .rail-nav button:disabled {opacity:.35}
 }
+
+/* Recovery controls belong to the selected stream, even without the VK SDK. */
+.player-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 14px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.player-tools a, .notice a {
+  color: #b9f4d8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.player-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+.player-tools button {
+  min-height: 34px;
+  padding: 3px 9px;
+}
+#playback {color: var(--muted); overflow-wrap: anywhere}
+@media (max-width: 700px) {
+  .player-tools {font-size: 12px; column-gap: 8px}
+  .player-tools button {padding-inline: 5px}
+  #playback {flex-basis: 100%}
+}

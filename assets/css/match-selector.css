@@ -68,3 +68,38 @@
   background: linear-gradient(145deg, #2c3829, #18231d);
 }
 .match-day-grid a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+/* Access multiview without traversing the whole weekend. */
+.archive-shortcut { align-items:center; gap:8px; flex-wrap:wrap }
+.archive-shortcut .multi-entry { margin-right:auto }
+.multi-entry[hidden] { display:none !important }
+.match-stream .multi-entry, .archive-shortcut .multi-entry {
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  padding:8px 14px; gap:9px; border:1px solid #518e7b; border-radius:10px;
+  font:700 15px/1.35 Manrope,system-ui,sans-serif;
+  background:#193830; color:#c2fbe5; text-decoration:none;
+}
+.multi-entry::before {
+  content:""; width:15px; height:15px; flex:none;
+  background:linear-gradient(currentColor 0 0) 0 0/7px 7px space;
+}
+.multi-entry:is(:hover,:focus-visible) { outline:2px solid #abefdb; outline-offset:2px }
+.match-stream .multi-entry { margin-bottom:12px }
+.match-stream .multi-entry[hidden] { margin:0 }
+.match-stream#watch { scroll-margin-top:82px }
+.match-stream #stream-title:focus-visible { outline:2px solid var(--lime); outline-offset:3px }
+@media(max-width:900px){.match-stream#watch { scroll-margin-top:110px }}
+@media(max-width:450px){
+  .archive-shortcut a, .archive-shortcut .multi-entry { font-size:13px; padding:6px 9px; gap:6px }
+  .archive-shortcut .multi-entry { flex:1 }
+}
+@media(max-width:355px){
+  .archive-shortcut a, .archive-shortcut .multi-entry { font-size:12px; padding:6px }
+}
+
+.watch-shortcut {
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  margin-top:6px; text-align:center; font-size:.9rem; font-weight:700;
+  line-height:1.35; color:#d5efad; text-decoration:underline; text-underline-offset:4px;
+}
+.watch-shortcut:focus-visible { outline:2px solid #c4f263; outline-offset:2px }

@@ -1,78 +1,145 @@
 (() => {
   const config = document.getElementById('match-config');
-  if (!config) return;
-  const match = JSON.parse(config.textContent);
-  const {start} = match;
-  const target = Date.parse(start), label = document.getElementById('countdownLabel');
+  const schedule = window.RugbyMatchSelection;
+  if (!config || !schedule?.inWindow) return;
+  const initial = JSON.parse(config.textContent);
+  const matchId = initial.id || location.pathname.split('/')[2];
+  const fixtures = new Map(initial.fixtures.map(m=>[m.url,m]));
+  let current = initial;
+  const label = document.getElementById('countdownLabel');
   const values = document.getElementById('countdownValues');
   const wrap = document.getElementById('matchCountdown');
-  const {finished} = globalThis.RugbyMatchSelection;
-  const fixtures = new Map(match.fixtures.map(m=>[m.url,m]));
-  function refreshDays(now) {
-    document.querySelectorAll('details[data-match-day]').forEach(group=>{
-      const games=Array.from(group.querySelectorAll('a'),a=>fixtures.get(a.pathname));
-      if (!group.dataset.retired && games.length && games.every(m=>m && (finished(m,now)||m.status==='cancelled'))) {
-        group.open=false;
-        group.dataset.retired='1';
-      }
-    });
-  }
   const streamTime = document.querySelector('.stream-time');
   const cards = Array.from(document.querySelectorAll('.card-status'), badge => ({
     badge, fixture: fixtures.get(badge.closest('a').pathname)
   }));
-  function stateOf(fixture, now) {
-    if (finished(fixture, now)) return 'finished';
-    if (fixture.status === 'scheduled' && now >= Date.parse(fixture.start)) return 'started';
-    return fixture.status;
+  const days = Array.from(document.querySelectorAll('details[data-match-day]'),group=>({
+    group, games:Array.from(group.querySelectorAll('a'),a=>fixtures.get(a.pathname))
+  }));
+  const links=[];
+  const time = new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});
+  function addLink(parent, top) {
+    if (!parent) return;
+    const link=document.createElement('a');
+    link.className='multi-entry';
+    link.hidden=true;
+    if (top) parent.prepend(link);
+    else parent.after(link);
+    links.push(link);
   }
-  function statusLabel(state, session) {
-    switch (state) {
-      case 'live': return 'В эфире';
-      case 'started': return session ? 'Сессия началась' : 'Матч начался';
-      case 'finished': return session ? 'Сессия завершена' : 'Матч завершён';
-      case 'postponed': return 'Матч перенесён';
-      case 'cancelled': return 'Матч отменён';
-      default: return '';
+  const topBar=document.querySelector('.archive-shortcut');
+  addLink(topBar,true);
+  const title=document.getElementById('stream-title');
+  if (topBar && title && initial.fixtures.length>1 && document.querySelector('.match-stream iframe')) {
+    const skip=document.createElement('a');
+    skip.className='watch-shortcut shell';
+    skip.href='#watch';
+    skip.textContent='К плееру · '+title.textContent+' ↓';
+    topBar.after(skip);
+  }
+  addLink(document.querySelector('.match-stream .stream-heading'),false);
+  let liveData;
+  function showLinks(now) {
+    const active = liveData ? liveData.filter(m=>schedule.inWindow(m,now)) :
+      initial.fixtures.filter(m=>m.hasVideo && ['started','live'].includes(schedule.state(m,now)));
+    const selected = active.some(m=>m.id===matchId);
+    for (const link of links) {
+      link.hidden=active.length<2;
+      if (link.hidden) continue;
+      const href='/multicast/'+(selected?'?match='+encodeURIComponent(matchId):'');
+      const text='Мультипросмотр · '+active.length;
+      if (link.textContent!==text) link.textContent=text;
+      if (link.getAttribute('href')!==href) link.href=href;
+      link.setAttribute('aria-label','Мультипросмотр. Трансляций по расписанию: '+active.length);
     }
   }
   function tick() {
-    const now=Date.now(), left=target-now;
-    refreshDays(now);
-    for (const {badge, fixture} of cards) {
-      if (!fixture) continue;
-      const state = stateOf(fixture, now);
-      if (badge.dataset.state === state) continue;
-      badge.dataset.state = state;
-      badge.textContent = statusLabel(state, fixture.session);
-      badge.hidden = !badge.textContent;
+    const now=Date.now();
+    showLinks(now);
+    for (const {group,games} of days) {
+      const retired=games.length && games.every(m=>m && (schedule.finished(m,now) || m.status==='cancelled'));
+      if (retired && !group.dataset.retired && !group.contains(document.activeElement)) {
+        group.open=false;
+        group.dataset.retired='1';
+      } else if (!retired && group.dataset.retired) {
+        group.open=true;
+        delete group.dataset.retired;
+      }
     }
-    const state = stateOf(match, now);
-    const message = statusLabel(state, match.session);
-    if (streamTime && message) {
-      streamTime.dataset.state = state;
-      streamTime.textContent = message;
+    for (const {badge,fixture} of cards) {
+      if (!fixture) continue;
+      const state=schedule.state(fixture,now);
+      const text=schedule.label(fixture,now);
+      if (badge.textContent!==text) badge.textContent=text;
+      badge.dataset.state=state;
+      badge.hidden=false;
+    }
+    const state=schedule.state(current,now);
+    const target=Date.parse(current.start);
+    if (streamTime) {
+      streamTime.dataset.state=state;
+      const message=state==='scheduled' ? 'Предстоит · '+time.format(target)+' МСК' : schedule.label(current,now);
+      if (streamTime.textContent!==message) streamTime.textContent=message;
     }
     if (!label || !wrap || !values) return;
-    wrap.dataset.state = state;
-    if (message) {
-      label.textContent = message;
-      values.hidden = true;
-      return;
-    }
-    label.textContent='До стартового свистка'; values.hidden=false;
+    wrap.dataset.state=state;
+    values.hidden=state!=='scheduled';
+    const title=values.hidden ? schedule.label(current,now) : 'До стартового свистка';
+    if (label.textContent!==title) label.textContent=title;
+    if (values.hidden) return;
+    const left=Math.max(0,target-now);
     const parts=[Math.floor(left/86400000),Math.floor(left/3600000)%24,Math.floor(left/60000)%60,Math.floor(left/1000)%60];
-    ['Days','Hours','Minutes','Seconds'].forEach((key,i)=>document.getElementById('match'+key).textContent=String(parts[i]).padStart(2,'0'));
+    ['Days','Hours','Minutes','Seconds'].forEach((key,i)=>{
+      const node=document.getElementById('match'+key);
+      const part=String(parts[i]).padStart(2,'0');
+      if(node.textContent!==part)node.textContent=part;
+    });
+  }
+  let busy=false;
+  async function refresh() {
+    if (busy || document.hidden) return;
+    busy=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try {
+      const response=await fetch('/data/matches.json',{cache:'no-cache',signal:controller.signal});
+      if (!response.ok) return;
+      const data=await response.json();
+      if (!schedule.validSchedule(data)) return;
+      const byId=new Map(data.matches.map(m=>[m.id,m]));
+      liveData=data.featured.map(id=>byId.get(id));
+      // Update only timing and labels. Do not reload video or move the viewer.
+      for (const fixture of fixtures.values()) {
+        const m=byId.get(fixture.id);
+        if (!m) continue;
+        Object.assign(fixture,{status:m.status,start:m.start,end:m.end,session:!!m.sessionTitle,
+          lastGameTime:m.scheduleBlocks?.at(-1)?.games?.at(-1)?.time});
+      }
+      if (byId.has(matchId)) current=byId.get(matchId);
+      tick();
+    } catch { /* The embedded schedule and the last valid update remain usable. */ }
+    finally {clearTimeout(timeout);busy=false;}
   }
   function update() {
-    tick();
-    setTimeout(update, values && !values.hidden ? 1000 : 60000);
+    if (!document.hidden) tick();
+    setTimeout(update, values && !values.hidden ? 1000 : 5000);
   }
   window.addEventListener('pageshow',tick);
-  document.addEventListener('visibilitychange',tick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});
+  window.addEventListener('online',refresh);
   update();
+  refresh();
+  setInterval(refresh,30000);
 })();
 
+// Only the four archive fields are copied. The permanent share URL stays clean.
+(() => {
+  const params=new URLSearchParams(location.search);
+  if (params.get('from')!=='archive') return;
+  const back=new URL('/match-center/archive/',location.origin);
+  for (const k of ['q','c','s','page']) if (params.get(k)) back.searchParams.set(k,params.get(k));
+  for (const a of document.querySelectorAll('a[href="/match-center/archive/"]')) a.href=back.href;
+})();
 (() => {
   const link = document.getElementById('shareMatch');
   if (!link || !navigator.clipboard?.writeText) return;
@@ -93,100 +160,3 @@
   });
 })();
 
-// Multiview entry uses the same schedule and video rules as /multicast/.
-(() => {
-  const heading = document.querySelector('.match-stream .stream-heading');
-  if (!heading) return;
-  const link = document.createElement('a');
-  link.href = '/multicast/';
-  link.textContent = 'Мультипросмотр';
-  link.style.cssText = 'display:none;align-items:center;justify-content:center;gap:10px;padding:10px 18px;margin:0 0 12px;border:1px solid #518e7b;border-radius:12px;background:#193830;color:#bbf6df;font:700 15px/1.5 system-ui;text-decoration:none';
-  const icon = document.createElement('span');
-  icon.setAttribute('aria-hidden','true');
-  icon.style.cssText = 'width:16px;height:16px;background:linear-gradient(currentColor 0 0) 0 0/7px 7px space';
-  link.prepend(icon);
-  heading.after(link);
-  function endOf(m) {
-    const start = Date.parse(m.start),
-      explicit = Date.parse(m.end);
-    if (Number.isFinite(explicit)) return explicit;
-    if (m.sessionTitle && Array.isArray(m.scheduleBlocks)) {
-      const games = m.scheduleBlocks.at(-1)?.games,
-        last = games?.at(-1)?.time;
-      if (
-        /^\d{1,2}:\d{2}$/.test(last || "") &&
-        /^\d{4}-\d{2}-\d{2}/.test(m.start)
-      ) {
-        let end = Date.parse(
-          m.start.slice(0, 10) + "T" + last.padStart(5, "0") + ":00+03:00",
-        );
-        if (end < start) end += 86400000;
-        if (Number.isFinite(end)) return end + 40 * 60000;
-      }
-    }
-    return start + 130 * 60000;
-  }
-  function validVideo(raw) {
-    try {
-      const u = new URL(raw);
-      return u.protocol === "https:" &&
-        ["vkvideo.ru", "vk.ru", "vk.com"].includes(u.hostname) &&
-        u.pathname === "/video_ext.php" &&
-        /^[-\d]+$/.test(u.searchParams.get("oid") || "") &&
-        /^\d+$/.test(u.searchParams.get("id") || "")
-        ? u.href
-        : null;
-    } catch {
-      return null;
-    }
-  }
-  function normal(m) {
-    return {
-      id: String(m.id),
-      title:
-        m.sessionTitle ||
-        m.selectorTitle ||
-        [m.home?.name, m.away?.name].filter(Boolean).join(" — ") ||
-        "Трансляция",
-      competition: m.competition || "",
-      start: Date.parse(m.start),
-      end: endOf(m),
-      status: m.status,
-      video: validVideo(m.video),
-    };
-  }
-  function inWindow(m, now) {
-    return (
-      !!m.video &&
-      !["cancelled", "postponed", "finished"].includes(m.status) &&
-      Number.isFinite(m.start) &&
-      Number.isFinite(m.end) &&
-      (m.start <= now || m.status === "live") &&
-      now < m.end
-    );
-  }
-
-  let matches = [], busy = false;
-  function show() {
-    const now = Date.now();
-    const count = matches.filter(m => inWindow(m,now)).length;
-    link.style.display = count >= 2 ? 'flex' : 'none';
-    link.setAttribute('aria-label','Мультипросмотр. Доступно трансляций: '+count);
-  }
-  async function refresh() {
-    if (busy || document.hidden) return;
-    busy = true;
-    try {
-      const response = await fetch('/data/matches.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});
-      if (!response.ok) return;
-      const data = await response.json();
-      const featured = new Set(data.featured);
-      matches = data.matches.filter(m => featured.has(m.id)).map(normal);
-    } catch { /* Keep ordinary playback independent of the schedule request. */ }
-    finally { busy = false; show(); }
-  }
-  refresh();
-  setInterval(refresh,30000);
-  setInterval(show,5000);
-  document.addEventListener('visibilitychange',refresh);
-})();

@@ -20,17 +20,16 @@ function checkSignal(signal) {
   if (signal.aborted) throw new DOMException('Aborted','AbortError');
 }
 
-// Keep the site's token matching, aliases, date prefilter and stage semantics.
-// Fetch compact indexes only; the season JSON is read by the existing player.
-export async function searchIndexes(catalog,context,read,signal,progress=()=>{}) {
-  const {q='',tour='',stage='',season=''}=context;
+// Both library views use this runner. A failed season never invalidates its
+// neighbours. Completed batches are available while later requests are pending.
+export function createIndexSearch(catalog,context,eligible=null) {
+  const {q='',tour='',season=''}=context;
   const terms=normalize(q).split(' ').filter(Boolean);
-  if (!terms.length) return [];
   const yearOnly=/^\d{4}$/.test(q);
   const pending=[];
-  const results=[];
-  for (const [id,t] of Object.entries(catalog)) {
-    if (context.disc && t.facets?.discipline!==context.disc) continue;
+  if (terms.length) for (const [id,t] of Object.entries(catalog)) {
+    if (eligible && !eligible.has(id)) continue;
+    if (!eligible && context.disc && t.facets?.discipline!==context.disc) continue;
     if (tour && id!==tour) continue;
     for (const [year,meta] of orderedSeasons(t)) {
       if (season && year!==season) continue;
@@ -38,26 +37,116 @@ export async function searchIndexes(catalog,context,read,signal,progress=()=>{})
       pending.push({id,t,year,meta});
     }
   }
-  progress(0,pending.length);
+  return {pending,total:pending.length,rows:[],visible:pageSize,seen:new Set(),terms,context,yearOnly};
+}
+
+async function searchSeason(job,entry,read,signal) {
+  const {id,t,year,meta}=entry;
+  const {context,terms,yearOnly}=job;
+  const {stage,season,q}=context;
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  signal.addEventListener('abort',cancel,{once:true});
+  const timer=setTimeout(cancel,15000);
+  try {
+    const index=await readArchive(read,meta.file+'.search',controller.signal);
+    if (!Array.isArray(index)) throw Error('Invalid season index');
+    const matches=[];
+    for (const row of index) {
+      if (!Array.isArray(row) || typeof row[2]!=='string') throw Error('Invalid recording');
+      const [w,num,name,label='',aliases='',teams=[],sex]=row;
+      if (context.team && ((context.sex && context.sex!==sex) || !teams.some(([n,a])=>n===context.team && a===context.age))) continue;
+      if (stage && label.split(',')[0]!==stage) continue;
+      if (!season && yearOnly && !name.includes(q)) continue;
+      const text=normalize([t.title,t.en,year,label,name,aliases,...teams.flat()].join(' '));
+      if (terms.every(term=>text.includes(term))) {
+        matches.push({t:id,y:year,w,n:String(num),name,detail:[t.title,year,label].filter(Boolean).join(' · ')});
+      }
+    }
+    return matches;
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort',cancel);
+  }
+}
+
+async function scan(job,read,signal,progress) {
+  checkSignal(signal);
+  const pending=job.pending;
+  const failed=[];
+  progress(job.total-pending.length,job.total);
   for (let i=0;i<pending.length;i+=batchSize) {
     checkSignal(signal);
     const batch=pending.slice(i,i+batchSize);
-    const indexes=await Promise.all(batch.map(({meta})=>readArchive(read,meta.file+'.search',signal)));
+    const responses=await Promise.allSettled(batch.map(entry=>searchSeason(job,entry,read,signal)));
     checkSignal(signal);
-    for (const [position,{id,t,year}] of batch.entries()) {
-      for (const [w,num,name,label='',aliases='',teams=[],sex] of indexes[position]) {
-        if (context.team && (context.sex!==sex || !teams.some(([n,a])=>n===context.team && a===context.age))) continue;
-        if (stage && label.split(',')[0]!==stage) continue;
-        if (!season && yearOnly && !name.includes(q)) continue;
-        const text=normalize([t.title,t.en,year,label,name,aliases,...teams.flat()].join(' '));
-        if (terms.every(term=>text.includes(term))) {
-          results.push({t:id,y:year,w,n:String(num),name,detail:[t.title,year,label].filter(Boolean).join(' · ')});
-        }
+    for (const [position,response] of responses.entries()) {
+      if (response.status==='rejected') { failed.push(batch[position]); continue; }
+      for (const row of response.value) {
+        const id=JSON.stringify([row.t,row.y,row.w,row.n]);
+        if (job.seen.has(id)) continue;
+        job.seen.add(id);
+        job.rows.push(row);
       }
     }
-    progress(Math.min(i+batch.length,pending.length),pending.length);
+    // A user can open an early result and return to it in the app.
+    job.pending=failed.concat(pending.slice(i+batch.length));
+    progress(job.total-pending.length+i+batch.length,job.total);
   }
-  return results;
+  return job.rows;
+}
+
+export async function searchIndexes(catalog,context,read,signal,progress=()=>{}) {
+  return scan(createIndexSearch(catalog,context),read,signal,progress);
+}
+
+export async function mountIndexResults(job,read,signal,{status,list,more,retry,append}) {
+  let rendered=0;
+  let running=false;
+  status.setAttribute('role','status');
+  status.tabIndex=-1;
+  retry.hidden=more.hidden=true;
+  const found=()=>'Найдено записей: '+job.rows.length.toLocaleString('ru-RU');
+  function show() {
+    while (rendered<job.rows.length && rendered<job.visible) append(job.rows[rendered++]);
+    more.hidden=rendered>=job.rows.length;
+  }
+  more.onclick=()=>{ job.visible+=pageSize; show(); };
+  async function run() {
+    if (running || signal.aborted) return;
+    running=true;
+    retry.disabled=true;
+    try {
+      if (job.pending.length) await scan(job,read,signal,(done,total)=>{
+        status.textContent='Идёт поиск… '+done+' из '+total+' · '+found();
+        show();
+      });
+      if (signal.aborted) return;
+      show();
+      const missing=job.pending.length;
+      retry.hidden=!missing;
+      if (missing) {
+        status.textContent=found()+' · Загружено сезонов: '+(job.total-missing)+' из '+job.total+
+          '. Не удалось загрузить: '+missing+'.';
+      } else {
+        status.textContent=found();
+        if (!job.rows.length) {
+          const empty=document.createElement('p');
+          empty.textContent='Записей по этому запросу нет. Попробуйте другое название или год.';
+          list.append(empty);
+        }
+      }
+    } catch (error) {
+      if (signal.aborted) return;
+      status.textContent=found()+'. Не удалось завершить поиск.';
+      retry.hidden=false;
+    } finally {
+      running=false;
+      retry.disabled=false;
+    }
+  }
+  retry.onclick=()=>{ status.focus({preventScroll:true}); void run(); };
+  await run();
 }
 
 export function findHints(catalog,dictionary,value,scope='') {
@@ -113,13 +202,15 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
   scope.value=context.tour||'';
   const controls=el(form,'div',null,'library-search-controls');
   const input=el(controls,'input'); input.id='library-query'; input.type='search';
-  input.placeholder='Команда, турнир, год'; input.value=context.q||'';
+  input.placeholder='Команда, город, турнир'; input.value=context.q||'';
   input.autocomplete='off'; input.setAttribute('role','combobox');
   input.setAttribute('aria-autocomplete','list'); input.setAttribute('aria-controls','library-hints');
   input.setAttribute('aria-expanded','false');
   const submit=el(controls,'button','Найти'); submit.type='submit';
   const hints=el(form,'div',null,'library-hints'); hints.id='library-hints';
   hints.setAttribute('role','listbox'); hints.hidden=true;
+  const tip=el(form,'small','Общий поиск учитывает и город проведения. Для поиска по команде выберите её в подсказках.','meta');
+  tip.id='library-search-tip'; input.setAttribute('aria-describedby',tip.id);
   el(form,'small',`${count.toLocaleString('ru-RU')} записей · ${seasons} сезонов / серий`,'meta');
   if (hasQuery || context.tour) link(form,'‹ Все турниры','#library','back');
   filterCatalog(catalog,form,el,(parent,title,id)=>link(parent,title,route('library',{tour:id})),normalize);
@@ -190,25 +281,10 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
   if (!hasQuery) return false;
 
   const status=el(view,'p','Идёт поиск…'); status.setAttribute('role','status');
+  const retry=el(view,'button','Догрузить недостающие сезоны','pill');
+  retry.type='button'; retry.hidden=true;
   const list=el(view,'div',null,'library-results');
   const more=el(view,'button','Показать ещё','pill'); more.type='button'; more.hidden=true;
-  function display(saved) {
-    status.textContent='Найдено записей: '+saved.rows.length.toLocaleString('ru-RU');
-    if (!saved.rows.length) { el(list,'p','Записей по этому запросу нет. Попробуйте другое название или год.'); return; }
-    view.dataset.librarySearch=saved.key;
-    let rendered=0;
-    function next(limit) {
-      for (const row of saved.rows.slice(rendered,limit)) {
-        const a=link(list,'',route('library',{t:row.t,y:row.y,w:row.w,n:row.n,...context}));
-        el(a,'strong',row.name); el(a,'small',row.detail);
-        a.onclick=()=>{ saved.scroll=window.scrollY; };
-      }
-      rendered=Math.min(limit,saved.rows.length); saved.visible=rendered;
-      more.hidden=rendered>=saved.rows.length;
-    }
-    more.onclick=()=>next(rendered+pageSize);
-    next(saved.visible);
-  }
   async function run() {
     if (context.stage && !context.season) {
       const years=stageSeasons(catalog,await getHints(),context);
@@ -218,13 +294,14 @@ export function mountLibrarySearch(view,catalog,p,signal,{el,link,route,read,rer
       if (!years.length) el(list,'p','Сезоны для этого этапа не найдены. Измените запрос.');
       return;
     }
-    if (snapshot?.key===key) { display(snapshot); return; }
-    const rows=await searchIndexes(catalog,context,read,signal,(done,total)=>{
-      status.textContent=total?`Идёт поиск… ${done} из ${total} сезонов`:'Идёт поиск…';
-    });
-    checkSignal(signal);
-    snapshot={key,rows,visible:pageSize,scroll:0};
-    display(snapshot);
+    if (snapshot?.key!==key) snapshot={...createIndexSearch(catalog,context),key,scroll:0};
+    const saved=snapshot;
+    view.dataset.librarySearch=key;
+    await mountIndexResults(saved,read,signal,{status,list,more,retry,append(row) {
+      const a=link(list,'',route('library',{t:row.t,y:row.y,w:row.w,n:row.n,...context}));
+      el(a,'strong',row.name); el(a,'small',row.detail);
+      a.onclick=()=>{ saved.scroll=window.scrollY; };
+    }});
   }
   void run().catch(()=>{
     if (signal.aborted) return;

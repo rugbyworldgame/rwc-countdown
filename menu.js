@@ -242,10 +242,12 @@ if (document.querySelector('.lineups')) {
 
 // Only an explicit fixture choice should move the viewport.
 (function matchCardScroll() {
-  if (!document.querySelector('.match-selector, #fixtures')) return;
+  if (!document.querySelector('.match-stream, #fixtures')) return;
   const key = 'rugby:pending-fixture';
   const target = document.querySelector('.match-stream');
   function reveal() {
+    const title = target.querySelector('h1');
+    if (title) { title.tabIndex = -1; title.focus({preventScroll:true}); }
     const header = document.querySelector('.site-header');
     const fixed = header && ['sticky', 'fixed'].includes(getComputedStyle(header).position);
     const offset = fixed ? header.getBoundingClientRect().height : 0;
@@ -258,7 +260,7 @@ if (document.querySelector('.lineups')) {
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.altKey || event.shiftKey) return;
-    const card = event.target.closest('.match-day-grid a, #fixtures a');
+    const card = event.target.closest('.match-day-grid a, #fixtures a, .watch-shortcut');
     if (!card || card.origin !== location.origin || card.target || card.hasAttribute('download')) return;
     if (target && (card.pathname === location.pathname || card.matches('[aria-current="page"]'))) {
       event.preventDefault();
@@ -274,9 +276,10 @@ if (document.querySelector('.lineups')) {
   try {
     request = JSON.parse(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
-  } catch { return; }
-  if (!target || request?.url !== location.href || Date.now()-request.time > 60000 ||
-      ['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)) return;
+  } catch { /* #watch remains usable when storage is disabled. */ }
+  const jump = location.hash === '#watch' ||
+    (request?.url === location.href && Date.now()-request.time < 60000);
+  if (!target || !jump || ['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)) return;
 
   // Let the clock collapse completed days and fonts settle without waiting for the video.
   const ready = () => document.fonts.ready.then(() => requestAnimationFrame(reveal));
