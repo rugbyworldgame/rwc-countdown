@@ -115,12 +115,34 @@ def run(base, browser):
     nav.locator('button').first.click()
     page.locator('#demoCount').select_option('3')
     assert nav.is_hidden()
+    for remaining in (2,1,0):
+        page.locator('.tile.active .hide-match').click()
+        assert page.locator('.tile').count() == remaining
+    assert page.locator('iframe').count() == 0
+    assert page.locator('#emptyTitle').inner_text() == 'Все матчи скрыты'
+    page.locator('#hiddenToggle').click()
+    page.locator('#restoreAll').click()
+    assert page.locator('.tile').count() == 3
     no_errors(page, errors)
 
     page, errors = setup(1440, 900, fixture)
     page.goto(base)
     page.wait_for_selector('.tile')
     assert page.locator('.tile').count() == 6
+    page.locator('.tile-info').first.click()
+    old = page.locator('.tile.active .title').inner_text()
+    page.locator('.tile.active .hide-match').click()
+    assert old not in page.locator('.tile .title').all_inner_texts()
+    page.reload()
+    page.wait_for_selector('.tile')
+    assert old not in page.locator('.tile .title').all_inner_texts()
+    page.locator('#hiddenToggle').click()
+    page.locator('#hiddenList button').first.click()
+    assert old in page.locator('.tile .title').all_inner_texts()
+    page.locator('.hide-match').first.click()
+    page.locator('#hiddenToggle').click()
+    page.locator('#restoreAll').click()
+    assert page.locator('#hiddenToggle').is_hidden()
     picker = page.locator('#windowCount')
     assert picker.is_visible()
     page.locator('.tile-info').nth(4).click()

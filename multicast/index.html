@@ -13,6 +13,16 @@
     <link rel="stylesheet" href="./style.css?v=2" />
     <script src="/assets/js/analytics.js?v=20260926" defer></script>
     <link rel="stylesheet" href="/assets/css/match-support.css?v=20261225" />
+    <style>
+      .tile-head {gap:4px}
+      .tile-head .hide-match {font:22px/1 system-ui}
+      .hide-match:hover {color:white}
+      @media(max-width:700px){
+        .tile:not(.active) .tile-head,.tiles[data-layout=grid] .tile-head {position:relative;padding-right:39px;height:76px!important}
+        .tile:not(.active) .tile-action,.tiles[data-layout=grid] .tile-action {position:absolute;right:4px;bottom:5px}
+        .tile:not(.active) .hide-match,.tiles[data-layout=grid] .hide-match {top:5px;bottom:auto}
+      }
+    </style>
   </head>
   <body>
     <header class="sitebar">
@@ -43,6 +53,7 @@
         ><button type="button" id="audio" class="iconbtn" aria-pressed="false">
           Звук: выкл.
         </button>
+        <button id="hiddenToggle" type="button" aria-expanded="false" aria-controls="hiddenPanel" hidden>Скрытые матчи</button>
         <span class="spacer"></span
         ><button type="button" hidden id="demoOpen">Тестовый режим</button
         ><button
@@ -67,6 +78,10 @@
           </select></label
         ><span>Архивные записи, не прямой эфир.</span
         ><button id="demoClose" type="button">К эфирам</button>
+      </div>
+      <div id="hiddenPanel" class="demo" hidden>
+        <button type="button" id="restoreAll">Вернуть все</button>
+        <div id="hiddenList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
       </div>
       <p class="notice" id="notice">
         Выберите матч, чтобы начать просмотр. Звук только у выбранного плеера.
@@ -116,6 +131,6 @@
         </aside>
     </div>
     <script src="/menu.js?v=20261225" defer></script>
-    <script src="./app.js?v=4" defer></script>
+    <script src="./app.js?v=5" defer></script>
   </body>
 </html>

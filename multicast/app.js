@@ -421,7 +421,18 @@
         updateControls();
       } else choose(m.id, true);
     };
-    head.append(chooseBtn, soundBtn);
+    const hide = document.createElement("button");
+    hide.className = "tile-action hide-match";
+    hide.type = "button";
+    hide.title = "Скрыть матч";
+    hide.setAttribute("aria-label", "Скрыть матч " + m.title);
+    hide.textContent = "×";
+    hide.onclick = () => {
+      hiddenIds.add(m.id);
+      saveHidden();
+      reconcile();
+    };
+    head.append(chooseBtn, soundBtn, hide);
     const video = document.createElement("div");
     video.className = "video";
     const placeholder = document.createElement("div");
@@ -470,6 +481,57 @@
         : "По расписанию";
     c.comp.textContent = m.competition || timeFmt.format(m.start) + " МСК";
   }
+  const hiddenIds = new Set();
+  const storageKey = () => "rugby-hidden-v1-" + (demo ? "demo" : "live");
+  function readHidden() {
+    hiddenIds.clear();
+    try {
+      const ids = JSON.parse(localStorage.getItem(storageKey()));
+      if (Array.isArray(ids)) ids.forEach(id => hiddenIds.add(id));
+    } catch {}
+  }
+  function saveHidden() {
+    try { localStorage.setItem(storageKey(), JSON.stringify([...hiddenIds].slice(-200))); }
+    catch { say("Скрытые матчи сохранятся только до обновления страницы."); }
+  }
+  readHidden();
+  const toggle = $("hiddenToggle"), panel = $("hiddenPanel");
+  function openPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded",String(open));
+    requestAnimationFrame(fit);
+  }
+  toggle.onclick = () => openPanel(panel.hidden);
+  $("restoreAll").onclick = () => {
+    hiddenIds.clear();
+    windowLimit = 0;
+    saveHidden();
+    reconcile();
+  };
+  function renderHidden(list) {
+    toggle.hidden = !list.length;
+    toggle.textContent = "Скрытые матчи (" + list.length + ")";
+    if (!list.length) openPanel(false);
+    const host = $("hiddenList");
+    const key = JSON.stringify(list.map(m=>[m.id,m.title]));
+    if (host.dataset.key === key) return;
+    host.dataset.key = key;
+    host.replaceChildren();
+    for (const m of list) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Вернуть · " + m.title;
+      button.onclick = () => {
+        hiddenIds.delete(m.id);
+        saveHidden();
+        if (windowLimit && shown.length >= windowLimit && windowLimit < 6) windowLimit++;
+        if (shown.length >= 6) shown = shown.filter(id=>id!==shown.filter(x=>x!==selected).at(-1));
+        shown.push(m.id);
+        reconcile();
+      };
+      host.append(button);
+    }
+  }
   let windowLimit = 0;
   const picker = $("windowCount");
   picker.onchange = () => {
@@ -478,7 +540,10 @@
   };
   function reconcile() {
     if (!data) return;
-    entries = makeEntries();
+    const allMatches = makeEntries();
+    const hidden = allMatches.filter(m => hiddenIds.has(m.id));
+    entries = allMatches.filter(m => !hiddenIds.has(m.id));
+    renderHidden(hidden);
     const ids = new Set(entries.map((m) => m.id));
     const available = Math.min(6, entries.length);
     $("windowLabel").hidden = demo || available < 2;
@@ -531,6 +596,10 @@
     $("emptyText").textContent = demo
       ? "Попробуйте позже."
       : "Новые матчи появятся здесь автоматически.";
+    if (!shown.length && hidden.length) {
+      $("emptyTitle").textContent = "Все матчи скрыты";
+      $("emptyText").textContent = "Откройте «Скрытые матчи», чтобы вернуть трансляции.";
+    }
     $("status").replaceChildren();
     const strong = document.createElement("strong");
     strong.textContent = demo
@@ -538,10 +607,11 @@
       : `${entries.length} ${entries.length === 1 ? "трансляция" : entries.length >= 2 && entries.length <= 4 ? "трансляции" : "трансляций"} по расписанию`;
     if (!demo && entries.some((m) => m.status === "live"))
       strong.textContent = `${entries.length} доступно · ${entries.filter((m) => m.status === "live").length} LIVE`;
+    if (hidden.length) strong.textContent = "На экране " + shown.length + " из " + allMatches.length;
     $("status").append(
       strong,
       document.createTextNode(
-        entries.length > shown.length
+        !hidden.length && entries.length > shown.length
           ? " · на экране " + shown.length
           : failed
             ? " · данные могут быть устаревшими"
@@ -610,6 +680,7 @@
     }
     for (const c of cards.values()) removeFrame(c);
     demo = on;
+    readHidden();
     shown = [];
     selected = null;
     started = false;
