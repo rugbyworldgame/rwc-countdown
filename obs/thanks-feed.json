@@ -79,13 +79,13 @@
         "holiday": "#f3cf77"
       },
       "blue": {
-        "background": "#172f4b",
+        "background": "#12447c",
         "opacity": 0.73,
         "text": "#ffffff",
         "holiday": "#f3cf77"
       },
       "amber": {
-        "background": "#49321c",
+        "background": "#703c09",
         "opacity": 0.75,
         "text": "#ffffff",
         "holiday": "#f3cf77"
