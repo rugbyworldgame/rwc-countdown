@@ -16,6 +16,7 @@
     "2026-12-27-ulster-connacht",
     "2026-12-27-munster-leinster",
     "2026-12-27-toulouse-toulon",
+    "2026-12-28-harlequins-loughborough",
     "2026-12-28-harlequins-northampton"
   ],
   "matches": [
@@ -11547,6 +11548,96 @@
           "Benjamin White",
           "Jérémy Sinzelle",
           "Rabah Slimani"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-28-harlequins-loughborough",
+      "start": "2026-12-28T17:00:00+03:00",
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241420",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241420?list=802fe411c261bec50c",
+      "competition": "Женский Премьершип",
+      "round": 5,
+      "city": "Лондон",
+      "venue": "Альянц Стэдиум, Твикенем",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Арлекинс» и «Лафборо» открывают Big Game 18 в Твикенеме. Начало в 17:00 МСК. Оригинальный звук.",
+      "officials": {
+        "referee": "Nikki O’Donnell",
+        "assistants": "Rebecca Piddlesden и Emily Hope",
+        "tmo": "Craig Maxwell-Keys"
+      },
+      "sources": [
+        {
+          "label": "Протокол PWR",
+          "url": "https://www.thepwr.com/fixtures-results/fixture/295053?competition_id=1095&season_id=202601"
+        },
+        {
+          "label": "Назначения судей",
+          "url": "https://rugbyreferee.net/2026/12/24/christmas-2026-referee-appointments/"
+        }
+      ],
+      "home": {
+        "name": "Арлекинс",
+        "color": "#236b66",
+        "badge": "HAR",
+        "players": [
+          "Silvia Turani",
+          "Connie Powell",
+          "Sisilia Tuipulotu",
+          "Danelle Lochner",
+          "Grace Keel",
+          "Maddy Page",
+          "Alex Callender",
+          "Marlie Packer (капитан)",
+          "Lucy Packer",
+          "Ella Cromack",
+          "Eva Sterritt",
+          "Kate Zackary",
+          "Lauren Torley",
+          "Grace Crompton",
+          "Nina Mason",
+          "Maja Meuller",
+          "Abby Middlebrook",
+          "Ruby Winstanley",
+          "Amelia Kolev",
+          "Manuqalo Komaitai",
+          "Meg Howells",
+          "Kayleigh Powell",
+          "Claudia Peña Hidalgo"
+        ]
+      },
+      "away": {
+        "name": "Лафборо",
+        "badge": "LOU",
+        "color": "#52317b",
+        "players": [
+          "Amelia Williams",
+          "Kiki Idowu",
+          "Keia Mae Sagapolu",
+          "Lilli Ives Campion",
+          "Rachel Smith",
+          "Daisy Hibbert-Jones",
+          "Sadia Kabeya",
+          "Haineala Lutui",
+          "Meg Davey",
+          "Ella Barnes",
+          "Charity Williams",
+          "Helena Rowland",
+          "Florence Symonds",
+          "Fancy Bermudez",
+          "Ellie Tromans",
+          "Kathryn Treder",
+          "Brooke Rempel",
+          "Grace Clifford",
+          "Keevy Fitzpatrick",
+          "Pam Buisa",
+          "Ellie Roberts",
+          "Alicia Maude",
+          "Amy Layzell"
         ]
       }
     },
