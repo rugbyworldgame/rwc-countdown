@@ -56,13 +56,13 @@ h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.02em}
 h2{font-size:26px}
 .more{color:#c4cfe0;font-size:15px;gap:7px}
 .more i{width:17px;height:17px}
-#versions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.version{position:relative;justify-content:flex-start;gap:clamp(9px,.98vw,14px);padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--panel);text-align:left}
+#versions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(9px,.85vw,12px)}
+.version{position:relative;min-width:0;justify-content:flex-start;gap:9px;padding:10px 8px;border:1px solid var(--line);border-radius:13px;background:var(--panel);text-align:left}
 .version[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:linear-gradient(115deg,#342e20,#22212a)}
 .version[aria-pressed=true] b{color:var(--gold)}
-.portrait{display:block;width:clamp(52px,5.1vw,68px);aspect-ratio:1;border-radius:8px;box-shadow:inset 0 0 0 1px #fff2;background-repeat:no-repeat;flex:none;overflow:hidden}
+.portrait{display:block;width:clamp(44px,4.25vw,56px);aspect-ratio:1;border-radius:8px;box-shadow:inset 0 0 0 1px #fff2;background-repeat:no-repeat;flex:none;overflow:hidden}
 .version span{display:flex;flex-direction:column;gap:4px}
-.version b{font-size:clamp(16px,1.4vw,19px);letter-spacing:-.02em}
+.version b{font-size:clamp(16px,1.36vw,18px);letter-spacing:-.02em;white-space:nowrap}
 .version small{color:#afbed3;font-size:clamp(12px,1.05vw,14px);line-height:1.25}
 .version i{display:none;position:absolute;top:-7px;right:-5px;color:var(--gold);background:#101828;border-radius:50%}
 .version[aria-pressed=true] i{display:inline-flex}
@@ -154,9 +154,9 @@ textarea{resize:vertical;min-height:100px}
   .intro{padding-left:4%}
   .intro .btn{font-size:16px;padding:0 16px}
   #launch{width:148px}
-  #versions{gap:10px}
-  .version{padding:9px;gap:8px}
-  .version .portrait{width:31%}
+  #versions{gap:9px}
+  .version{flex-direction:column;text-align:center;padding:11px 4px;gap:8px}
+  .version .portrait{width:clamp(58px,7vw,72px)}
   .version span{gap:2px}
   .tableBox{padding:1px 9px}
 }
@@ -172,8 +172,6 @@ textarea{resize:vertical;min-height:100px}
   .intro .btn{height:46px;font-size:15px;gap:7px;padding:0 12px}
   #launch{width:131px;font-size:18px}
   .copy{bottom:15px;right:15px;width:38px;height:38px}
-  .version{flex-direction:column;text-align:center;padding:11px 4px;justify-content:flex-start}
-  .version .portrait{width:60px}
   .version small{font-size:13px}
   .release .portrait{width:65px}
   .release{gap:16px;padding:19px}
@@ -208,13 +206,11 @@ textarea{resize:vertical;min-height:100px}
   h2{font-size:21px}
   .heading{gap:6px;margin:21px 0 13px}
   .more{font-size:13px;gap:3px}
-  #versions{display:flex;flex-wrap:wrap;gap:10px}
-  .version{flex:1 1 calc(33.3% - 10px);flex-direction:column;padding:10px 3px;gap:6px}
-  .version:nth-child(n+4){flex-direction:row;align-items:center;text-align:left;gap:10px}
-  .version:nth-child(n+4) .portrait{width:min(10vw,50px)}
+  #versions{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .version{padding:10px 3px;gap:6px}
   .version b{font-size:15px}
   .version small{font-size:12px}
-  .version .portrait{width:50px}
+  .version .portrait{width:clamp(50px,15vw,68px)}
   #changes{margin-top:22px;padding-top:20px}
   #changes h2{font-size:19px}
   .changelog{font-size:14px}
@@ -226,7 +222,7 @@ textarea{resize:vertical;min-height:100px}
   .release{grid-template-columns:1fr auto;align-items:center;gap:10px}
   .release .portrait{display:none}
   .release h2{font-size:18px}
-  .release h2 span{display:block;margin-bottom:5px}
+  .release h2{text-wrap:balance}
   .release .changelog{font-size:14px;margin-top:5px}
   .at{font-size:13px}
   .filters select{font-size:15px}
@@ -255,7 +251,6 @@ textarea{resize:vertical;min-height:100px}
   .intro .btn:not(.primary) i{display:none}
   .hero{height:387px}
   .version small{font-size:11px}
-  .version:nth-child(n+4){gap:6px}
   .version b{font-size:14px}
   .toolbar{padding-inline:8px;font-size:13px}
   .section-top .btn i{display:none}
