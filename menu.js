@@ -161,6 +161,15 @@ if (document.querySelector('.lineups')) {
       const target = new URL(link.href).pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "") || "/";
       if (target === current || (target !== "/" && current.startsWith(target))) link.setAttribute("aria-current", "page");
     });
+
+    // Load the decoration only on pages with the shared header, during the holidays in Moscow.
+    const now = Date.now();
+    const winterEnd = Date.parse('2027-01-15T00:00:00+03:00');
+    if (header && now >= Date.parse('2026-12-29T00:00:00+03:00') && now < winterEnd) {
+      import('/assets/js/winter-header.js?v=20261229')
+        .then(({ decorateHeader }) => decorateHeader(header, winterEnd))
+        .catch(() => {});
+    }
   } catch {}
 })();
 
