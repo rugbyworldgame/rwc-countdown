@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#050919">
+  <title>Вход · Видео Регби</title>
+  <link rel="icon" href="/game/favicon.svg">
+  <link rel="preload" href="/game/station.webp" as="image">
+  <link rel="stylesheet" href="/game/club.css">
+</head>
+<body class="entrance">
+  <main class="gate">
+    <div class="brand">
+      <svg viewBox="0 0 42 32" aria-hidden="true" fill="none">
+        <g transform="rotate(-37 24 16)" stroke-width="2.5">
+          <path fill="#ffc442" d="M5 16C8 8 15 4 24 4s16 4 19 12c-3 8-10 12-19 12S8 24 5 16Z"/>
+          <path stroke="#091021" d="M14 5q-5 11 0 22M34 5q5 11 0 22M17 16h14M21 13v6M27 13v6"/>
+        </g><path stroke="#ffc442" stroke-width="3" d="M0 16h7m-3-6h7M10 4h7"/>
+      </svg><span>ВИДЕО РЕГБИ</span>
+    </div>
+    <div class="entryBox">
+      <div class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v1"/></svg>Закрытый тест</div>
+      <h1>Аварийный<br><span>выход в эфир</span></h1>
+      <form id="enter" method="post">
+        <label for="code">Пароль для входа</label>
+        <div class="password">
+          <input type="password" id="code" maxlength="256" placeholder="Введи пароль" autocomplete="current-password" autocapitalize="off" spellcheck="false" required aria-describedby="warning">
+          <button type="button" id="eye" aria-label="Показать пароль" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12c5-10 15-10 20 0-5 10-15 10-20 0Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m3 3 18 18" visibility="hidden"/></svg>
+          </button>
+        </div>
+        <p id="warning" role="alert" hidden></p>
+        <button id="submit" class="btn primary" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4q0-2.4 2.1-1.3l13.6 8.1q1.7 1.2 0 2.4L7.1 21.3Q5 22.4 5 20Z"/></svg>Войти в игру</button>
+      </form>
+    </div>
+  </main>
+  <script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id);
+const input=byId('code'),error=byId('warning'),btn=byId('submit');
+const statusText=document.createElement('span');
+btn.lastChild.replaceWith(statusText);
+const salt=Uint8Array.from(atob('UT6g+vut0zoHp96AmNy3bw=='),c=>c.charCodeAt(0));
+const root=new URL('./',location.href);
+const expiry=30*24*60*60*1000;
+const utf=new TextDecoder();
+let saved=null, tokenPromise, frames={}, media={}, done=false;
+function status(message){
+  btn.disabled=!!message;
+  input.disabled=!!message;
+  statusText.textContent=message||'Войти в игру';
+}
+function fail(text){
+  status('');
+  error.textContent=text;
+  error.hidden=false;
+  input.select();
+}
+function dbAccess(mode,value){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('vrg-play-room',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('session');
+    req.onerror=()=>reject(req.error);
+    req.onblocked=()=>reject(new Error());
+    req.onsuccess=()=>{
+      const db=req.result;
+      try{
+        const t=db.transaction('session',mode==='read'?'readonly':'readwrite');
+        const s=t.objectStore('session');
+        const op=mode==='read'?s.get('game'):mode==='write'?s.put(value,'game'):s.delete('game');
+        t.oncomplete=()=>{db.close();resolve(op.result)};
+        t.onabort=t.onerror=()=>{db.close();reject(new Error())};
+      }catch(e){db.close();reject(e)}
+    };
+  });
+}
+async function keyFor(password){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+function network(data,signal){
+  if(location.hostname!=='rugby2027.ru'&&location.hostname!=='www.rugby2027.ru')return Promise.reject(new Error('Offline preview'));
+  return fetch('https://rugby-sos-cat.cooper10.chatgpt.site/api/rugby',{
+    method:'POST',mode:'cors',redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),signal:signal||AbortSignal.timeout(12000)
+  });
+}
+function sessionReady(info){
+  saved=info;
+  dbAccess('write',info).catch(()=>{});
+  return info.token;
+}
+function login(password,info){
+  if(info.token)return Promise.resolve(info.token);
+  return network({password}).then(async res=>res.ok?(await res.json()).token:null)
+    .then(token=>done?null:sessionReady({...info,token})).catch(()=>null);
+}
+async function shared(path,opts={}){
+  const token=await tokenPromise;
+  if(!token)throw new Error('Без сети');
+  return network({token,path,method:opts.method||'GET',body:opts.body},opts.signal);
+}
+async function lock(){
+  done=true;
+  await dbAccess('delete').catch(()=>{});
+  location.replace(location.pathname);
+}
+const files={"0.1":"592f737a326ee731ddc4.bin","0.2":"07186a1a2b38eef4be01.bin","0.3":"30c519b18e8c6e60a425.bin","0.4":"cef4ed2880ad3dd73467.bin","0.5":"1bb0c524e41732b4a176.bin","kit":"87227d29bf32c85dbbf6.bin","finds":"68131f4f8e226f4f05d2.bin","finals":"69a7bcaf12f1f1351ec5.bin","opening":"01aeda15400b4b0807df.bin","moods":"3eb960eb8bcd99cc3ae5.bin","outcomes":"ea6c8f457714ab88113c.bin","launch":"10f37b62673c43aa628f.bin"};
+async function decrypt(name,key){
+  const file=files[name];
+  const res=await fetch(new URL(file,root));
+  if(!res.ok)throw new Error('Ошибка загрузки');
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.slice(12));
+}
+async function enter(info,password){
+  let manifest;
+  try{manifest=await decrypt('launch',info.key)}
+  catch(e){
+    if(e.name==='OperationError'){
+      if(!password){await dbAccess('delete').catch(()=>{});status('');return}
+      return fail('Неверный пароль. Проверь раскладку и попробуй ещё раз.');
+    }
+    throw e;
+  }
+  const {html,script}=JSON.parse(utf.decode(manifest));
+  tokenPromise=login(password,info);
+  status('Загружаем игру…');
+  await Promise.all(Object.keys(files).filter(name=>name!=='launch').map(async name=>{
+    const data=await decrypt(name,info.key);
+    if(name.startsWith('0.'))frames[name]=utf.decode(data);
+    else media[name]=URL.createObjectURL(new Blob([data],{type:'image/webp'}));
+  }));
+  function version(v){
+    return frames[v].replace(/\/art\?file=(\w+)/g,(_,name)=>media[name]);
+  }
+  input.value='';
+  document.body.className='';
+  document.body.innerHTML=html;
+  window.rugbyClub=Object.freeze({version,media,shared,lock});
+  const code=document.createElement('script');
+  code.textContent=script;document.body.appendChild(code);
+}
+byId('eye').onclick=()=>{
+  const visible=input.type==='password';
+  input.type=visible?'text':'password';
+  byId('eye').setAttribute('aria-label',visible?'Скрыть пароль':'Показать пароль');
+  byId('eye').setAttribute('aria-pressed',String(visible));
+  byId('slash').setAttribute('visibility',visible?'visible':'hidden');
+  input.focus();
+};
+byId('enter').onsubmit=async e=>{
+  e.preventDefault();
+  if(btn.disabled)return;
+  error.hidden=true;
+  status('Проверяем пароль…');
+  try{
+    const password=input.value.trim();
+    const key=await keyFor(password);
+    await enter({key,expires:Date.now()+expiry},password);
+  }catch{fail('Не удалось загрузить игру. Проверь соединение и повтори вход.')}
+};
+async function restore(){
+  status('Открываем…');
+  let session;
+  try{session=await dbAccess('read')}catch{}
+  if(!session?.key||!session.token||session.expires<=Date.now()){status('');return}
+  try{await enter(session)}catch{status('')}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+restore();
+})();
+
+</script></body></html>
