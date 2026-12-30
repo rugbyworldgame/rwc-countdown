@@ -9,7 +9,7 @@
   <title>Вход · Видео Регби</title>
   <link rel="icon" href="/game/favicon.svg">
   <link rel="preload" href="/game/station.webp" as="image">
-  <link rel="stylesheet" href="/game/club.css?v=07">
+  <link rel="stylesheet" href="/game/club.css?v=08">
 </head>
 <body class="entrance">
   <main class="gate">
@@ -109,7 +109,7 @@ async function lock(){
   await dbAccess('delete').catch(()=>{});
   location.replace(location.pathname);
 }
-const files={"0.1":"592f737a326ee731ddc4.bin","0.2":"07186a1a2b38eef4be01.bin","0.3":"192746294b7d858faff9.bin","0.4":"6ad3ab6f315b455ab1a6.bin","0.5":"9a5e53d5a8b388b5d053.bin","0.6":"1c735556283bb9fcc1b3.bin","0.7":"805870ae25f4bda3f5c6.bin","kit":"87227d29bf32c85dbbf6.bin","finds":"68131f4f8e226f4f05d2.bin","finals":"69a7bcaf12f1f1351ec5.bin","opening":"01aeda15400b4b0807df.bin","moods":"3eb960eb8bcd99cc3ae5.bin","outcomes":"ea6c8f457714ab88113c.bin","alarm":"7c8d628272ccc16b63a8.bin","lift":"c6cc2bfce281996b03d3.bin","boardroom":"94f9ee949b340a798042.bin","officekit":"f664ba130fd2ac49e3bb.bin","cabin":"8ec67f365ff2d5ec0c44.bin","doorway":"5c6ee37e9cba52143d97.bin","launch":"70d2f4f11f5fae9ea905.bin"};
+const files={"0.1":"592f737a326ee731ddc4.bin","0.2":"07186a1a2b38eef4be01.bin","0.3":"192746294b7d858faff9.bin","0.4":"6ad3ab6f315b455ab1a6.bin","0.5":"9a5e53d5a8b388b5d053.bin","0.6":"1c735556283bb9fcc1b3.bin","0.7":"805870ae25f4bda3f5c6.bin","kit":"87227d29bf32c85dbbf6.bin","finds":"68131f4f8e226f4f05d2.bin","finals":"69a7bcaf12f1f1351ec5.bin","opening":"01aeda15400b4b0807df.bin","moods":"3eb960eb8bcd99cc3ae5.bin","outcomes":"ea6c8f457714ab88113c.bin","alarm":"7c8d628272ccc16b63a8.bin","lift":"c6cc2bfce281996b03d3.bin","boardroom":"94f9ee949b340a798042.bin","officekit":"f664ba130fd2ac49e3bb.bin","cabin":"8ec67f365ff2d5ec0c44.bin","doorway":"5c6ee37e9cba52143d97.bin","launch":"b22ea8811ad9944c6a5c.bin","0.8":"ad54b6eb448ffda50ff1.bin","cases":"6ad9ab7ddfa6545dbe80.bin","blackout":"43f7b7503cfe700538ea.bin","skyway":"ca3d0b38170cae3e8b90.bin","blackstripes":"3f6ddf73f85a8fd060fd.bin","crew":"0c8ead3b60fc0709494d.bin","specgear":"cc96ec96d82dd605941a.bin"};
 async function decrypt(name,key){
   const file=files[name];
   const res=await fetch(new URL(file,root));
