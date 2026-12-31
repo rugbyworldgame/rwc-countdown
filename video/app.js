@@ -290,6 +290,14 @@ async function matches(view,p,signal) {
     const meta=el(view,'p');
     const options=el(view,'div');
     if (m.video) player(view,m.video,matchName(m));
+    const game=m.video && !fromArchive ? link(view,'🎮 Сыграть в ожидании трансляции',
+      site+'/VideoRugbyGame/?match='+encodeURIComponent(id),'match-game-link') : null;
+    let gameTimer;
+    if (game) {
+      game.hidden=true;
+      game.setAttribute('aria-label','Сыграть в ожидании трансляции в новой вкладке');
+      signal.addEventListener('abort',()=>clearTimeout(gameTimer),{once:true});
+    }
     const direct=directVK(m);
     if (direct) link(view,'Открыть в VK',direct,'pill');
     link(view,'Страница матча',site+'/match-center/'+encodeURIComponent(m.id)+'/#watch','pill');
@@ -298,6 +306,12 @@ async function matches(view,p,signal) {
     update=(data,now)=>{
       const match=data.matches.find(x=>x.id===id) || m;
       const start=new Date(match.start);
+      if (game) {
+        clearTimeout(gameTimer);
+        const left=start.getTime()-now;
+        game.hidden=!(left>0 && RugbyMatchSelection.state(match,now)==='scheduled' && RugbyMatchSelection.hasVideo(match));
+        if (!game.hidden) gameTimer=setTimeout(paint,Math.min(left+5,2147483000));
+      }
       const info=[match.competition,(fromArchive?archiveDate:day).format(start),clock.format(start)+' МСК'].join(' · ')+' · ';
       if (meta.textContent!==info+RugbyMatchSelection.label(match,now)) {
         meta.textContent=info;

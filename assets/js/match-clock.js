@@ -38,6 +38,19 @@
     topBar.after(skip);
   }
   addLink(document.querySelector('.match-stream .stream-heading'),false);
+  const player=document.querySelector('.match-stream .responsive-video');
+  let game;
+  if (matchId && player?.querySelector('iframe')) {
+    game=document.createElement('a');
+    game.className='match-game-link';
+    game.hidden=true;
+    game.href='/VideoRugbyGame/?match='+encodeURIComponent(matchId);
+    game.target='_blank';
+    game.rel='noopener noreferrer';
+    game.textContent='🎮 Сыграть в ожидании трансляции';
+    game.setAttribute('aria-label','Сыграть в ожидании трансляции в новой вкладке');
+    player.after(game);
+  }
   let liveData;
   function showLinks(now) {
     const active = (liveData || initial.fixtures).filter(m=>schedule.inWindow(m,now));
@@ -75,6 +88,7 @@
     }
     const state=schedule.state(current,now);
     const target=Date.parse(current.start);
+    if (game) game.hidden=!(state==='scheduled' && target>now && schedule.hasVideo(current));
     if (streamTime) {
       streamTime.dataset.state=state;
       const message=state==='scheduled' ? 'Предстоит · '+time.format(target)+' МСК' : schedule.label(current,now);

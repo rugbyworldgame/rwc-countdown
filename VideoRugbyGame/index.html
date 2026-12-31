@@ -15086,4 +15086,61 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<script type="module">
+// Only viewers who opened this game under a specific player get a match reminder.
+const matchId = new URLSearchParams(location.search).get('match');
+if (matchId && /^[a-z0-9-]+$/.test(matchId)) {
+  import('../assets/js/match-selection.js?v=20261227-live').then(() => {
+    const schedule = window.RugbyMatchSelection;
+    let match, timer, busy = false, done = false;
+    function stop() {
+      done = true;
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('online', check);
+    }
+    function display() {
+      if (!match || done || document.hidden) return;
+      const state = schedule.state(match);
+      if (state === 'finished' || state === 'cancelled') return stop();
+      if (state !== 'started' && state !== 'live') return;
+      stop();
+      const notice = document.createElement('div');
+      notice.setAttribute('role','status');
+      notice.style.cssText = 'position:fixed;z-index:100;pointer-events:none;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:#fff;background:#081826ee;border:1px solid #8ee1b3;border-radius:12px;padding:8px 16px;text-align:center;font-size:clamp(14px,2vw,17px);box-shadow:0 6px 20px #0007';
+      const title = document.createElement('strong');
+      title.style.cssText = 'display:block;color:#c8f66d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+      title.textContent = match.sessionTitle || match.home.name+' — '+match.away.name;
+      notice.append(title, state === 'live' ? 'Эфир начался! Открой вкладку Матч-центра.' : 'Пора на матч! Открой вкладку Матч-центра.');
+      document.body.append(notice);
+      setTimeout(() => notice.remove(), 18000);
+    }
+    async function check() {
+      if (busy || done || document.hidden) return;
+      clearTimeout(timer);
+      busy = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch('/data/matches.json',{cache:'no-cache',signal:controller.signal});
+        if (response.ok) {
+          const data = await response.json();
+          if (schedule.validSchedule(data)) {
+            match = data.matches.find(m => m.id === matchId);
+            if (!match) stop();
+          }
+        }
+      } catch { /* Continue with the last known schedule if the network drops. */ }
+      finally { clearTimeout(timeout); busy = false; }
+      display();
+      if (done || document.hidden) return;
+      const left = match && Date.parse(match.start) - Date.now();
+      timer = setTimeout(check, left > 0 ? Math.min(left + 10, 30000) : 30000);
+    }
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('online', check);
+    check();
+  }).catch(() => { /* The game also works without the schedule. */ });
+}
+</script>
 </body></html>
