@@ -2,22 +2,12 @@
   "version": 1,
   "collapsedDays": [],
   "featured": [
-    "2026-12-26-dragons-cardiff",
-    "2026-12-26-bristol-newcastle",
-    "2026-12-26-sale-gloucester",
-    "2026-12-26-ospreys-scarlets",
-    "2026-12-27-pau-clermont",
-    "2026-12-27-vannes-la-rochelle",
-    "2026-12-27-top14-multicast",
-    "2026-12-27-edinburgh-glasgow",
-    "2026-12-27-exeter-saracens",
-    "2026-12-27-racing-92-stade-francais",
-    "2026-12-27-bath-leicester",
-    "2026-12-27-ulster-connacht",
-    "2026-12-27-munster-leinster",
-    "2026-12-27-toulouse-toulon",
-    "2026-12-28-harlequins-loughborough",
-    "2026-12-28-harlequins-northampton"
+    "2027-01-01-gloucester-bristol",
+    "2027-01-02-saracens-bath",
+    "2027-01-02-leicester-exeter",
+    "2027-01-02-bayonne-toulouse",
+    "2027-01-03-northampton-sale",
+    "2027-01-03-toulon-montpellier"
   ],
   "matches": [
     {
@@ -11729,6 +11719,274 @@
           "Edoardo Todaro",
           "Ollie Sleightholme"
         ]
+      }
+    },
+    {
+      "id": "2027-01-01-gloucester-bristol",
+      "start": "2027-01-01T22:45:00+03:00",
+      "competition": "Премьершип",
+      "round": 9,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241421",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241421",
+      "city": "Глостер",
+      "venue": "Кингсхолм",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Глостер» принимает «Бристоль» на стадионе «Кингсхолм». Начало в 22:45 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://www.premrugby.com/match-centre/294948/lineups"
+        }
+      ],
+      "officials": {
+        "referee": "Karl Dickson",
+        "assistants": "Richard Gordon и Veryan Boscawen",
+        "tmo": "Dean Richards"
+      },
+      "home": {
+        "name": "Глостер",
+        "color": "#b32135",
+        "badge": "GLO",
+        "players": [
+          "Val Rapava Ruskin",
+          "Dewi Lake",
+          "Ciaran Knight",
+          "Freddie Thomas",
+          "Arthur Clark",
+          "Will Trenholm",
+          "Jac Morgan",
+          "Jack Clement",
+          "Caolan Englefield",
+          "Charlie Atkinson",
+          "Josiah Edwards-Giraud",
+          "Seb Atkinson",
+          "Max Llewellyn",
+          "Will Knight",
+          "George Barton",
+          "Jack Innard",
+          "Dian Bleuler",
+          "Afolabi Fasogbon",
+          "Deian Gwynne",
+          "Lewis Ludlow",
+          "Dan Robson",
+          "Max Knight",
+          "Ben Redshaw"
+        ]
+      },
+      "away": {
+        "name": "Бристоль",
+        "color": "#23445a",
+        "badge": "BRI",
+        "players": [
+          "Ellis Genge",
+          "Gabriel Oghre",
+          "George Kloska",
+          "Pedro Rubiolo",
+          "Joe Batley",
+          "Joe Owen",
+          "Fitz Harding",
+          "Benjamin Grondona",
+          "Harry Randall",
+          "AJ MacGinty",
+          "Matias Moroni",
+          "James Williams",
+          "Benhard Janse van Rensburg",
+          "Kalaveti Ravouvou",
+          "Tom Jordan",
+          "Tomas Gwilliam",
+          "Jake Woolmore",
+          "Jimmy Halliwell",
+          "Josh Caulfield",
+          "Kenzie Jenkins",
+          "Kieran Marmion",
+          "Max Pepper",
+          "Glen Gammell"
+        ]
+      }
+    },
+    {
+      "id": "2027-01-02-saracens-bath",
+      "start": "2027-01-02T18:05:00+03:00",
+      "competition": "Премьершип",
+      "round": 9,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241422",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241422",
+      "city": "Лондон",
+      "venue": "СтоунЭкс",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Сарацинс» принимает «Бат» на стадионе «СтоунЭкс». Начало в 18:05 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://www.premrugby.com/match-centre/294949/lineups"
+        }
+      ],
+      "officials": {},
+      "home": {
+        "name": "Сарацинс",
+        "color": "#af253b",
+        "badge": "SAR",
+        "players": []
+      },
+      "away": {
+        "name": "Бат",
+        "color": "#713743",
+        "badge": "BAT",
+        "players": []
+      }
+    },
+    {
+      "id": "2027-01-02-leicester-exeter",
+      "start": "2027-01-02T20:30:00+03:00",
+      "competition": "Премьершип",
+      "round": 9,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241423",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241423",
+      "city": "Лестер",
+      "venue": "Уэлфорд Роуд",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Лестер» принимает «Эксетер» на стадионе «Уэлфорд Роуд». Начало в 20:30 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://www.premrugby.com/match-centre/294950/lineups"
+        }
+      ],
+      "officials": {},
+      "home": {
+        "name": "Лестер",
+        "color": "#176548",
+        "badge": "LEI",
+        "players": []
+      },
+      "away": {
+        "name": "Эксетер",
+        "color": "#35424b",
+        "badge": "EXE",
+        "players": []
+      }
+    },
+    {
+      "id": "2027-01-02-bayonne-toulouse",
+      "start": "2027-01-02T23:00:00+03:00",
+      "competition": "Top 14",
+      "round": 14,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241424",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241424",
+      "city": "Байонна",
+      "venue": "Жан-Доже",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«Байонна» принимает «Тулуза» на стадионе «Жан-Доже». Начало в 23:00 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j14/11910-bayonne-toulouse/compositions"
+        }
+      ],
+      "officials": {
+        "referee": "Jeremy Rozier",
+        "assistants": "Cyrille Boulay и Stephane Coulon",
+        "tmo": "Tual Trainini",
+        "fourth": "Anthony VERLAGUET DIAZ",
+        "fifth": "Timothee Chedeville"
+      },
+      "home": {
+        "name": "Байонна",
+        "color": "#6baec9",
+        "badge": "AB",
+        "players": []
+      },
+      "away": {
+        "name": "Тулуза",
+        "color": "#b52132",
+        "badge": "ST",
+        "players": []
+      }
+    },
+    {
+      "id": "2027-01-03-northampton-sale",
+      "start": "2027-01-03T18:00:00+03:00",
+      "competition": "Премьершип",
+      "round": 9,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241425",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241425",
+      "city": "Нортгемптон",
+      "venue": "Франклинс Гарденс",
+      "country": "GB",
+      "introTitle": "Перед матчем",
+      "intro": "«Нортгемптон» принимает «Сейл Шаркс» на стадионе «Франклинс Гарденс». Начало в 18:00 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://www.premrugby.com/match-centre/294952/lineups"
+        }
+      ],
+      "officials": {},
+      "home": {
+        "name": "Нортгемптон",
+        "color": "#257550",
+        "badge": "NOR",
+        "players": []
+      },
+      "away": {
+        "name": "Сейл Шаркс",
+        "color": "#183654",
+        "badge": "SAL",
+        "players": []
+      }
+    },
+    {
+      "id": "2027-01-03-toulon-montpellier",
+      "start": "2027-01-03T23:05:00+03:00",
+      "competition": "Top 14",
+      "round": 14,
+      "season": "2026/27",
+      "status": "scheduled",
+      "video": "https://vkvideo.ru/video_ext.php?oid=-175058841&id=456241426",
+      "watchUrl": "https://vkvideo.ru/live-175058841_456241426",
+      "city": "Тулон",
+      "venue": "Майоль",
+      "country": "FR",
+      "introTitle": "Перед матчем",
+      "intro": "«Тулон» принимает «Монпелье» на стадионе «Майоль». Начало в 23:05 МСК.",
+      "sources": [
+        {
+          "label": "Протокол турнира",
+          "url": "https://top14.lnr.fr/feuille-de-match/2026-2027/j14/11916-toulon-montpellier/compositions"
+        }
+      ],
+      "officials": {
+        "referee": "Pierre Brousset",
+        "assistants": "Hugo Dutreuilh и Flavien Hourquet",
+        "tmo": "Eric Gauzins",
+        "fourth": "Wissam Baamara",
+        "fifth": "Julien Andreani"
+      },
+      "home": {
+        "name": "Тулон",
+        "color": "#a62129",
+        "badge": "RCT",
+        "players": []
+      },
+      "away": {
+        "name": "Монпелье",
+        "color": "#25465a",
+        "badge": "MHR",
+        "players": []
       }
     }
   ]
