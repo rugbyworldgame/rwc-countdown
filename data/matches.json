@@ -11827,18 +11827,70 @@
           "url": "https://www.premrugby.com/match-centre/294949/lineups"
         }
       ],
-      "officials": {},
+      "officials": {
+        "referee": "Sara Cox",
+        "tmo": "Andrew Jackson",
+        "assistants": "Christophe Ridley и Jonathan Healy"
+      },
       "home": {
         "name": "Сарацинс",
         "color": "#af253b",
         "badge": "SAR",
-        "players": []
+        "players": [
+          "Phil Brantingham",
+          "Theo Dan",
+          "Corne Weilbach",
+          "Hugh Tizard",
+          "George Martin",
+          "Maro Itoje",
+          "Ben Earl",
+          "Alfie Barbeary",
+          "Tomos Williams",
+          "Fergus Burke",
+          "Rotimi Segun",
+          "Sione Vaenuku",
+          "Lucio Cinti Luna",
+          "Noah Caluori",
+          "Elliot Daly",
+          "Jamie George",
+          "Rhys Carre",
+          "Harvey Beaton",
+          "Olamide Sodeke",
+          "Juan-Martin Gonzalez",
+          "Nathan Michelow",
+          "Charlie Bracken",
+          "Max Malins"
+        ]
       },
       "away": {
         "name": "Бат",
         "color": "#713743",
         "badge": "BAT",
-        "players": []
+        "players": [
+          "Beno Obano",
+          "Kepueli Tuipulotu",
+          "Will Stuart",
+          "Will Jeanes",
+          "Ewan Richards",
+          "Ted Hill",
+          "Sam Underhill",
+          "Arthur Green",
+          "Ben Spencer",
+          "Finn Russell",
+          "Will Muir",
+          "Max Ojomoh",
+          "Ollie Lawrence",
+          "Charlie Griffin",
+          "Henry Arundell",
+          "Dan Frost",
+          "Etienne Janeke",
+          "Archie Griffin",
+          "Enoch Opoku Gyamfi",
+          "Ross Molony",
+          "Bernard van der Linde",
+          "Jamie Shillcock",
+          "Dan du Preez"
+        ]
       }
     },
     {
@@ -11861,18 +11913,70 @@
           "url": "https://www.premrugby.com/match-centre/294950/lineups"
         }
       ],
-      "officials": {},
+      "officials": {
+        "referee": "Luke Pearce",
+        "tmo": "Hamish Smales",
+        "assistants": "Alex Thomas и Michael Woods"
+      },
       "home": {
         "name": "Лестер",
         "color": "#176548",
         "badge": "LEI",
-        "players": []
+        "players": [
+          "Archie van der Flier",
+          "Jamie Blamire",
+          "Joe Heyes",
+          "Cameron Henderson",
+          "Ollie Chessum",
+          "Aaron Wainwright",
+          "Finn Carnduff",
+          "Olly Cracknell",
+          "Jack van Poortvliet",
+          "Billy Searle",
+          "Gabriel Hamer-Webb",
+          "Orlando Bailey",
+          "Solomone Kata",
+          "Adam Radwan",
+          "Ollie Hassell-Collins",
+          "Sam Moli",
+          "Mako Vunipola",
+          "Joel Sclavi",
+          "Elliott Stooke",
+          "Tommy Reffell",
+          "Tom Whiteley",
+          "Joe Jenkins",
+          "Freddie Steward"
+        ]
       },
       "away": {
         "name": "Эксетер",
         "color": "#35424b",
         "badge": "EXE",
-        "players": []
+        "players": [
+          "Nika Abuladze",
+          "Max Norey",
+          "Josh Iosefa-Scott",
+          "Dafydd Jenkins",
+          "Andrea Zambonin",
+          "Tom Hooper",
+          "Ross Vintcent",
+          "Greg Fisilau",
+          "Stephen Varney",
+          "Harvey Skinner",
+          "Paul Brown-Bampoe",
+          "Ollie Batson",
+          "Henry Slade",
+          "Immanuel Feyi-Waboso",
+          "Charlie Poynton",
+          "Louie Gulley",
+          "Ethan Burger",
+          "Bachuki Tchumbadze",
+          "Lewis Pearson",
+          "Kane James",
+          "Sam Wolstenholme",
+          "Will Haydon-Wood",
+          "Zack Wimbush"
+        ]
       }
     },
     {
@@ -11935,18 +12039,70 @@
           "url": "https://www.premrugby.com/match-centre/294952/lineups"
         }
       ],
-      "officials": {},
+      "officials": {
+        "referee": "Harry Walbaum",
+        "tmo": "Matthew Carley",
+        "assistants": "Anthony Woodthorpe и Greg MacDonald"
+      },
       "home": {
         "name": "Нортгемптон",
         "color": "#257550",
         "badge": "NOR",
-        "players": []
+        "players": [
+          "Emmanuel Iyogun",
+          "Curtis Langdon",
+          "Luke Green",
+          "Alex Coles",
+          "JJ van der Mescht",
+          "Josh Kemeny",
+          "Henry Pollock",
+          "Callum Chick",
+          "Archie McParland",
+          "Fin Smith",
+          "Edoardo Todaro",
+          "Fraser Dingwall",
+          "Tom Litchfield",
+          "Tommy Freeman",
+          "James Pater",
+          "Robbie Smith",
+          "Danilo Fischetti",
+          "Sonny Tonga'uiha",
+          "Chunya Munga",
+          "Tom Lockett",
+          "Tom Pearson",
+          "Jonny Weimann",
+          "George Hendy"
+        ]
       },
       "away": {
         "name": "Сейл Шаркс",
         "color": "#183654",
         "badge": "SAL",
-        "players": []
+        "players": [
+          "Bevan Rodd",
+          "Luke Cowan-Dickie",
+          "Asher Opoku-Fordjour",
+          "Ernst van Rhyn",
+          "Ben Bamber",
+          "Courtney Lawes",
+          "Ben Curry",
+          "Jacques Vermeulen",
+          "Xavier Roe",
+          "George Ford",
+          "Alex Wills",
+          "Rekeiti Ma'asi-White",
+          "Joe Marchant",
+          "Arron Reed",
+          "Joe Carpenter",
+          "Nathan Jibulu",
+          "Nicky Smith",
+          "Cebo Dlamini",
+          "JJ Scheepers",
+          "Sam Dugdale",
+          "Gus Warr",
+          "Alex Lozowski",
+          "Elia Canakaivata"
+        ]
       }
     },
     {
