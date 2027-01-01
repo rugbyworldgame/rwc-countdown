@@ -123,6 +123,8 @@ def render(m,featured,allmatches,template,entry=False,collapsed_days=()):
   stream+='<p class="stream-help stream-pending">Плеер появится здесь перед трансляцией.</p>'
  stream_after='''<p class="stream-help">Если эфир не запустился автоматически, нажмите кнопку воспроизведения в центре окна.</p>''' if m['video'] else ''
  stream_after+=f'''<p class="stream-help"><a id="shareMatch" href="{url(m)}">Постоянная ссылка на матч</a> <span id="shareStatus" role="status"></span></p>'''
+ if m.get('recordingNotice'):
+  stream+=f'<p class="stream-help">{e(m["recordingNotice"])}</p>'
  if m.get('watchUrl'):
   stream+=f'<p class="stream-help"><a href="{e(m["watchUrl"])}">Открыть трансляцию в VK Видео</a></p>'
  players=json.loads((ROOT/'assets/players/players.json').read_text())['players']
