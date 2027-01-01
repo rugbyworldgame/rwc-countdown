@@ -146,6 +146,14 @@ async function enter(info,password){
   window.rugbyClub=Object.freeze({version,media,shared,lock});
   const code=document.createElement('script');
   code.textContent=script;document.body.appendChild(code);
+  // Leave the protected archive in place. The approved public game shares this origin and player profile.
+  const play11=document.createElement('a');
+  play11.href='/VideoRugbyGame/';
+  play11.textContent='Играть в 1.1 · Арена и все четыре главы';
+  play11.className='btn primary';
+  play11.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin:0 0 12px;line-height:1.28;padding:.7em 1em;height:auto;min-height:44px';
+  const launchOld=document.getElementById('launch');
+  if(launchOld?.parentElement)launchOld.parentElement.before(play11);
 }
 byId('eye').onclick=()=>{
   const visible=input.type==='password';

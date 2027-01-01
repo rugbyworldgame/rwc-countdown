@@ -15,7 +15,6 @@
 <meta property="og:image:alt" content="Рыжий кот с фонарём и сетевым кабелем в серверной">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/favicon-49dfcbcedd.svg">
 <style>@font-face{font-family:Plex;src:url(./assets/400-9683b1bfab.woff);font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(./assets/700-2c8c3cc4d7.woff);font-weight:700;font-display:swap}
@@ -640,21 +639,21 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
 #armHUD.arm-empty #armCount{color:#ffad82}
 #board.wheel-ready:not(.mobile) #batteryBtn{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 80px)}
 #armTimers{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 128px);width:max-content;max-width:min(400px,37vw);padding:6px 10px;font:700 14px/1.4 Plex,sans-serif;white-space:pre-wrap;color:#ffd1a2;pointer-events:none}
-#armMenu{
+:is(#armMenu,#cRing){
  position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;flex-direction:column;
  gap:clamp(6px,1.35vh,16px);touch-action:none;cursor:default;
  background:radial-gradient(ellipse at center,#0007194a,#020717b3 90%);user-select:none
 }
-#armWheel{
+:is(#armWheel,#cWheel){
  --diameter:min(96vw,79vh,640px);width:var(--diameter);height:var(--diameter);outline:none;
  cursor:pointer;touch-action:none;filter:drop-shadow(0 6px 20px #00071395)
 }
-#armTime,#armHelp{
+:is(#armTime,#cWheelTime),:is(#armHelp,#cWheelHint){
  background:#061126eb;border:1px solid #496381;padding:6px 13px;border-radius:4px;
  color:#d8e6f4;font-size:15px;font-weight:700;white-space:pre-wrap;text-align:center;pointer-events:none
 }
-#armTime{color:#79eee9;font-size:14px;letter-spacing:.12em;border-color:#38898c}
-#armTime:before{content:'';display:inline-block;width:6px;height:11px;transform:skew(-14deg);margin-right:15px;background:#59ece6;box-shadow:8px 0 #59ece6}
+:is(#armTime,#cWheelTime){color:#79eee9;font-size:14px;letter-spacing:.12em;border-color:#38898c}
+:is(#armTime,#cWheelTime):before{content:'';display:inline-block;width:6px;height:11px;transform:skew(-14deg);margin-right:15px;background:#59ece6;box-shadow:8px 0 #59ece6}
 #board.mobile #armHUD{left:max(10px,env(safe-area-inset-left));min-height:43px;bottom:max(6px,env(safe-area-inset-bottom));padding:3px 8px 3px 4px;gap:6px}
 .mobile #armSymbol{width:67px}
 .mobile #armReadout{gap:1px;min-width:95px}
@@ -666,8 +665,8 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
  max-width:65vw;padding:3px 6px
 }
 @media(max-width:600px){
- #armHelp{font-size:13px;max-width:92vw}
- #armTime{font-size:13px}
+ :is(#armHelp,#cWheelHint){font-size:13px;max-width:92vw}
+ :is(#armTime,#cWheelTime){font-size:13px}
 }
 @media(min-width:641px) and (orientation:landscape){
  #board.mobile #armHUD{left:calc(max(21px,env(safe-area-inset-left)) + 132px)}
@@ -676,20 +675,20 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
 @media(max-height:510px) and (orientation:landscape){
  #board.mobile #armHUD{left:calc(max(12px,env(safe-area-inset-left)) + 106px);bottom:max(5px,env(safe-area-inset-bottom))}
  #board.mobile #armTimers{bottom:92px;max-width:36vw}
- #armWheel{--diameter:min(90vw,97vh)}
- #armTime{position:absolute;top:12px;right:12px;padding:4px 7px;font-size:11px}
- #armHelp{display:none}
+ :is(#armWheel,#cWheel){--diameter:min(90vw,97vh)}
+ :is(#armTime,#cWheelTime){position:absolute;top:12px;right:12px;padding:4px 7px;font-size:11px}
+ :is(#armHelp,#cWheelHint){display:none}
 }
 @media(max-width:640px) and (max-height:510px) and (orientation:landscape){
- #armTime{top:5px;right:5px;font-size:10px}
- #armTime:before{display:none}
+ :is(#armTime,#cWheelTime){top:5px;right:5px;font-size:10px}
+ :is(#armTime,#cWheelTime):before{display:none}
  .mobile #armSymbol{width:48px}
  .mobile #armName{font-size:12px}
  .mobile #armCount{font-size:11px}
 }
-@media(min-height:511px) and (max-height:680px){#armWheel{--diameter:min(96vw,78vh)}}
+@media(min-height:511px) and (max-height:680px){:is(#armWheel,#cWheel){--diameter:min(96vw,78vh)}}
 @media(prefers-reduced-motion:no-preference){
- #armMenu:not([hidden]) #armWheel{animation:armAppear .12s ease-out}
+ :is(#armMenu,#cRing):not([hidden]) :is(#armWheel,#cWheel){animation:armAppear .12s ease-out}
  @keyframes armAppear{from{opacity:.45;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 }
 </style>
@@ -878,15 +877,20 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
 #cText{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);top:max(50px,10.8vh);text-align:center;max-width:85vw;width:max-content;background:#071326e8;color:#ffe098;font:700 clamp(13px,2.1vh,21px) Plex,Arial;padding:7px 15px;border-left:3px solid #ffbd54}
 #cText:empty,#cClock:empty{display:none}
 #cGearBar{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));display:flex;gap:6px;align-items:stretch}
-#cGearBar button,#cRing button{padding:6px 11px;background:#0a1a2de8;border:1px solid #517493;border-radius:4px;color:#d9ebff;font:700 clamp(13px,2vh,20px) Plex,sans-serif;box-shadow:0 2px 0 #020b19;min-height:40px}
-#cGearBar button:hover,#cRing button.on{background:#294b63;border-color:#ffc361;color:#ffc361}
-#cGearBar #cSwitch{display:flex;gap:12px;align-items:center;border-left:4px solid #ffc361}
+#cGearBar button{padding:6px 11px;background:#0a1a2de8;border:1px solid #517493;border-radius:4px;color:#d9ebff;font:700 clamp(13px,2vh,20px) Plex,sans-serif;box-shadow:0 2px 0 #020b19;min-height:40px}
+#cGearBar button:hover{background:#294b63;border-color:#ffc361;color:#ffc361}
+#cGearBar #cSwitch{display:flex;gap:9px;align-items:center;border-left:4px solid #54eee6;background:linear-gradient(115deg,#16364f,#08172af5 65%);text-align:left}
+#cGearBar #cSwitch:hover,#cGearBar #cSwitch:focus-visible{border-color:#89fffa}
+#cSwitch span{display:grid;gap:2px;line-height:1.12}
+#cSymbol{width:clamp(54px,8vw,95px);height:auto;aspect-ratio:2;pointer-events:none;filter:drop-shadow(0 2px 0 #010612)}
+#signal.touch #cSymbol{width:50px}
+@media(max-width:480px){#cSymbol{display:none}}
 #cAmmo{color:#ffda88;font:700 1.18em monospace}#cGearBar #cReload{font-size:23px}
 #cTouch{display:none}
 #signal.touch #cTouch{display:block}
 #signal.touch:not(.mounted) #cGearBar{left:50%;transform:translateX(-50%);gap:3px;bottom:max(6px,env(safe-area-inset-bottom));white-space:nowrap}
 #signal.touch #cGearBar button{padding:4px 7px;font-size:12px;min-height:36px}
-#signal.touch #cSwitch{flex-direction:column;gap:0;line-height:1}
+#signal.touch #cSwitch{gap:4px;line-height:1}
 #signal.touch #cGearBar #cReload{font-size:18px}
 #signal.mounted #cMove,#signal.mounted #cGearBar,#signal.mounted #cHelp{display:none}
 .cStick,#cHelp{position:absolute;bottom:max(32px,8vh);height:clamp(84px,21vmin,153px);width:clamp(84px,21vmin,153px);border:2px solid #98d7ff70;border-radius:50%;background:#0b1c2c55;box-shadow:0 0 0 6px #0001;touch-action:none}
@@ -895,11 +899,6 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
 #cFire{right:max(20px,4vw,env(safe-area-inset-right));border-color:#ffb15199}
 #cFire i{background:#ff985891;border-color:#ffda80}
 #cHelp{bottom:calc(max(32px,8vh) + clamp(84px,21vmin,153px) + 10px);right:max(20px,4vw);font-size:24px;width:44px;height:44px;background:#11243bd9;color:#93ffcf}
-#cRing{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,#041528c7 0 18vmin,#06102180 42vmin,#06102122)}
-#cRing button{position:absolute;transform:translate(-50%,-50%);width:clamp(95px,20vmin,152px);line-height:1.3}
-#cRing button small{display:block;font:700 13px monospace;color:#ffe296}
-#cRing button.on{box-shadow:0 0 0 2px #ffc361}
-#cRing button.center{border-radius:50%;width:11vmin;height:11vmin;padding:0;font:700 24px Arial}
 #cRing[hidden],#cGearBar [hidden],#cHud [hidden],#signal[hidden]{display:none}
 .c4Line{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #385379;gap:9px}
 .c4Line span{color:#9fe6d2}
@@ -928,8 +927,6 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
 #signalBtn.locked i,#signalBtn.locked .time{color:#aec3d9}
 #signalBtn.locked .time:before{content:'';display:inline-block;width:.63em;height:.56em;margin:0 .45em 0 .12em;border-radius:1px;background:currentColor;box-shadow:0 -.34em 0 -.16em #28405b,0 -.38em 0 -.04em currentColor}
 #signalBtn:hover,#signalBtn:focus-visible{background:#5b3640;border-color:#ffc086;color:#fff}
-#cRing button:not(.center){display:flex;flex-direction:column;gap:3px;padding:7px 3px;text-align:center}
-#cRing button small{white-space:nowrap}
 #cSwitch b{white-space:nowrap}
 @media (max-width:375px){#signal.touch #cGearBar button{padding:4px;font-size:11px}}
 @media(orientation:portrait){
@@ -946,6 +943,44 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
  #panel[data-panel="brief"] #cContinue{padding:4px 8px;min-height:32px;font-size:15px}
 }
 
+</style>
+<style>
+#home #modes{grid-template-columns:1.13fr 1fr;column-gap:8px}
+#home #modes>.choose{grid-column:1/-1}
+#home #modes #records,#home #modes #edit{grid-column:auto;font-size:clamp(11px,min(1.34vw,2.38vh),22px);justify-content:center;gap:.45em;padding-inline:.15em}
+@media(orientation:portrait){#home #modes #records,#home #modes #edit{font-size:clamp(10px,min(3.35vw,1.96vh),21px)}}
+#home #arenaBtn{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(112deg,#18364f,#233157 62%,#542647);border-color:#cf7db4;color:white}
+#home #arenaBtn::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 84% 116%,#cd2676 5%,transparent 5.3%),radial-gradient(circle at 96% 9%,#f08035 3%,transparent 3.3%),radial-gradient(circle at 76% 10%,#098b9e 2%,transparent 2.4%),radial-gradient(circle at 69% 110%,#09cdd2 6%,transparent 6.3%);opacity:.69}
+#home #arenaBtn .time{color:#ffe5ae;text-shadow:1px 1px 2px #121026}
+#home #arenaBtn i{color:#ff993b}
+#home #arenaBtn:hover,#home #arenaBtn:focus-visible{border-color:var(--gold);filter:brightness(1.18)}
+#arena{background:#070e20;display:flex;flex-direction:column;touch-action:none;user-select:none;position:relative}
+#aHud{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,25px);padding:max(6px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) 6px max(5px,env(safe-area-inset-left));background:linear-gradient(#172943,#0d1930);border-bottom:2px solid #3c5971;font:bold clamp(12px,min(2.45vh,2vw),21px)/1.15 Plex,sans-serif;z-index:2}
+#aHud strong{color:var(--gold)}#aHud small,#aHud b{display:block;color:white}#aHud small{color:#acd3e3;font-size:.81em;margin-top:3px}
+#aHud button,#aAlt{font:inherit;background:#182f4b;border:2px solid #466889;border-radius:6px;min-height:2.55em;padding:.22em .55em;color:white}
+#aHud button:hover{border-color:#ffc045}#aHud #aPause,#aHud #aReload{font-size:1.2em;min-height:2.22em}
+#aHud #aG{color:#ff969e}#aTrack{height:7px;background:#401c32;margin-top:5px;width:min(12vw,135px)}#aTrack>div{height:100%;background:#76e6a1}
+#aWorld{flex:1;min-height:0;position:relative;overflow:hidden}
+#aMap{display:block;width:100%;height:100%;cursor:none}
+#aBanner,#aInfo{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;color:#fff4d5;font-weight:bold;text-align:center;text-shadow:1px 2px 2px #000;background:#071124db;border:1px solid #7894af77;border-radius:6px;max-width:96%}
+#aBanner{top:6%;font-size:clamp(14px,2.8vmin,30px);padding:.5em 1em}
+#aInfo{bottom:max(7px,env(safe-area-inset-bottom));font-size:clamp(11px,1.72vmin,19px);color:#bae2ed;padding:.3em .75em;white-space:nowrap}
+#aBanner:empty,#aInfo:empty,#arena:not(.touch) .aStick,#arena:not(.touch) #aAlt,#arena.touch #aInfo{display:none}
+.aStick,#aAlt{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));background:#0b152a66;border:2px solid #d5faff7a;border-radius:50%;width:clamp(88px,24vmin,152px);aspect-ratio:1;display:grid;place-items:center;touch-action:none}
+#aMove{left:max(16px,env(safe-area-inset-left))}#aAim{right:max(16px,env(safe-area-inset-right));border-color:#ffd780ac}
+.aStick i{width:42%;height:42%;border-radius:50%;background:#aed9ff66;border:2px solid #cfecee88;pointer-events:none}#aAim i{background:#ffa12c9e;border-color:#ffc954}
+#arena #aAlt{right:calc(clamp(88px,24vmin,152px) + 32px);width:clamp(54px,15vmin,85px);border-radius:50%;background:#642982d4;border-color:#e0a7ff;font:bold 13px Plex}
+#panel[data-panel="aSlide"]{padding:0;width:min(1120px,96vw,calc(192vh - 263px));min-width:min(95vw,430px);overflow:auto}
+#panel[data-panel="aSlide"] #inside{display:block;margin:0}
+#panel[data-panel="aSlide"] h2{display:none}
+.aScene{display:block;width:100%;max-height:68vh;object-fit:contain;aspect-ratio:2;background:#060d1b}
+.aStrip{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.aStrip>div{flex:1;color:#e3efff;font-size:clamp(15px,1.93vh,22px)}
+.aStrip strong{display:block;font-size:.81em;text-transform:uppercase;letter-spacing:.07em;color:#ffcb54;margin-bottom:.3em}
+#panel[data-panel="aResult"]{width:min(94vw,730px)}
+#aFinal{max-height:33vh;object-fit:contain;border-radius:6px}
+@media(max-width:620px){.aStrip{flex-wrap:wrap;gap:8px}.aStrip>div{flex-basis:100%}.aStrip button{flex:1}#aHud{font-size:clamp(10px,2.8vw,15px);gap:4px}#aHud button{padding:.34em}#aHud #aSwap{max-width:34vw}#aTrack{width:13vw}#aHud small{font-size:.92em}}
+@media(max-height:500px) and (orientation:landscape){.aStrip{padding:6px 10px;gap:8px}.aStrip>div{font-size:13px}.aScene{max-height:61vh}#aHud{padding-block:3px}}
 </style>
 <style>
 /* A single scene: the public welcome screen flows into the campaign menu. */
@@ -1027,11 +1062,12 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
       <button id="signalBtn" class="choose"><i data-i="siren"></i>Эвакуация?<span id="signalLabel" class="time">Глава 4</span></button>
       <button id="shift" class="choose"><i data-i="play"></i>Начать смену<span class="time">10:00</span></button>
       <button id="endless" class="choose"><i data-i="infinite"></i>Бесконечный режим</button>
+      <button id="arenaBtn" class="choose"><i data-i="aim"></i>Арена<span class="time">80 волн</span></button>
       <button id="edit" class="choose"><i data-i="edit"></i>Редактор карт</button>
       <button id="records" class="choose"><i data-i="trophy"></i>Рекорды</button>
     </div>
   </div>
-  <footer><button id="how" class="flat"><i data-i="help"></i>Как играть</button><button id="padHelp" class="flat" aria-label="Геймпад"><svg viewBox="0 0 24 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 1h14v2h2v3h1v4h1v6h-5v-2h-2v-2H8v2H6v2H1v-6h1V6h1V3h2zM6 4v2H4v2h2v2h2V8h2V6H8V4zm9 3v2h2V7zm3-3v2h2V4z"/></svg><span>Геймпад</span></button><span>ВЕРСИЯ 1.0</span></footer>
+  <footer><button id="how" class="flat"><i data-i="help"></i>Как играть</button><button id="padHelp" class="flat" aria-label="Геймпад"><svg viewBox="0 0 24 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 1h14v2h2v3h1v4h1v6h-5v-2h-2v-2H8v2H6v2H1v-6h1V6h1V3h2zM6 4v2H4v2h2v2h2V8h2V6H8V4zm9 3v2h2V7zm3-3v2h2V4z"/></svg><span>Геймпад</span></button><span>ВЕРСИЯ 1.1</span></footer>
 </section>
 <section class="view" id="board" hidden>
   <canvas id="field" aria-label="Серверная, вид сверху"></canvas>
@@ -1103,7 +1139,10 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
  </div>
  <div id="cText" role="status"></div>
  <div id="cGearBar">
-  <button id="cSwitch" title="Оружие · Tab"><b id="cWeapon"></b><strong id="cAmmo"></strong></button>
+  <button id="cSwitch" title="Выбрать оружие · Tab / средняя кнопка мыши" aria-haspopup="dialog" aria-controls="cRing" aria-expanded="false">
+   <canvas id="cSymbol" width="228" height="114" aria-hidden="true"></canvas>
+   <span><b id="cWeapon"></b><strong id="cAmmo"></strong></span>
+  </button>
   <button id="cReload" title="Перезарядить · R">↻</button>
   <button id="cFrag" title="Осколочная граната · G"></button><button id="cSmoke" title="Дым · F"></button><button id="cShell" title="Подствольник · Q"></button>
  </div>
@@ -1111,8 +1150,30 @@ body .padFocus{outline:3px solid #ffdc61!important;outline-offset:2px!important;
   <div id="cMove" class="cStick"><i></i></div><div id="cFire" class="cStick"><i></i></div>
   <button id="cHelp" class="square" aria-label="Оказать помощь или открыть дверь">✚</button>
  </div>
- <div id="cRing" hidden></div>
+ <div id="cRing" role="dialog" aria-label="Выбор оружия" aria-modal="true" hidden>
+  <b id="cWheelTime">ВРЕМЯ  ×0,5</b>
+  <canvas id="cWheel" width="1240" height="1240" tabindex="-1" role="img"></canvas>
+  <span id="cWheelHint"></span>
+ </div>
 </section>
+<section class="view" id="arena" hidden aria-label="Арена">
+ <header id="aHud">
+  <div id="aNum"><strong id="aWave"></strong><small id="aCount"></small></div>
+  <div><b id="aHP"></b><div id="aTrack"><div></div></div></div>
+  <button id="aSwap" title="Сменить оружие · Q"><b id="aGun"></b><small id="aAmmo"></small></button>
+  <button id="aReload" title="Перезарядить · R" aria-label="Перезарядить">↻</button>
+  <button id="aG" title="Граната · G" hidden></button>
+  <button id="aPause" title="Пауза · Esc" aria-label="Пауза">Ⅱ</button>
+ </header>
+ <div id="aWorld">
+  <canvas id="aMap"></canvas>
+  <div id="aBanner"></div>
+  <div id="aInfo"></div>
+  <div id="aMove" class="aStick"><i></i></div><div id="aAim" class="aStick"><i></i></div>
+  <button id="aAlt" hidden>Залп</button>
+ </div>
+</section>
+
 <div id="cover" hidden>
   <section id="panel" role="dialog" aria-modal="true" aria-labelledby="modalHeading"><button id="close" class="square" data-i="close" aria-label="Закрыть"></button><h2 id="modalHeading"></h2><div id="inside"></div></section>
 </div>
@@ -1126,6 +1187,7 @@ const storage={};
 function load(k,def){try{return JSON.parse(localStorage.getItem('vr-cat1-'+k))??storage[k]??def}catch{return storage[k]??def}}
 function save(k,v){storage[k]=v;try{localStorage.setItem('vr-cat1-'+k,JSON.stringify(v));return true}catch{return false}}
 const paths={
+aim:'M8 0h4v3h3v2h2v3h3v4h-3v3h-2v2h-3v3H8v-3H5v-2H3v-3H0V8h3V5h2V3h3zm0 5H5v3h2v4H5v3h3v-2h4v2h3v-3h-2V8h2V5h-3v2H8zm1 4h2v2H9z',
 mix:'M1 4h3V2h5v2h10v2H9v2H4V6H1zm0 10h10v-2h5v2h3v2h-3v2h-5v-2H1zM6 4v2h1V4zm7 10v2h1v-2z',
 siren:'M2 16h16v3H2zM4 15V8h2V6h8v2h2v7h-3V9h-3v6zM9 0h2v4H9zM0 5h2v2h2v2H2V7H0zm18 0h2v2h-2v2h-2V7h2z',
 agent:'M0 5h20v3h-1v5h-2v2h-5v-2h-1V9H9v4H8v2H3v-2H1V8H0zM3 7v2h4V7zm10 0v2h4V7z',
@@ -1241,20 +1303,21 @@ async function full(){
   else throw Error('unavailable');
   updateFull()
  }catch{
-  if(dialog!==from||screen!==before||from&&from!=='pause'&&from!=='hold4')return;
+  if(dialog!==from||screen!==before||from&&from!=='pause'&&from!=='hold4'&&from!=='aPauseDialog')return;
   const msg=leaving?'Выйди из полноэкранного режима через меню браузера.':
    navigator.standalone?'Игра уже открыта без панелей Safari. Поверни телефон горизонтально.':
    /iPhone|iPod/.test(navigator.userAgent)?'Открой ссылку на игру в Safari. В iOS 26 или новее выбери «Поделиться» → «На экран Домой» и включи «Открывать как веб-приложение». Прогресс из Safari может не перенестись.':
    coarse?'Браузер не развернул игру. Открой её в отдельной вкладке браузера и нажми «На весь экран» ещё раз.':
    'Браузер не развернул игру. Открой её в отдельной вкладке или включи полноэкранный режим через меню браузера.';
-  modal('display','На весь экран','<p>'+msg+'</p>'+button('displayBack',from?'Назад к паузе':'Понятно',true),false,from==='hold4'?chapter4.pause:from?pause:null);
+  modal('display','На весь экран','<p>'+msg+'</p>'+button('displayBack',from?'Назад к паузе':'Понятно',true),false,from==='hold4'?chapter4.pause:from==='aPauseDialog'?arenaMode.pause:from?pause:null);
   $('displayBack').onclick=close
  }
 }
 all('.full').forEach(e=>e.onclick=full);updateFull();
-function view(v){screen=v;for(let s of ['home','board','editor','signal'])$(s).hidden=s!==v;document.activeElement?.blur()}
+function view(v){screen=v;for(let s of ['home','board','editor','signal','arena'])$(s).hidden=s!==v;document.activeElement?.blur()}
 function hide(){dialog='';$('cover').hidden=true;all('.view').forEach(e=>e.inert=false);$('inside').innerHTML='';if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null}
 function close(event){
+ if(dialog==='aSlide'||dialog==='aResult')return;
  // Only the current pickup's own confirmation can consume it.
  if(dialog==='gear'&&event?.currentTarget!==$('equip'))return;
  const cb=closeAction;closeAction=null;hide();if(cb)cb()
@@ -1272,6 +1335,7 @@ function help(back){
  if(!game){
   modal('help','Как играть',
    '<p><b>Кампания.</b> Начни с «Зачистки» в подвалах. За победу откроются «Личные дела», после них — «План Б». При поражении можно переиграть этаж.</p>'+
+   '<p><b>Арена.</b> Отбей 80 волн на складе. Меняй оружие клавишей Q. Каждые десять волн Рыжий находит что-нибудь интересное.</p>'+
    '<p><b>Смена и бесконечный режим.</b> Выбери подвал, офис или башню Б. На каждой карте шесть устройств. Чем дольше они работают, тем больше очков. Смена длится десять минут.</p>'+
    (coarse?'<p>Левый стик отвечает за движение, правый за атаку. Удерживай кнопку с ключом для ремонта. Чтобы сменить оружие, нажми на его силуэт.</p>':
     '<p><kbd>WASD</kbd> движение · <kbd>Shift</kbd> бег · <kbd>ЛКМ</kbd> атака · <kbd>E</kbd> удерживать для ремонта · <kbd>Esc</kbd> пауза. Нажми <kbd>Tab</kbd> или колёсико мыши, чтобы выбрать оружие в замедленном времени.</p>')+
@@ -2217,7 +2281,7 @@ const fan=['А трансляция будет?','У меня одного чё�
 const labels={U:['Замени аккумулятор ИБП','Заменить аккумулятор'],D:['Тайник','Разбить стену'],P:['Верни свет','Запустить питание'],N:['Восстанови интернет','Починить роутер'],C:['Подготовь эфир','Запустить кодер'],R:['Почини сервер','Починить сервер'],V:['Перекрой воду','Закрыть вентиль'],L:['Устрани течь','Заменить трубу'],X:['Остынь у архива','Разнести архив']};
 let game=null,frameTime=0,keys=new Set(),stick={x:0,y:0},aimPoint=null,joyAim=null,attackHeld=false,meleeTap=0,useHeld=false;
 const field=$('field'),pen=field.getContext('2d',{alpha:false}),dark=document.createElement('canvas'),shade=dark.getContext('2d');
-const modeName={raid:'Зачистка',office:'Личные дела',tower:'План Б',signal:'Эвакуация?',shift:'Смена',endless:'Бесконечный',custom:'Свои карты'};
+const modeName={raid:'Зачистка',office:'Личные дела',tower:'План Б',signal:'Эвакуация?',shift:'Смена',endless:'Бесконечный',arena:'Арена',custom:'Свои карты'};
 let cam={x:0,y:0,w:0,h:0,ratio:1,zoom:1};
 function calcScore(s){if(s.duty)return s.uptime*3;return Math.floor(s.time)+s.kills*25+s.repairs*100+(s.won?500:0)}
 function showSay(title,sub='',dur=3.2){
@@ -7026,6 +7090,7 @@ function hud(){
 function animate(now){
  if(typeof pollPad==='function'&&!document.hidden&&(!document.hasFocus||document.hasFocus()))
   pollPad(clamp((now-frameTime)/1000,0,.08));
+ if(screen==='arena')arenaMode.frame(clamp((now-frameTime)/1000,0,.12));
  if(screen==='signal')chapter4.frame(clamp((now-frameTime)/1000,0,.12));
  const s=game;
  if(s&&screen==='board'&&!s.paused&&!s.over){
@@ -7192,7 +7257,7 @@ function records(mode=raidScoreKey(raidChoice),back=null){
  $('done').onclick=close;
  const show=async key=>{
    const my=++query;
-   const group=key.startsWith('raid')?'raid':key.startsWith('office')?'office':key.startsWith('tower')?'tower':key.startsWith('signal')?'signal':'';
+   const group=key.startsWith('raid')?'raid':key.startsWith('office')?'office':key.startsWith('tower')?'tower':key.startsWith('signal')?'signal':key.startsWith('arena')?'arena':'';
    if(group){chapter=group;difficulty=Number(key.slice(group.length))}
    $('rankDiff').hidden=!group;
    raidNames.forEach((v,i)=>$('ranking'+i).classList.toggle('active',i===difficulty));
@@ -7207,7 +7272,7 @@ function records(mode=raidScoreKey(raidChoice),back=null){
    box.innerHTML='<table><thead><tr><th>№</th><th>Игрок</th><th>Время</th><th>Очки</th></tr></thead><tbody></tbody></table>';
    rows.forEach((v,i)=>{const tr=document.createElement('tr');for(let c of [i+1,v.name,clock(v.seconds),v.points]){let td=document.createElement('td');td.textContent=c;td.title=String(c);tr.append(td)}box.querySelector('tbody').append(tr)})
  };
- for(let key of Object.keys(modeName))$('tab-'+key).onclick=()=>show(key==='raid'||key==='office'||key==='tower'||key==='signal'?key+(difficulty||''):key);
+ for(let key of Object.keys(modeName))$('tab-'+key).onclick=()=>show(key==='raid'||key==='office'||key==='tower'||key==='signal'||key==='arena'?key+(difficulty||''):key);
  raidNames.forEach((v,i)=>$('ranking'+i).onclick=()=>show(chapter+(i||'')));
  show(mode)
 }
@@ -7351,8 +7416,8 @@ function wheelIcon(g,id,x,y,w){
  g.restore()
 }
 
-function wheelDraw(s,rows){
- const ui=wheelUI,c=ui.canvas,g=c.getContext('2d'),n=rows.length,step=TAU/n;
+function wheelDraw(s,rows,ui=wheelUI){
+ const c=ui.canvas,g=c.getContext('2d'),n=rows.length,step=TAU/n;
  const current=rows.find(r=>r.id===ui.selected)||rows[0];
  const amber='#ffca52',blue='#68e8ed',red='#ff9278',muted='#90aec9';
  g.setTransform(2,0,0,2,620,620);g.clearRect(-310,-310,620,620);
@@ -7517,10 +7582,10 @@ function wheelCycle(s,dir){
   return
  }
 }
-function wheelAt(e,extend=false){
- const ui=wheelUI,b=ui.canvas.getBoundingClientRect();
+function wheelAt(e,extend=false,canvas=wheelUI.canvas,ids=wheelSlots(wheelUI.session)){
+ const b=canvas.getBoundingClientRect();
  const x=((e.clientX-b.left)/b.width-.5)*620,y=((e.clientY-b.top)/b.height-.5)*620;
- const r=Math.hypot(x,y),ids=wheelSlots(ui.session);
+ const r=Math.hypot(x,y);
  if(r<137||(!extend&&r>308))return -1;
  return ids[(Math.round((Math.atan2(y,x)+Math.PI/2)/TAU*ids.length)+ids.length)%ids.length]
 }
@@ -9215,10 +9280,13 @@ const towerFind={
  7:[14,'Костюм джаггернаута','Защита 88%. Скорость ниже на 30%. «И как он в этом ездил на работу?»'],
  belt:[15,'Двойной короб','300 патронов. «С такими запасами можно и дверь подержать».']
 };
+function towerPicture(n,title){
+ return '<div class="kitArt opsKit" role="img" aria-label="Кот · '+title+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/3+'%"></div>'
+}
 function towerPrize(s,id,after){
  const [n,title,info]=towerFind[id];
  raidFreeze();
- const art='<div class="kitArt opsKit" role="img" aria-label="Кот · '+title+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/3+'%"></div>';
+ const art=towerPicture(n,title);
  const desc=coarse?info.replace('кнопкой F','кнопкой «Дым»').replace('Бросок на G','Нажми «Граната»').replace('правую кнопку мыши или Q','«ГП»'):info;
  modal('gear','Снаряжение','<div class="gearBody">'+art+'<div><small>ЭТАЖ '+s.depth+' · БАШНЯ '+(s.stage?'Б':'А')+'</small><h3>'+title+'</h3><p>'+desc+'</p>'+button('equip','Продолжить',true)+'</div></div>',true,()=>{resume();after?.()});
  $('equip').onclick=close;$('equip').focus({preventScroll:true});fx(396,1140,240,.15,'triangle')
@@ -10368,6 +10436,7 @@ function padDrop(){
  padStatus('lost');
  const flight=towerFlight.pad;
  if(!active)return;
+ if(screen==='arena'&&!dialog){arenaMode.pause();return}
  if(screen==='signal'&&!dialog){chapter4.pause();return}
  if(flight){if(!flight.paused())flight.pause()}
  else if(!dialog&&playing())pause()
@@ -10508,8 +10577,9 @@ function pollPad(dt){
  if(!t.active&&!now&&!left&&!right)return;
  if(now||left||right)t.active=true;
  const press=i=>!!(edge&(1<<i)),down=i=>!!(now&(1<<i)),flight=towerFlight.pad;
+ if(screen==='arena'&&!dialog){padFocus(null);padRelease();arenaMode.pad(press,down,left,right);return}
  if(screen==='signal'&&!dialog){padFocus(null);padRelease();chapter4.pad(press,down,left,right);return}
- if(press(9)&&dialog==='hold4'){close();t.block|=raw;t.center=true;return}
+ if(press(9)&&(dialog==='hold4'||dialog==='aPauseDialog')){close();t.block|=raw;t.center=true;return}
  if(press(9)){
   if(screen==='home'&&!dialog&&$('modes').hidden)$('openGame').click();
   else if(flight)flight.start();
@@ -10546,7 +10616,7 @@ window.addEventListener('blur',padStandby);
 window.addEventListener('pointerdown',padStandby,true);
 window.addEventListener('keydown',padStandby,true);
 
-;window.c4Pictures=["./assets/evac00-4d4046797b.webp", "./assets/evac01-04a8bbbd51.webp", "./assets/evac02-2d6a4eca2f.webp", "./assets/evac03-a70c19bd31.webp", "./assets/evac04-8611d2ddfe.webp", "./assets/evac05-48a5212b4a.webp", "./assets/evac06-f12cc8c3ee.webp", "./assets/evac07-7a2ec0ebca.webp", "./assets/evac08-83e1ef6301.webp", "./assets/evac09-8e6ec02bce.webp", "./assets/evac10-b5e9e165b5.webp"];window.c4Corrections={"31": "./assets/evac31-a8d5fbb915.webp", "42": "./assets/evac42-4b10b53613.webp", "59": "./assets/evac59-016f28780d.webp"};
+;window.c4Pictures=["./assets/evac00-4d4046797b.webp","./assets/evac01-04a8bbbd51.webp","./assets/evac02-2d6a4eca2f.webp",null,"./assets/evac04-8611d2ddfe.webp",null,null,"./assets/evac07-7a2ec0ebca.webp",null,"./assets/evac09-8e6ec02bce.webp","./assets/evac10-b5e9e165b5.webp"];window.c4Corrections={"1":"./assets/vr11-0b744e0dc2.webp","3":"./assets/vr11-87cf84f964.webp","12":"./assets/vr11-2dfa612415.webp","13":"./assets/vr11-06c0d243ed.webp","14":"./assets/vr11-90a1808482.webp","15":"./assets/vr11-697947946f.webp","18":"./assets/vr11-6d0e4f7b9c.webp","19":"./assets/vr11-4c5f912783.webp","20":"./assets/vr11-549242c167.webp","21":"./assets/vr11-1738940997.webp","22":"./assets/vr11-c38a368778.webp","23":"./assets/vr11-1a8245845d.webp","24":"./assets/vr11-d3d5983659.webp","25":"./assets/vr11-3188dccc05.webp","26":"./assets/vr11-a46d7e02a5.webp","28":"./assets/vr11-70405f3222.webp","29":"./assets/vr11-5f0435bbbc.webp","30":"./assets/vr11-4b7a0104b5.webp","31":"./assets/vr11-48b215aeab.webp","32":"./assets/vr11-b60fcaeb0c.webp","33":"./assets/vr11-bc080b4a99.webp","34":"./assets/vr11-4c422618a5.webp","35":"./assets/vr11-90d5bafda8.webp","36":"./assets/vr11-f7a3b718e7.webp","37":"./assets/vr11-bc01fce24a.webp","38":"./assets/vr11-e6c65a231b.webp","39":"./assets/vr11-0e90c7528e.webp","40":"./assets/vr11-5115bc02d7.webp","41":"./assets/vr11-a5846f346d.webp","42":"./assets/vr11-a04d5ea4a4.webp","43":"./assets/vr11-969c9a0873.webp","45":"./assets/vr11-7d20ed27ad.webp","47":"./assets/vr11-37ddb20832.webp","48":"./assets/vr11-8767c9be03.webp","49":"./assets/vr11-89071aeb68.webp","50":"./assets/vr11-91d024ebf1.webp","51":"./assets/vr11-cc84832050.webp","52":"./assets/vr11-a7c8a6ad26.webp","53":"./assets/vr11-38987491fb.webp","59":"./assets/evac59-016f28780d.webp","64":"./assets/vr11-a0118e3d45.webp"};
 // Chapter IV • hand-drawn pixel sprites. Local heading is east, screen Y is south.
 ;(()=>{
 'use strict';
@@ -11135,11 +11205,13 @@ function stairs(w,h,t,moving){
  const count=M(3,F((h-8)/(moving?13:10))),step=(h-8)/count;
  for(let i=0;i<count;i++){
   const y=R(4+step*i),H=R(4+step*(i+1))-y,x=rail+3,W=w-2*x;
-  b(moving?'#334559':'#526679',x,y,W,H-2);b('#81929d',x,y,W,2);b('#0c162342',x,y+H-4,W,2);
   if(moving){
-   for(let j=x+3;j<x+W-3;j+=5)b('#1e2e41',j,y+2,2,H-4);
-   b('#dca553',x,y,3,H-2);b('#dca553',w-x-3,y,3,H-2);
-   if(i%5===0)b(gold,x,y,W,1)
+   // Stationary grooves. Draw tread edges only in the animated belt layer.
+   b('#334559',x,y,W,H);
+   for(let j=x+3;j<x+W-3;j+=5)b('#1e2e41',j,y,2,H);
+   b('#dca553',x,y,3,H);b('#dca553',w-x-3,y,3,H)
+  }else{
+   b('#526679',x,y,W,H-2);b('#81929d',x,y,W,2);b('#0c162342',x,y+H-4,W,2)
   }
  }
  for(const x of [0,w-rail]){
@@ -11150,11 +11222,12 @@ function stairs(w,h,t,moving){
   }
  }
  for(const y of [3,h-6])hazard(rail+2,y,w-rail*2-4,3);
+ if(moving)return;
  const center=F(w/2),mid=F(h/2);
  for(const y of [mid-7,mid+3]){
   for(let j=0;j<=6;j++){
-   const pos=moving?y+6-j:y+j;
-   const col=moving?'#62ded1':'#cee4dd';
+   const pos=y+j;
+   const col='#cee4dd';
    b('#142738',center-2-j*2,pos+1,5,3);b('#142738',center-2+j*2,pos+1,5,3);
    b(col,center-2-j*2,pos,5,2);b(col,center-2+j*2,pos,5,2)
   }
@@ -11516,10 +11589,10 @@ function metro(c,i,j){
    box(c,'#895b34',u+a,v+b,3,4);box(c,'#ffcd69',u+a,v+b,3,2)
   }
  };
- if(j===5&&i>=3&&i<59||j===30&&i>12&&i<59||j===69&&i>12&&i<96)tactile(x,y+18,48,12);
- if(i===59&&j>5&&j<30||i===12&&j>30&&j<=35||i===12&&j>=63&&j<69||i===96&&j>69&&j<=74)tactile(x+18,y,12,48);
- if(i===59&&(j===5||j===30)||i===12&&(j===30||j===69)||i===96&&j===69){
-  const right=i===12,down=j===5||i===12&&j===30||i===96;
+ if(j===5&&i>=3&&i<59||j===30&&i>7&&i<59||j===69&&i>7&&i<96)tactile(x,y+18,48,12);
+ if(i===59&&j>5&&j<30||i===7&&j>30&&j<=35||i===7&&j>=63&&j<69||i===96&&j>69&&j<=74)tactile(x+18,y,12,48);
+ if(i===59&&(j===5||j===30)||i===7&&(j===30||j===69)||i===96&&j===69){
+  const right=i===7,down=j===5||i===7&&j===30||i===96;
   tactile(x+(right?18:0),y+18,30,12);tactile(x+18,y+(down?18:0),12,30)
  }
  // Direction chevrons, separated from the tactile guide.
@@ -11596,18 +11669,19 @@ function belt(c,o,t,b,time){
  const minY=max(t,y+6),maxY=min(b,y+h-6),step=13;
  // Only the visible part of each belt moves. The treads and moving
  // handrails share the same world velocity as the passengers.
- const shift=floor(time*75)%step;
+ const motion=floor(time*o.vy),down=o.vy>0;
+ const shift=(motion%step+step)%step;
  for(let v=y+shift+step*floor((minY-y)/step);v<maxY;v+=step){
   if(v<y+5||v>=y+h-10)continue;
   box(c,'#172e41',x+15,v,w-30,2);box(c,'#8bb0bb',x+15,v+2,w-30,2);
   box(c,'#304658b8',x+15,v+4,w-30,3);
   for(const u of [x+15,x+w-23])box(c,'#ebba5d',u,v+2,8,2)
  }
- const position=floor(time*75)%(3*T);
+ const position=(motion%(3*T)+3*T)%(3*T);
  for(let v=y+position;v<y+h-18;v+=3*T){
   if(v<=t-22||v>=b)continue;
-  arrow(c,x+w/2,v+10,'#9affed',PI*.5,.54);
-  for(const u of [x+4,x+w-8])box(c,'#69efcf',u,v,4,14)
+  arrow(c,x+w/2,v+10,down?'#9affed':'#ffb979',down?PI*.5:-PI*.5,.76);
+  for(const u of [x+4,x+w-8])box(c,down?'#69efcf':'#ff9b61',u,v,4,14)
  }
 }
 function carriage(c,i,j){
@@ -11824,12 +11898,12 @@ function init(g){
   friends:[-1,1].map((side,i)=>({side,next:.28+i*.27,burst:0,target:null,x:i?634:6,y:i?277:255,flash:0,
    salt:i?4153:731,shots:0,hits:0,damage:0,kills:0})),serial:0,salt:731,x:320,y:171,shot:0,
   target:null,flash:0,kick:0,shake:0,confirm:0,finish:false,back:null,hints:0,
-  stats:{hit:0,ammo:0,stopped:0,dismounted:0,groups:0,jams:0}});
+  stats:{hit:0,ammo:0,stopped:0,dismounted:0,groups:0,jams:0,helicopters:0,down:0}});
  g.say('Держись две минуты! Двое котов прикрывают тебя с флангов.')
 }
 function rand(d){d.salt=(Math.imul(d.salt,1664525)+1013904223)>>>0;return d.salt/4294967296}
 function spawn(d,type,x,y,ex,ey,dur,wait=0,win=-1){
- const jeep=type==='jeep',hp=jeep?30+floor(rand(d)*7):type==='window'&&d.diff===0?2:3;
+ const jeep=type==='jeep'||type==='heli',hp=jeep?30+floor(rand(d)*7):type==='window'&&d.diff===0?2:3;
  const a={id:++d.serial,type,x,y,x0:x,y0:y,ex,ey,hp,maxHp:hp,dur,win,age:-wait,flash:0,hit:0,burst:0,phase:6.28*rand(d),delay:0,aim:0};
  a.cool=.6-.38*d.diff+(jeep?4.35:win>=0?1.86:3.5)+rand(d)*(jeep?.7:1.6);d.units.push(a);move(a,0);return a
 }
@@ -11839,13 +11913,24 @@ function move(a,dt){
  const leg=sin(a.age*13+a.phase);
  a.x=mix(a.x0,a.ex,p)+(a.win<0?sin(PI*p)*sin(a.age*2+a.phase)*4:0);
  a.y=mix(a.y0,a.ey,p);
- if(a.type==='jeep'){a.s=.44+clamp((a.y-153)/91)*.7;a.y+=sin(a.age*26)*.8*(1-p);a.rx=39*a.s;a.ry=27*a.s}
+ if(a.type==='heli'){
+  const sweep=a.age*.69+a.phase;
+  a.x+=p*34*sin(sweep);a.y+=p*(9*cos(sweep)+2*sin(a.age*4));
+  a.s=.38+.66*p;a.rx=33*a.s;a.ry=21*a.s;a.bank=.086*cos(sweep)
+ }
+ else if(a.type==='jeep'){a.s=.44+clamp((a.y-153)/91)*.7;a.y+=sin(a.age*26)*.8*(1-p);a.rx=39*a.s;a.ry=27*a.s}
  else if(a.win>=0){a.s=.76;a.rx=13;a.ry=13;a.y+=clamp(1-a.age*2.8)*11}
  else {a.s=.49+clamp((a.y-151)/86)*.66;a.rx=11*a.s+3;a.ry=17*a.s+2;a.y+=leg*1.4*(1-p)}
  a.leg=leg*(1-p)
 }
 function waves(d){
  const t=d.t;
+ const i=d.stats.helicopters;
+ if(i<2&&t>=[24,78][i]){
+  const side=i?1:-1;
+  spawn(d,'heli',320+side*22,117,320+side*61,94,3.8);
+  d.stats.helicopters++;d.nextJ+=4
+ }
  if(t>=d.nextJ&&t<116){
   const side=(d.j++%2)?1:-1;
   spawn(d,'jeep',320+side*14,159,320+side*(58+rand(d)*23),215+rand(d)*13,6.3);
@@ -11880,11 +11965,14 @@ function impact(g,a,n,player){
  const d=g.data;
  if(a.hp<=0)return;
  a.hit=.092;a.hp-=n;
- if(player){d.confirm=.105;d.stats.hit++;if(a.type!=='jeep'&&a.hp>0)g.fx('hit')}
+ if(player){d.confirm=.105;d.stats.hit++;if(a.type!=='jeep'&&a.type!=='heli'&&a.hp>0)g.fx('hit')}
  sparks(d,a.x+(rand(d)-.5)*a.rx,a.y,player?5:2);
  if(a.hp>0)return;
  g.kills++;
- if(a.type==='jeep'){
+ if(a.type==='heli'){
+  d.stats.down++;g.fx('glass');sparks(d,a.x,a.y,22,1.3);
+  d.wrecks.push({...a,age:0,drift:a.x<320?1:-1,flash:0,hit:0})
+ }else if(a.type==='jeep'){
   d.stats.stopped++;
   g.fx('boom');d.shake=max(d.shake,4.8);sparks(d,a.x,a.y,28,1.7);
   d.wrecks.push({...a,age:0});
@@ -11909,7 +11997,7 @@ function priority(d,ally=null){
   // Cats cover separate approaches and interrupt imminent infantry volleys.
   let s=danger(a);
   if(ally){
-   s+=(a.type==='jeep'?2.4:0)+hypot(a.x-ally.x,a.y-ally.y)/580;
+   s+=(a.type==='jeep'||a.type==='heli'?2.4:0)+hypot(a.x-ally.x,a.y-ally.y)/580;
    if(a===d.target)s+=.46;
    if(a===partner?.target)s+=.83;
    if(a===ally.target)s-=.58
@@ -11933,7 +12021,7 @@ function friendFire(g,f,dt){
  f.flash=.11;f.shots++;g.fx('ally',f.side);
  if(hit){
   // A rifle burst helps suppress infantry, armour still needs the heavy gun.
-  const n=a.type==='jeep'?.5:.75;
+  const n=a.type==='jeep'||a.type==='heli'?.5:.75;
   f.damage+=min(a.hp,n);f.hits++;impact(g,a,n,false);
   if(a.hp<=0){f.kills++;f.target=null}
  }
@@ -11945,11 +12033,11 @@ function enemyFire(g,a,dt){
  if(a.age<0||a.hp<=0)return;
  a.cool-=dt;a.flash=max(0,a.flash-dt);a.hit=max(0,a.hit-dt);
  if(a.cool>0)return;
- const jeep=a.type==='jeep';
- if(!a.burst)a.burst=jeep?4:1;
+ const jeep=a.type==='jeep',air=a.type==='heli';
+ if(!a.burst)a.burst=air?3:jeep?4:1;
  a.flash=.117;
- trace(d,a.x,a.y-(jeep?19:0)*a.s,320+(rand(d)-.5)*228,286+rand(d)*71,3);
- g.hit(jeep?(d.diff===0?1:2):[2,3,4,4][d.diff]);
+ trace(d,a.x,a.y+(air?21:jeep?-19:0)*a.s,320+(rand(d)-.5)*228,286+rand(d)*71,3);
+ g.hit(air?1:jeep?(d.diff===0?1:2):[2,3,4,4][d.diff]);
  d.shake=max(d.shake,1.3);
  a.cool=--a.burst?.125:(jeep?2.2:3.65)+rand(d)*1.4
 }
@@ -12016,9 +12104,19 @@ function tick(g,dt){
  d.flash=max(0,d.flash-dt);d.kick*=exp(-23*dt);d.confirm=max(0,d.confirm-dt);d.shake*=exp(-9*dt);
  for(const b of d.embers){b.life-=dt;b.vy+=dt*b.gravity;b.x+=b.vx*dt;b.y+=b.vy*dt}
  for(const b of d.lines)b.life-=dt;
- for(const b of d.wrecks)b.age+=dt;
+ for(const b of d.wrecks){
+  b.age+=dt;
+  if(b.type!=='heli'||b.crashed)continue;
+  b.x+=b.drift*dt*31;b.y+=dt*(12+b.age*116);b.bank+=b.drift*dt*.69;
+  if(b.y>=195){
+   b.crashed=true;b.y=195;b.bank=b.drift*.37;
+   g.fx('boom');d.shake=max(d.shake,5);sparks(d,b.x,b.y,42,1.85)
+  }
+ }
  d.embers=d.embers.filter(b=>b.life>0);d.lines=d.lines.filter(b=>b.life>0);d.wrecks=d.wrecks.filter(b=>b.age<6.5);
+ const before=d.stats.helicopters;
  waves(d);
+ if(d.stats.helicopters!==before){g.say('Вертолёт над улицей!');g.fx('rotor',before?1:-1)}
  for(const a of d.units)move(a,dt);
  gun(g,dt);
  for(const f of d.friends)friendFire(g,f,dt);
@@ -12302,6 +12400,50 @@ function jeep(a,t,broken=false){
  }
  c.restore()
 }
+// Фронтальный ракурс. При крене хвост и стойки несущего винта остаются на одной оси.
+function gunship(a,t){
+ const down=a.hp<=0,rotor=a.crashed?1.95:t*24;
+ c.save();c.translate(round(a.x),round(a.y));c.rotate(a.bank);c.scale(a.s,a.s);
+ if(a.ex<320)c.scale(-1,1);
+ const steel=down?'#443846':'#51657a',rim=down?'#895f52':'#a0b7bc';
+ poly(black,-5,-11,35,-23,41,-35,46,-34,43,-17,9,1);
+ poly(steel,0,-10,37,-22,43,-32,41,-19,7,-4);line(rim,2,9,-14,36,-22);
+ line(black,3,41,-25,54,-25);
+ line('#a0a9b5b0',2,45,-25+10*sin(rotor*2),45,-25-10*sin(rotor*2));
+ box(black,-4,-27,8,14);box(rim,-2,-27,2,10);box(steel,-6,-25,12,3);
+ dot('#14243855',0,-28,70,4);dot('#1a2339a0',0,-28,62,2);
+ for(const k of [-1,1]){
+  const x=k*69*cos(rotor);
+  line(black,2,0,-28,x,-28+k*4*sin(rotor));
+  line('#ffe88c',2,x*.88,-28+k*4*sin(rotor),x,-28+k*4*sin(rotor));
+  poly(black,8*k,-6,39*k,-2,42*k,3,7*k,6);
+  poly(steel,11*k,-5,37*k,-1,38*k,1,13*k,1);
+  line(rim,1,16*k,-4,36*k,-1);
+  dot(black,k*30,5,8,8);dot(steel,k*30,5,6,6);
+  for(const z of [-1,1])for(const w of [-1,1])dot(black,k*30+z*2.7,5+w*2.5,1.7);
+  line(black,3,12*k,11,17*k,21);box(black,17*k-3,17,6,8);box(steel,17*k-2,18,2,5);
+  if(!down){const light=k<0?'#62ffcb':'#ff343d';box(light,40*k-2,-1,4,3);glow(light+'b0',40*k,0,9)}
+ }
+ poly(black,-19,-10,-10,-20,10,-20,18,-12,21,5,12,16,0,20,-14,15,-21,5);
+ poly(steel,-17,-9,-10,-18,9,-18,16,-11,18,4,9,14,-4,16,-16,11,-19,3);
+ line(rim,2,-11,-17,10,-17);
+ for(const k of [-1,1]){
+  poly(black,k-2,-14,k*12-2,-13,k*16-2,0,k-2,3);
+  poly(down?'#271f30':'#247389',k*2-2,-12,k*11-2,-11,k*14-2,-1,k*2-2,1);
+  if(!down)poly('#79e5eb',k*2-2,-12,k*10-2,-11,k*3-2,-5);
+  box(black,12*k-3,6,6,3);box(down?steel:'#ff613c',12*k-2,6,4,2)
+ }
+ dot(black,-2,13,7);dot('#263948',-2,12,5);box(rim,-5,10,5,2);
+ box(black,-4,15,7,9);box(steel,-3,15,2,7);
+ if(a.flash>0){glow('#ff8224d0',0,23,35);star(0,23,14,7,pale,t*31)}
+ if(a.hit>0)dot('#fff4ab80',0,-2,18,17);
+ c.restore();
+ if(down||a.hp<a.maxHp*.42)smoke(a.x,a.y-7,down?79:37,t,a.id,down?20:9,down);
+ if(!down){
+  const x=a.x-21,y=a.y+29*a.s;
+  box(black,x,y,42,5);box(a.hp<a.maxHp*.4?'#ff6439':'#ffbd50',x+1,y+1,40*a.hp/a.maxHp,3)
+ }
+}
 function warn(a,t){
  if(a.cool>1.03&&!a.burst)return;
  const x=round(a.x),y=round(a.y-a.ry-7);
@@ -12509,11 +12651,12 @@ function draw(g,ctx,w,h){
  }
  c.save();c.translate(round(sin(t*127)*d.shake),round(cos(t*91)*d.shake));
  for(const a of d.wrecks){
-   c.save();c.globalAlpha=clamp(6.5-a.age);jeep(a,t,true);c.restore()
+   c.save();c.globalAlpha=clamp(6.5-a.age);if(a.type==='heli')gunship(a,t);else jeep(a,t,true);c.restore()
  }
  const units=d.units.filter(a=>a.age>=0).sort((a,b)=>a.y-b.y);
  for(const a of units){
-  if(a.type==='jeep')jeep(a,t);
+  if(a.type==='heli')gunship(a,t);
+  else if(a.type==='jeep')jeep(a,t);
   else if(a.win>=0){
     const [x,y]=windows[a.win];
     c.save();c.beginPath();c.rect(x-17,y-14,34,24);c.clip();
@@ -12547,7 +12690,7 @@ const noise=n=>mod(sin(n*72.241+7.051)*38401.448,1);
 function rand(d){d.seed=(Math.imul(d.seed,1664525)+1013904223)>>>0;return d.seed/4294967296}
 const bend=y=>sin(y*.0038)*17+sin(y*.00135)*15;
 const slope=y=>cos(y*.0038)*.0646+cos(y*.00135)*.02025;
-function pos(d,v){return {x:v.x+bend(v.y-d.scroll),y:v.y}}
+function pos(d,v){return {x:v.air?v.x:v.x+bend(v.y-d.scroll),y:v.y}}
 function place(o,x,y,a){return {x:o.x+x*cos(a)-y*sin(a),y:o.y+x*sin(a)+y*cos(a)}}
 function layout(w,h){
  const k=min(w/570,h/360),cy=h*.47+min(14,19/k)*k;
@@ -12562,9 +12705,10 @@ function init(g){
  const d=g.data;
  Object.assign(d,{seed:(Math.random()*4294967296)>>>0,t:0,scroll:0,player:{x:0,y:0,rot:0},gun:PI/2,
   cars:[],fx:[],trails:[],shots:[],breaks:[],skids:[],spawn:2.2,traffic:2.9,cd:0,flash:0,shock:0,engine:0,revision:0,layers:{},
-  aid:null,toast:null,
+  aid:null,toast:null,air:[],
   friends:[{side:-1,cd:.4,flash:0,a:PI,color:'#aeff57'},{side:1,cd:.83,flash:0,a:0,color:'#35eeff'}],
   lock:null,aim:null,finished:false,stats:{enemies:0,stops:0,flights:0,blasts:0,hits:0,shots:0,ally:0,jams:0,medkits:0,healed:0,
+    helicopters:0,down:0,rockets:0,rocketHits:0,
     gunners:[{side:-1,shots:0,damage:0,kills:0},{side:1,shots:0,damage:0,kills:0}]}});
  sight(d,layout(g.w,g.h));
  civilian(d,-2,-114,0);civilian(d,1,12,2);
@@ -12612,6 +12756,7 @@ function damage(g,v,amount,impact){
  fragment(d,impact.x,impact.y,3);
  if((v.hp-=amount)>0)return;
  g.kills++;v.dead=true;v.age=0;v.burst=0;v.flash=0;v.smoke=0;v.side=sign(v.x);
+ if(v.air){d.stats.down++;fragment(d,v.x,v.y,16,1);g.fx('glass');return}
  const r=rand(d);
  if(r<.31&&v.col!==0){
   v.outcome=1;v.vx=v.side*(192+rand(d)*75);v.vy=28;d.stats.flights++;g.fx('glass')
@@ -12652,7 +12797,8 @@ function line(d,o,to,color,speed=.075,ally=false){
  d.trails.push({x:o.x,y:o.y,x2:to.x,y2:to.y,color,left:speed,life:speed,ally})
 }
 function enemies(d,L){
- return d.cars.filter(v=>!v.dead&&!v.civil&&v.y>-L.top+16&&v.y<L.bottom-9);
+ return d.cars.filter(v=>!v.dead&&!v.civil&&v.y>-L.top+16&&v.y<L.bottom-9)
+  .concat(d.air.filter(v=>!v.dead&&abs(v.x)<L.width/2-13));
 }
 function target(d,list,p,side=0){
  let best=null,low=Infinity;
@@ -12661,7 +12807,7 @@ function target(d,list,p,side=0){
   // Передний стрелок прикрывает правый борт и капот, задний — левый борт и корму.
   // В соседних полосах сектора пересекаются, за противоположным бортом есть слепая зона.
   if(side&&dx*side<-7&&-dy*side<abs(dx)*.27)continue;
-  const metric=hypot(dx,dy)*.43+v.hp*.36+max(0,v.delay)*11-(v.burst?42:0);
+  const metric=hypot(dx,dy)*.43+v.hp*.36+max(0,v.delay)*11-(v.burst?42:0)-(v.air&&v.salvo<1?68:0);
   if(metric<low){low=metric;best=v}
  }
  return best
@@ -12724,7 +12870,7 @@ function turret(g,p,L,dt){
   if(v.dead)continue;
   const q=pos(d,v),x=q.x-p.x,y=q.y-p.y,depth=x*dx+y*dy;
   if(depth<=0||depth>=dist)continue;
-  const radius=17+abs(dx)*9+(v.heavy?2:0);
+  const radius=v.air?24:17+abs(dx)*9+(v.heavy?2:0);
   const off=abs(x*dy-y*dx);
   if(off<=radius){dist=depth;hit=v}
  }
@@ -12768,6 +12914,57 @@ function chase(g,v,dt,p,L){
   v.burst--;v.shot=.159;v.flash=.08
  }
 }
+// Упреждение учитывает изгиб дороги. После старта ракета уже не меняет точку удара.
+function volley(g,v){
+ const d=g.data,first=!v.salvos++,opening=first&&rand(d)<.1;
+ for(const side of [-1,1]){
+  const hit=first?opening:rand(d)<.4;
+  const o=place(v,9,side*27,v.gun),life=.78+side*.053;
+  const at=d.t+life,y=sin(at*.98)*6;
+  const x=sin(at*.89)*10+sin(at*1.8)*4+bend(y-d.scroll-life*(210+sin(d.t*.68)*15+min(20,d.t*.12)));
+  const to=place({x,y},rand(d)*12-6,side*(hit?6:62+rand(d)*26),v.gun);
+  d.shots.push({x:o.x,y:o.y,to,life,left:life,rocket:true});
+  d.stats.rockets++
+ }
+ v.launch=.16;g.fx('rocket',v.side)
+}
+function airSupport(g,dt,L,p){
+ const d=g.data,n=d.stats.helicopters;
+ if(n<3&&d.t>=[22,79,137][n]){
+  const side=n===1?-1:1,hp=128+n*9;
+  d.air.push({air:true,side,hp,maxhp:hp,x:side*(L.width/2+52),y:n===2?79:-74,age:0,
+   hot:0,flash:0,launch:0,delay:.47,burst:0,shot:0,salvo:1.28,salvos:0,smoke:0});
+  d.stats.helicopters++;d.spawn=max(d.spawn,3.8);
+  g.say(side===1?'Вертолёт справа!':'Вертолёт слева!');g.fx('rotor',side)
+ }
+ for(const v of d.air){
+  v.age+=dt;
+  if(v.dead){
+   v.gun+=dt*v.side*(2+v.age*5);v.x-=v.side*dt*39;v.y+=dt*(22+v.age*102);
+   if(v.age>=1.13){explosion(g,v,1.3);v.crashed=true}
+  }else{
+   const tx=v.side*(174+cos(v.age*1.41)*24);
+   v.x+=clamp((tx-v.x)*2.5,-185,185)*dt;
+   v.y+=(cos(v.age*.67)*90*(v.side===1?-1:1)-v.y)*dt*1.64;
+   v.gun=atan2(p.y-v.y,p.x-v.x);
+   v.hot=max(0,v.hot-dt);v.flash=max(0,v.flash-dt);v.launch=max(0,v.launch-dt);
+   if(abs(v.x)>L.width/2-33||v.y< -L.top+(g.hudHeight||42)/L.k+22)continue;
+   if((v.salvo-=dt)<=0){volley(g,v);v.salvo+=4}
+   if((v.delay-=dt)<=0){v.burst=3;v.shot=0;v.delay+=2.72}
+   if(v.burst&&(v.shot-=dt)<=0){
+    const o=place(v,31,0,v.gun),to={x:p.x+rand(d)*68-34,y:p.y+rand(d)*88-44};
+    const life=hypot(to.x-o.x,to.y-o.y)/450;
+    d.shots.push({x:o.x,y:o.y,to,life,left:life});
+    if(v.burst===3)g.fx('enemy');
+    v.burst--;v.shot+=.13;v.flash=.08
+   }
+  }
+  if((v.dead||v.hp<v.maxhp*.45)&&(v.smoke-=dt)<=0){
+   const o=place(v,-21,0,v.gun);fragment(d,o.x,o.y,v.dead?3:1,2);v.smoke=v.dead?.04:.09
+  }
+ }
+ d.air=d.air.filter(v=>!v.crashed)
+}
 function supply(g,dt,L,p){
  const d=g.data,j=d.stats.medkits;
  if(d.toast&&(d.toast.life-=dt)<=0)d.toast=null;
@@ -12803,6 +13000,7 @@ function tick(g,dt){
  }
  const p=pos(d,d.player);
  supply(g,dt,L,p);
+ airSupport(g,dt,L,p);
  for(const v of d.cars){
   if(v.dead)wreck(g,v,dt);
   else if(v.civil){
@@ -12815,9 +13013,15 @@ function tick(g,dt){
  turret(g,p,L,dt);d.jam=g.jam;
  for(const s of d.shots){
   s.left-=dt;
-  if(s.left<=0&&abs(s.to.x-p.x)<21&&abs(s.to.y-p.y)<33&&g.hp>0){
-   d.shock=max(.092,d.shock);fragment(d,s.to.x,s.to.y,6);
-   g.hit(s.heavy?2:1)
+  if(s.left<=0){
+   const hit=abs(s.to.x-p.x)<21&&abs(s.to.y-p.y)<33&&g.hp>0;
+   if(s.rocket){
+    explosion(g,s.to,hit?.78:.51);
+    if(hit){d.stats.rocketHits++;g.hit(5)}
+   }else if(hit){
+    d.shock=max(.092,d.shock);fragment(d,s.to.x,s.to.y,6);
+    g.hit(s.heavy?2:1)
+   }
   }
  }
  d.shots=d.shots.filter(s=>s.left>0);
@@ -13253,6 +13457,75 @@ function drawCar(d,v,player=false){
   }
  }
 }
+function drawGunship(d,v){
+ const t=d.t,s=v.dead?max(.5,1-v.age*.4):1;
+ c.save();c.translate(round(v.x),round(v.y));
+ c.save();c.translate(16*s,21*s);c.rotate(v.gun);c.scale(s,s);
+ polygon('#0715279e',-60,-4,-27,-6,-16,-16,11,-16,27,-9,30,7,10,17,-16,17,-26,6,-60,4);
+ rect(-8,-33,14,66,'#07152777');c.restore();
+ c.rotate(v.gun);c.scale(s,s);
+ const steel=v.dead?'#403645':'#53677e',rim=v.dead?'#826265':'#94adba';
+ // Хвостовая балка, стабилизатор и втулка рулевого винта.
+ polygon(dark,-60,-5,-16,-9,-16,9,-60,5);
+ polygon(steel,-58,-3,-18,-7,-18,7,-58,3);
+ stroke(-57,-2,-18,-6,2,rim);rect(-43,-3,3,7,gold);
+ plate(-56,-13,6,26,steel,rim);disc(-56,0,6,dark);
+ const tail=d.t*39;
+ stroke(-56-9*cos(tail),-9*sin(tail),-56+9*cos(tail),9*sin(tail),2,'#acbdc9');disc(-56,0,2,gold);
+ for(const side of [-1,1]){
+  c.save();c.scale(1,side);
+  polygon(dark,-13,8,7,10,5,33,-11,33);polygon(steel,-11,11,5,12,3,31,-9,31);
+  stroke(4,14,3,30,2,rim);rect(-9,21,13,3,'#ec643d');
+  plate(-12,23,22,10,'#3b4c65',rim);rect(6,23,4,10,dark);
+  rect(-7,24,2,8,'#ce5254');rect(-3,24,2,8,'#ce5254');
+  if(v.launch>0){c.save();c.translate(0,28);muzzle(10,v.launch,true);c.restore()}
+  if(!v.dead&&v.salvo<.8){
+   halo(9,28,12+sin(25*t)*5,'#ff401ead');rect(6,25,4,5,'#ffdb68')
+  }
+  c.restore()
+ }
+ polygon(dark,-30,-7,-20,-16,9,-16,27,-9,31,-3,31,3,27,9,9,16,-20,16,-30,7);
+ polygon(steel,-28,-6,-19,-14,9,-14,25,-7,29,0,25,7,9,14,-19,14,-28,6);
+ for(const side of [-1,1]){
+  c.save();c.scale(1,side);
+  plate(-29,7,28,9,steel,rim);rect(-30,7,6,10,dark);rect(-30,9,2,6,'#ff572b');
+  for(let x=-20;x<=-7;x+=4)rect(x,10,2,5,'#17243a');
+  polygon(dark,3,1,29,1,23,9,9,13,7,12);
+  polygon('#21637c',7,2,25,2,21,8,11,10);
+  polygon('#82f1fa',12,3,23,3,19,6,14,6);
+  if(!v.dead)rect(1,29,4,3,side===1?'#52f8e9':'#ff6035');
+  c.restore()
+ }
+ plate(24,-3,11,7,'#475676',rim);muzzle(34,v.flash,true);
+ if(v.hot>0&&!v.dead)disc(0,0,19,'#fffada77');
+ // Блики на винте не должны перекрывать идущие внизу автомобили.
+ c.translate(-3,0);disc(0,0,48,'#18243c1c');
+ c.rotate(t*21);
+ for(let i=0;i<4;i++){
+  c.rotate(PI/2);polygon('#162338ad',3,-2,49,-2,48,3,4,1);
+  stroke(7,-2,48,-2,1,'#93b7c9a0');rect(42,-2,4,4,'#ffd56eb9')
+ }
+ disc(0,0,7,dark);disc(0,0,5,rim);disc(0,0,3,metal);
+ c.restore();
+ if(!v.dead){
+  rect(v.x-19,v.y-44,38,6,dark);rect(v.x-17,v.y-42,34*v.hp/v.maxhp,2,'#ff6e41')
+ }
+}
+function rocket(s,t,x,y,dx,dy){
+ c.save();c.translate(x,y);c.rotate(atan2(dy,dx));
+ for(let j=1;j<=7;j++){
+  c.globalAlpha=.6-j*.08;disc(-8-j*4,sin(t*22+j)*j*.5,2+j*.64,'#dfdbe2')
+ }
+ c.globalAlpha=1;halo(-6,0,13,'#ff5513bc');
+ polygon('#ff4819',-6,-3,-19,0,-6,3);rect(-14,-1,8,3,white);
+ polygon(dark,-7,-4,-3,-3,6,-3,11,0,6,3,-3,3,-7,4);
+ rect(-6,-2,11,4,'#dedede');rect(-3,-2,3,4,'#ff593e');
+ polygon('#ff6e30',5,-2,10,0,5,2);c.restore();
+ c.save();c.translate(s.to.x,s.to.y);c.rotate(t*2);
+ c.strokeStyle='#ff6144';c.lineWidth=2;c.beginPath();c.arc(0,0,14-6*t,0,tau);c.stroke();
+ for(let j=0;j<4;j++){c.rotate(PI/2);stroke(8,0,16,0,1.7,'#fff192')}
+ c.restore()
+}
 function effects(d){
  for(const b of d.fx){
   const a=1-b.left/b.life,{x,y}=b;
@@ -13300,6 +13573,7 @@ function effects(d){
  for(const s of d.shots){
   const t=1-s.left/s.life,dx=s.to.x-s.x,dy=s.to.y-s.y;
   const x=s.x+t*dx,y=s.y+t*dy,z=15/max(12,hypot(dx,dy));
+  if(s.rocket){rocket(s,t,x,y,dx,dy);continue}
   stroke(x-dx*z,y-dy*z,x,y,4,'#fd493d95');stroke(x-dx*z,y-dy*z,x,y,2,'#ff6d41');rect(x-2,y-2,4,4,white)
  }
 }
@@ -13422,6 +13696,7 @@ function draw(g,context,w,h){
  for(const v of d.cars)if(v.dead)drawCar(d,v);
  for(const v of d.cars)if(!v.dead)drawCar(d,v);
  drawCar(d,d.player,true);
+ for(const v of d.air)drawGunship(d,v);
  effects(d);sand(d,L);pursuit(d,L);medicine(d);
  c.restore();if(!g.screenSight)reticle(d);c.restore();c=null;
  if(useBuffer){
@@ -13503,7 +13778,7 @@ function makeMap(g){
   d.spawnTimer=2
  }
  if(L===5){
-  // Two elbows in the ticket hall lead to twin descending belts. Closed
+  // Two elbows in the ticket hall lead to opposing escalators. Closed
   // service areas are solid rectangles, never disconnected walkable islands.
   d.start=square(3,5);d.exit=square(96,74);
   const block=(x,y,w,h)=>{obj('wall',x,y,w,h).service=true};
@@ -13522,7 +13797,7 @@ function makeMap(g){
    obj('barrier',x,25,1,3);obj('barrier',x,33,1,3)
   }
   obj('locker',1,26,3,1);obj('crate',7,28);
-  for(const x of [5,11])obj('escalator',x,36,4,27,null,false);
+  d.belts=[5,11].map((x,i)=>Object.assign(obj('escalator',x,36,4,27,null,false),{vy:i?-75:75}));
   for(let i=0;i<7;i++){
    const x=19+11*i;
    obj('column',x,66);obj('column',x+4,72);
@@ -13535,25 +13810,26 @@ function makeMap(g){
   mark(5,2,'ВХОД   01','#cfecdd');mark(21,3,'КАССЫ','#fed083');
   mark(49,3,'К ПОЕЗДАМ   ›','#8ffff1');mark(59,8,'↓   ПЕРЕХОД','#98fff9');
   mark(59,21,'↓   ЛИНИЯ  2','#ffe193');mark(57,27,'‹   ПУТЬ  2','#8afff1');
-  mark(33,27,'‹   ЭСКАЛАТОР','#8ffff1');mark(10,34,'↓   СПУСК','#ffde91');
-  mark(9,64,'ПЛАТФОРМА   02','#ffdf8c');mark(28,68,'02   ›   ПОСАДКА','#a2ffe5');
+  mark(33,27,'‹   ЭСКАЛАТОРЫ','#8ffff1');
+  mark(6.5,34,'↓   СПУСК','#9affed');mark(12.5,34,'↑   ПОДЪЁМ','#ffb979');
+  mark(6.5,64,'ПЛАТФОРМА   02','#ffdf8c');mark(28,68,'02   ›   ПОСАДКА','#a2ffe5');
   mark(52,68,'К ГОЛОВЕ ПОЕЗДА   ›','#ffde95');mark(78,68,'ПУТЬ  2   ›','#aeffea');
   mark(96,72,'↓   ПОСАДКА','#ffdd7b');
-  d.points=[square(59,5),square(59,30),square(12,30),square(12,38),square(12,67),square(45,69),square(79,69),d.exit];
+  d.points=[square(59,5),square(59,30),square(7,30),square(7,38),square(7,67),square(45,69),square(79,69),d.exit];
   d.metroDistance=0;d.boardTime=0;
   // Reinforcements enter from real, visible stairwells. The first number
   // is distance travelled along the route, not seconds since level start.
-  const entry=(at,x,y,count,heavy=0,final=false)=>{
+  const entry=(at,x,y,count,heavy=0,role='')=>{
    const b=gate('stairs',x-1,y-1,3,2,1,1);
-   d.jobs.push({at,b,count,heavy,final})
+   d.jobs.push({at,b,count,heavy,final:role==='guard',ascend:role==='ascend'})
   };
   entry(0,20,8,4);entry(12,29,2,4);entry(25,45,2,5);entry(39,61,3,5,1);
   entry(51,62,16,4);entry(62,56,23,4);entry(73,46,34,5,1);
   entry(86,36,26,4);entry(99,23,34,5);entry(112,6,26,5,1);
-  entry(119,28,26,4);entry(135,3,68,4);entry(148,13,73,5,1);
+  entry(119,28,26,4);entry(121,13,66,5,1,'ascend');entry(135,3,68,4);
   entry(161,24,64,5);entry(175,35,74,5);entry(186,47,64,5,1);
   entry(198,59,74,5);entry(209,73,64,5);entry(220,82,74,5,1);
-  entry(231,96,64,6,1,true)
+  entry(231,96,64,6,1,'guard')
  }
  if(L===6){
   d.start=square(2,4);d.exit=square(323,4);d.room=0;d.clear=0;
@@ -13701,6 +13977,17 @@ function path(d,a,b){
  return pos(d,next)
 }
 function go(d,a,b,speed,dt){
+ if(d.L===5){
+  // Route between the two halls via the belt going our way. A rescue
+  // on the belt itself must still be possible from either end.
+  if(a.y<36*T&&b.y>=63*T)b=square(7,38);
+  else if(a.y>=63*T&&b.y<36*T)b=square(12,60);
+  else if(a.y>=36*T&&a.y<63*T){
+   const down=a.x<10*T;
+   if(b.y>=36*T&&b.y<63*T&&(b.x<10*T)!==down)b=down?square(7,64):square(12,34);
+   else if((b.y-a.y)*(down?1:-1)<0)speed=Math.max(speed,128)
+  }
+ }
  let target=b;
  const margin=a.kind==='boss'?20:a.kind==='jug'?16:13,len=dst(a,b),ux=(b.y-a.y)/(len||1)*margin,uy=(a.x-b.x)/(len||1)*margin;
  if(len>35&&(!clear(d,a,b)||!clear(d,{x:a.x+ux,y:a.y+uy},{x:b.x+ux,y:b.y+uy})||!clear(d,{x:a.x-ux,y:a.y-uy},{x:b.x-ux,y:b.y-uy})))target=path(d,a,b);
@@ -13771,7 +14058,7 @@ function pickup(g){
    if(k[id]<amount){
     k[id]=amount;
     d.friends.forEach(a=>a[id]=amount);
-    tell(id,amount===2?(id==='helmet'?'Тяжёлый шлем':'Тяжёлый бронежилет'):(id==='helmet'?'Лёгкий шлем':'Обычный бронежилет'),id==='armor'?'Бронепластины снижают урон по корпусу.':'Шлем смягчает удары. Очки по-прежнему на месте.')
+    tell(amount===2?id+'Heavy':id,amount===2?(id==='helmet'?'Тяжёлый шлем':'Тяжёлый бронежилет'):(id==='helmet'?'Лёгкий шлем':'Обычный бронежилет'),id==='armor'?'Бронепластины снижают урон по корпусу.':'Шлем смягчает удары. Очки по-прежнему на месте.')
    }
   }else if(id==='launcher'){
    if(!k.launcher){k.launcher=true;tell(id,'Подствольник','Выбери автомат. Выстрел — правая кнопка мыши, Q или левый курок геймпада. Свои под раздачу не попадут.')}
@@ -14053,7 +14340,11 @@ function hostile(g,e,dt){
     e.wander=rn(3,6);e.goal=open(d,square(Math.floor(rn(2,d.cols-2)),Math.floor(rn(2,d.rows-2))))
    }
    dir=go(d,e,e.goal,e.speed*(blind?.46:.87),dt)
-  }else dir=go(d,e,!visible&&!d.p.down?d.p:friends.reduce((a,b)=>dst(e,a)<dst(e,b)?a:b),e.speed*(blind?.45:1),dt);
+  }else{
+   if(e.ascend&&e.y<35.5*T)e.ascend=false;
+   const goal=e.ascend?square(12,34):!visible&&!d.p.down?d.p:friends.reduce((a,b)=>dst(e,a)<dst(e,b)?a:b);
+   dir=go(d,e,goal,e.speed*(blind?.45:1),dt)
+  }
   e.ang+=lim(wrap(dir-e.ang),-dt*3.1,dt*3.1)
  }
 }
@@ -14088,10 +14379,11 @@ function init(g){
 }
 function metroWave(g,dt){
  const d=g.data;
- // Carry the squad even with the sticks released. Both lanes remain
- // reversible on foot in case a wounded team member needs rescuing.
- for(const a of d.friends)if(!a.down&&a.y>=36*T&&a.y<63*T){
-  const walk=a.walk;move(d,a,0,75*dt);a.walk=walk
+ // Each belt carries both teams, including wounded cats and their medics.
+ for(const team of [d.friends,d.enemies])for(const a of team){
+  if(a.delay>0||a.y<36*T||a.y>=63*T)continue;
+  const belt=d.belts[a.x<10*T?0:1],walk=a.walk;
+  move(d,a,0,belt.vy*dt);a.walk=walk
  }
  if(!d.jobs.length||(d.spawnTimer-=dt)>0||d.enemies.length>=13)return;
  const job=d.jobs[0];if(d.metroDistance<job.at)return;
@@ -14099,9 +14391,10 @@ function metroWave(g,dt){
  for(let i=0;i<job.count;i++){
   const o={x:job.b.x+((i%3)-1)*T,y:job.b.y-Math.floor(i/3)*T};
   const e=spawn(g,o,i<job.heavy?'jug':'alien');
-  e.delay=i*.16;e.ang=angle(e,d.p);e.guard=job.final
+  e.delay=i*.16;e.ang=angle(e,d.p);e.guard=job.final;e.ascend=job.ascend
  }
  if(job.final)g.say('Охрана у первого вагона!');
+ else if(job.ascend)g.say('По правому эскалатору поднимается спецназ!');
  else if(job.heavy)g.say('Тяжёлый боец у лестницы!')
 }
 function metroGoal(g,dt){
@@ -14113,8 +14406,9 @@ function metroGoal(g,dt){
  const distance=y<10?Math.min(x-3,56):y<25?56+y-5:y<36?81+59-Math.min(59,x):y<63?130+y-30:167+x-10;
  d.metroDistance=Math.max(d.metroDistance,distance);d.stage=stage;
  d.goal=d.points[stage];
- if((stage===3||stage===4)&&x<10)d.goal=square(6,stage===3?38:67);
- d.task=['Пройдите через кассы','Вниз по переходу','К эскалатору','Встаньте на ленту','Спуститесь на платформу','К головному вагону','Дальше по платформе','К месту посадки'][stage];
+ if(stage===3&&x>=9)d.goal=square(7,34);
+ if(stage===4&&x>=11)d.goal=square(12,67);
+ d.task=['Пройдите через кассы','Вниз по переходу','К эскалаторам','Спуск по левой ленте','Спуститесь на платформу','К головному вагону','Дальше по платформе','К месту посадки'][stage];
  const boarding=dst(p,d.exit)<110;
  const guard=d.enemies.find(e=>e.guard);
  if(stage===7&&x>89&&(guard||boarding)){
@@ -14374,7 +14668,7 @@ const frames=[
  ['На крышу между машинами высаживаются бойцы противника','Рыжий','— Штрафстоянка. Есть за чем укрыться. А вот и десант…'],
  // 12–17
  ['Четверо котов собрались на крыше, Серый показывает на лестницу','Серый','— Нашёл лестницу! За мной, пока они не прислали ещё один вертолёт.'],
- ['Коты спускаются к лифту между рядами припаркованных машин','Крытая парковка','Внизу стояли ровные ряды машин. Все целые. Пока.'],
+ ['Коты спускаются по лестнице с крыши в крытую парковку','Крытая парковка','Внизу стояли ровные ряды машин. Все целые. Пока.'],
  ['Рыжий нажимает в лифте кнопку второго этажа','Лифт','Рыжий пропустил всех в кабину и нажал двойку.'],
  ['Белый недоумённо смотрит на панель лифта','Белый','— Почему не на первый?'],
  ['Сквозь разбитые окна видны вражеские джипы и грузовики','Рыжий','— На первом нас, скорее всего, уже ждут.'],
@@ -14396,29 +14690,29 @@ const frames=[
  // 30–35
  ['Рыжий замечает поворот','Рыжий','— Вправо!'],
  ['Двое котов впереди, Черныш на заднем сиденье, Рыжий за пулемётом. Джип уходит на съезд','Съезд с эстакады','— Можно было сказать чуть пораньше?!'],
- ['Поперёк дороги сплошное заграждение','Засада','Броневик остановился. За спиной уже слышалась стрельба.'],
+ ['Коты выскакивают из броневика. Два вражеских джипа столкнулись на съезде','Меняем план','Два джипа не поделили съезд. Дальше только пешком.'],
  ['Кот указывает на вход в подземку','Рыжий','— Метро!'],
- ['Коты покидают броневик под огнём','У входа','Пули застучали по броне. Последним с крыши спрыгнул Рыжий.'],
- ['Отряд бежит вниз по ступеням','Рыжий','— Внутрь!'],
+ ['Двое котов бегут к метро, двое из-за броневика прикрывают отход','У входа','— Рыжий, веди Белого к метро! Мы прикроем!'],
+ ['Рыжий зовёт отряд вниз по лестнице в вестибюль метро','Рыжий','— Внутрь!'],
  // 36–41
  ['Рыжий задрал голову у входа в метро','Вестибюль','За спиной на лестнице затопали сапоги. Рыжий посмотрел на потолок.'],
  ['Выстрел из подствольника обрушивает перекрытие за котами','Рыжий','— Вход закрыт. Пользуйтесь соседним.\n— Быстрее к поездам!'],
  ['Серый показывает на огни в тоннеле','Серый','— Идёт!'],
- ['За спинами отстреливающихся котов тормозит поезд','Платформа','Из тоннеля вырвался тёплый ветер. За спиной с шипением разошлись двери.'],
+ ['За спинами котов по путям к платформе подходит поезд','Платформа','Из тоннеля вырвался тёплый ветер. За спиной с шипением разошлись двери.'],
  ['Рыжий зовёт всех в вагон','Рыжий','— Все в вагон! Прыгайте!'],
- ['Коты пригнулись под разбитыми окнами','Вагон','Двери захлопнулись. Коты пригнулись и дали очередь через разбитые окна, даже не выглядывая.'],
+ ['Пригнувшись под окнами вагона, коты стреляют вслепую','Вагон','Двери захлопнулись. Коты пригнулись и дали очередь через разбитые окна, даже не выглядывая.'],
  // 42–47
  ['Бойцы спецназа провожают взглядом уходящий в тоннель поезд','В тоннеле','Спецназ опоздал. В тоннеле уже мелькали только два красных огонька.'],
- ['Кот показывает в сторону хвоста состава','Рыжий','— Нам до конечной, выходить проще из последнего вагона.'],
+ ['В вагоне Рыжий показывает товарищам на дверь в следующий вагон','Рыжий','— Нам до конечной. Выходить проще из последнего вагона.'],
  ['Коты с оружием наготове стоят у дверей','Голос из динамика','«Осторожно, двери открываются».'],
  ['Отряд поднимается из метро','Конечная','На этот раз на платформе их никто не встретил. Даже дежурной не было.'],
  ['Перед котами опустевшая площадь и телебашня','У телецентра','— Что-то слишком тихо.\n— Давай постучим.'],
- ['Кот выбивает входную дверь ударом ноги','Главный вход','— Здравствуйте. Мы по поводу эфира.'],
+ ['Черныш ударом ноги распахивает дверь внутрь телецентра','Главный вход','— Здравствуйте. Мы по поводу эфира.'],
  // 48–53
  ['Коты разглядывают найденную ключ-карту','Белый','— Что она открывает?'],
  ['Черныш показывает на массивную дверь хранилища','Черныш','— Может быть, ту массивную дверь?'],
  ['В свете открывшегося хранилища коты замерли от изумления','За дверью','— Вот это у них аппаратная…'],
- ['Ряды стеллажей с оружием и бронёй','Арсенал','Рыжий достал тяжёлый бронежилет. Черныш закинул за спину тубус с огнемётом.'],
+ ['Десятки стволов в вертикальных стойках и полки с бронёй','Арсенал','Рыжий достал тяжёлый бронежилет. Черныш закинул за спину тубус с огнемётом.'],
  ['Четверо в тяжёлом снаряжении поднимаются в лифте','В лифте','— Зачем тебе эта труба?\n— А вдруг пригодится?'],
  ['Двери лифта открываются прямо перед засадой','Студия','Красная лампа над дверью зажглась. Десятки стволов повернулись к лифту.'],
  // 54–59
@@ -14572,9 +14866,9 @@ window.c4Story=function(level,done){
 const chapter4=(()=>{
  'use strict';
  const ground=window.c4Ground,canvas=$('signalCanvas'),root=$('signal'),ctx=canvas.getContext('2d',{alpha:false}),titles=['Штрафстоянка','Второй этаж','Завести любой ценой','Эстакада','Метро','До конечной','Телецентр','Прямой эфир'];
- const goals=['Не попадай в лучи фонарей. Выстрелы выдают позицию. Подбирай оружие у павших.','Держите лестницы и лифты. Собирай оружие, защиту и боеприпасы. Подойди к раненому и удерживай действие.','Прикрывай водителя две минуты. Двое своих стреляют с флангов. Бей по джипам и окнам.','Веди огонь по преследователям. Коты прикроют фланги, аптечки машина подберёт сама.','Пройди через кассы, спустись на эскалаторе и пробейся к первому вагону. Удержи место посадки.','Зачистите 25 вагонов. Берегись снайперов с фиолетовым лучом. У джаггернаутов есть тяжёлая броня и пулемёты.','Зачистите аппаратные телецентра. Найди ключ-карту и открой арсенал.','Отбейте натиск врага в студии. После боя возвращайтесь к лифту.'];
+ const goals=['Не попадай в лучи фонарей. Выстрелы выдают позицию. Подбирай оружие у павших.','Держите лестницы и лифты. Собирай оружие, защиту и боеприпасы. Подойди к раненому и удерживай действие.','Прикрывай водителя две минуты. Двое своих стреляют с флангов. Следи за окнами и вертолётами.','Сбивай вертолёты до следующего залпа. Аптечки машина подберёт сама.','Спуск слева, справа поднимается спецназ. Пробейся к первому вагону.','Зачистите 25 вагонов. Берегись снайперов с фиолетовым лучом. У джаггернаутов есть тяжёлая броня и пулемёты.','Зачистите аппаратные телецентра. Найди ключ-карту и открой арсенал.','Отбейте натиск врага в студии. После боя возвращайтесь к лифту.'];
  const copy=o=>JSON.parse(JSON.stringify(o)),key='signal-run',fresh=()=>({x:0,y:0,ax:0,ay:0,px:0,py:0,pointer:false,fire:false,auto:false,use:false,run:false});
- let g=null,hold=new Set(),mouse=false,trigger=false,stick={},joypad={},touch=coarse,wheel=null,gearQueue=[],checkpoint=null,ringIndex=0;
+ let g=null,hold=new Set(),mouse=false,trigger=false,stick={},joypad={},touch=coarse,wheel=null,gearQueue=[],checkpoint=null;
  function unlocked(){
   if(load('tower-victory',false))return true;
   if([0,1,2,3].some(i=>locals('tower'+(i||'')).some(a=>a.won===true&&!a.custom))){
@@ -14620,7 +14914,7 @@ const chapter4=(()=>{
  function manual(back){
   modal('manual','Эвакуация?','<p><b>Оружие.</b> Подойди к трофею для подбора. В этом отряде дружественного огня нет. Зелёная стрелка ведёт к цели, красная указывает на противника.</p>'+
    '<p><b>Крыша.</b> На высокой сложности враги лучше слышат выстрелы. Смени позицию после очереди. Без брони и аптечек открытый бой опасен.</p>'+
-   '<p><b>Броневик.</b> Два кота ведут огонь по флангам. На эстакаде машина сама подбирает аптечки и восполняет запас прочности.</p>'+
+   '<p><b>Броневик.</b> Два кота ведут огонь по флангам. На улице следи за небом. На эстакаде вертолёты пускают по две ракеты каждые четыре секунды. Машина подбирает аптечки сама.</p>'+
    '<p><b>Помощь.</b> Раненого можно поднять за минуту. Подойди и удерживай действие. Если упал Рыжий, друзья попробуют его спасти. Если вся команда выбыла, повтори уровень.</p>'+
    (coarse?'<p><b>На экране.</b> Левый стик — движение. Тяни за край для бега. Правый — огонь и прицел. Нажатие по центру — автоатака. На броневике можно вести пальцем по цели. ✚ — помощь и дверь. Нажми на оружие для смены.</p>':
    '<div class="keys"><div><kbd>WASD</kbd> <kbd>Shift</kbd></div><span>Движение и бег</span><div><kbd>ЛКМ</kbd> <kbd>Пробел</kbd></div><span>Ручной огонь и автоатака</span><div><kbd>R</kbd> <kbd>E</kbd></div><span>Перезарядка и действие</span><div><kbd>1–5</kbd> <kbd>Tab</kbd></div><span>Оружие и круг выбора</span><div><kbd>F</kbd> <kbd>G</kbd></div><span>Дым и осколочная граната</span><div><kbd>ПКМ</kbd> <kbd>Q</kbd></div><span>Подствольник автомата</span><div><kbd>Esc</kbd> <kbd>P</kbd></div><span>Пауза</span></div>')+
@@ -14650,7 +14944,7 @@ const chapter4=(()=>{
   }
  }
  function clear(){
-  hold.clear();mouse=false;trigger=false;stick={};joypad={};wheel=null;$('cRing').hidden=true;
+  hold.clear();mouse=false;trigger=false;stick={};joypad={};closeRing();
   if(g)g.input=fresh();
   for(const el of all('.cStick i'))el.style.transform='none'
  }
@@ -14666,8 +14960,11 @@ const chapter4=(()=>{
  function notice(){
   if(!gearQueue.length||dialog)return;
   clear();const [title,desc,id]=gearQueue.shift();
-  modal('gear',title,'<div class="gearBody"><canvas id="lootArt" width="160" height="130" style="width:100%;max-width:170px;max-height:23vh;object-fit:contain;image-rendering:pixelated"></canvas><div><small>НОВАЯ НАХОДКА</small><p>'+desc+'</p>'+button('equip','Продолжить',true)+'</div></div>',true,()=>{clear();notice()});
-  const c=$('lootArt').getContext('2d');c.imageSmoothingEnabled=false;c.scale(4,4);window.c4Art.loot(c,id,20,16,0);
+  const portrait={pistol:0,smg:1,ar:2,shotgun:3,helmet:4,armor:5,key:14}[id];
+  const art=portrait!=null?officePicture(portrait,'Рыжий · '+title):
+   towerPicture({launcher:6,helmetHeavy:7,mg:10,armorHeavy:11}[id],title);
+  modal('gear','Снаряжение','<div class="gearBody">'+art+'<div><small>УРОВЕНЬ '+g.level+' · НОВАЯ НАХОДКА</small><h3>'+title+'</h3><p>'+desc+'</p>'+button('equip','Продолжить',true)+'</div></div>',true,()=>{clear();notice()});
+  fx(462,1155,257,.19,'triangle');
   $('equip').onclick=close;$('equip').focus({preventScroll:true})
  }
  function size(){
@@ -14765,6 +15062,12 @@ const chapter4=(()=>{
  }
  function playFx(id,side=0){
   if(!sound||!audioCtx)return;
+  if(id==='rotor'){
+   fx(91,52,750,.25,'triangle',side*.6);fx(490,120,680,.4,'noise',side*.6);return
+  }
+  if(id==='rocket'){
+   fx(530,2500,370,.34,'noise',side*.66);fx(238,49,430,.21,'triangle',side*.66);return
+  }
   if(id==='ally'&&side){
    const pan=side<0?-.75:.75;
    fx(side<0?3400:2700,340,143,.25,'noise',pan);
@@ -14785,7 +15088,16 @@ const chapter4=(()=>{
   else if(id==='engine')ambientFx(145,52,735,.34,'triangle',rand(-.74,.74))
  }
  function rumble(){
-  if(!sound||!audioCtx||g.time<g.toneAt)return;
+  if(!sound||!audioCtx)return;
+  if(g.vehicle && g.time>=(g.nextRotor||0)){
+   const v=g.level===3?g.data.units.find(e=>e.type==='heli'&&e.hp>0):g.data.air.find(e=>!e.dead);
+   if(v){
+    const pan=g.level===3?clamp((v.x-320)/260,-.8,.8):v.side*.57;
+    ambientFx(164,54,119,.095,'triangle',pan);ambientFx(460,96,110,.14,'noise',pan)
+   }
+   g.nextRotor=g.time+.105
+  }
+  if(g.time<g.toneAt)return;
   const L=g.level;
   g.toneAt=g.time+(L===6?.19:.36);
   if(L===6){
@@ -14842,6 +15154,12 @@ const chapter4=(()=>{
    set('cHeat',g.jam>0?'ОХЛАЖДЕНИЕ':'НАГРЕВ  ∞');$('cHot').style.background=g.heat>.78?'#ff5342':'#ffcc6c';$('cHot').style.width=(g.heat*100)+'%'
   }else{
    const id=k.weapon;set('cWeapon',ground.guns[id][0]);
+   const symbol=$('cSymbol');
+   if(symbol.dataset.gun!==id){
+    const brush=symbol.getContext('2d');brush.clearRect(0,0,228,114);
+    wheelIcon(brush,slotIds[id],114,57,228);symbol.dataset.gun=id
+   }
+   if(wheel){if(d.p.down)closeRing();else drawRing()}
    set('cAmmo',d.reload>0?'↻ '+d.reload.toFixed(1):k.mag[id]+' / '+k.ammo[id]);
    for(const [key,b,lab] of [['frag','cFrag','Гр'],['smoke','cSmoke','Дым'],['shell','cShell','ГП']]){
     $(b).hidden=!k[key]||key==='shell'&&!k.launcher;
@@ -14881,31 +15199,87 @@ const chapter4=(()=>{
   }
   ground.act(g,name)
  }
- function pickAt(n){
-  if(!wheel)return;
-  ringIndex=(n+wheel.length)%wheel.length;
-  wheel.forEach((v,j)=>$('cOpt'+j).classList.toggle('on',j===ringIndex))
+ // Numbering and silhouettes match chapters II and III, including locked slots.
+ const slotIds={pistol:9,smg:10,ar:11,shotgun:12,mg:13},slots=Object.keys(slotIds);
+ function drawRing(){
+  const k=g.kit,d=g.data;
+  const rows=slots.map(key=>{
+   const owned=key in k.mag,reload=key===k.weapon?d.reload:0,waiting=reload>0;
+   const empty=owned&&!waiting&&!k.mag[key]&&!k.ammo[key];
+   const seconds=waiting?(Math.ceil(reload*10)/10).toFixed(1).replace('.',',')+' с':'';
+   const count=owned?k.mag[key]+' / '+ground.cap(k,key):'';
+   return {id:slotIds[key],name:ground.guns[key][0],owned,ready:owned,waiting,empty,count,seconds,
+    sub:!owned?'':waiting?'Перезарядка':empty?'Нет патронов':'Запас · '+k.ammo[key],
+    progress:waiting?clamp(1-reload/d.reloadMax,0,1):1,brief:waiting?seconds:count}
+  });
+  const stamp=k.weapon+'|'+wheel.selected+'|'+rows.map(v=>v.brief+' '+v.sub).join('/');
+  if(wheel.last===stamp)return;
+  wheel.last=stamp;wheelDraw({p:{wid:slotIds[k.weapon]}},rows,wheel)
  }
- function ring(choice){
-  if(!active()||g.vehicle)return;
-  const pane=$('cRing');
-  if(wheel){
-   const id=wheel[ringIndex];wheel=null;pane.hidden=true;
-   if(choice)action(id);return
+ function pickAt(index){
+  if(!wheel||index<0||index>=slots.length)return;
+  const id=slotIds[slots[index]];
+  if(id===wheel.selected)return;
+  wheel.selected=id;if(wheel.press)wheel.press.changed=true;
+  fx(580,420,43,.055,'square');drawRing()
+ }
+ function cycleRing(step){
+  if(!step||!wheel)return;
+  const at=slots.findIndex(id=>slotIds[id]===wheel.selected),n=slots.length;
+  for(let i=1;i<=n;i++){
+   const j=(at+step*i+n)%n;
+   if(slots[j] in g.kit.mag){pickAt(j);return}
   }
-  const k=g.kit;
-  wheel=Object.keys(ground.guns).filter(id=>id in k.mag);
-  pane.innerHTML='<button class="center" id="cOptExit" aria-label="Закрыть">×</button>'+wheel.map((id,j)=>{
-   const a=j*TAU/wheel.length;
-   return '<button id="cOpt'+j+'" style="left:calc(50% + '+Math.sin(a)*28+'vmin);top:calc(50% - '+Math.cos(a)*28+'vmin)">'+ground.guns[id][0]+'<small>'+(k.mag[id]+' / '+k.ammo[id])+'</small></button>'
-  }).join('');
-  $('cOptExit').style.cssText='left:50%;top:50%';$('cOptExit').onclick=()=>ring(false);
-  pane.hidden=false;pickAt(wheel.indexOf(k.weapon));mouse=false;
-  wheel.forEach((id,j)=>{
-   const b=$('cOpt'+j);b.onpointerenter=()=>pickAt(j);b.onclick=()=>{pickAt(j);ring(true)}
-  })
  }
- $('cRing').onclick=e=>{if(e.target===$('cRing'))ring(false)};
+ function closeRing(){
+  if(!wheel)return;
+  wheel.canvas.blur();wheel=null;$('cRing').hidden=true;$('cSwitch').setAttribute('aria-expanded','false')
+ }
+ function acceptRing(){
+  if(!wheel)return;
+  const key=slots.find(id=>slotIds[id]===wheel.selected);
+  if(!(key in g.kit.mag)){fx(173,84,85,.10,'triangle');return}
+  closeRing();
+  if(key!==g.kit.weapon)action(key)
+ }
+ function openRing(source){
+  if(!active()||g.vehicle||g.data.p.down)return;
+  if(wheel){closeRing();return}
+  const press=source==='Tab'||source==='middle'?{source,at:performance.now(),changed:false}:null;
+  wheel={canvas:$('cWheel'),selected:slotIds[g.kit.weapon],press,touch:null};
+  mouse=trigger=false;joypad={};
+  $('cRing').hidden=false;$('cSwitch').setAttribute('aria-expanded','true');
+  set('cWheelHint',source==='pad'?'Стик или крестовина · A — выбрать · B — назад':
+   touch?'Коснись оружия · Центр отменяет выбор':'ЛКМ или Enter — выбрать   ·   Esc — отменить');
+  drawRing();wheel.canvas.focus({preventScroll:true});fx(360,610,81,.10,'triangle')
+ }
+ function releaseRing(source){
+  const press=wheel?.press;if(press?.source!==source)return;
+  wheel.press=null;
+  if(press.changed)acceptRing();
+  else if(performance.now()-press.at>260)closeRing()
+ }
+ const pane=$('cRing'),positions=slots.map((_,i)=>i);
+ pane.onpointerdown=e=>{
+  if(!wheel)return;
+  e.preventDefault();
+  const i=wheelAt(e,false,wheel.canvas,positions);
+  if(e.button!==0||i<0){closeRing();return}
+  wheel.touch=e.pointerId;pane.setPointerCapture(e.pointerId);pickAt(i)
+ };
+ pane.onpointermove=e=>{
+  if(!wheel||e.pointerType==='touch'&&wheel.touch!==e.pointerId)return;
+  pickAt(wheelAt(e,true,wheel.canvas,positions))
+ };
+ pane.onpointerup=e=>{
+  if(!wheel||wheel.touch!==e.pointerId||e.button!==0)return;
+  wheel.touch=null;
+  const i=wheelAt(e,false,wheel.canvas,positions);
+  if(i<0){closeRing();return}
+  pickAt(i);acceptRing()
+ };
+ pane.onpointercancel=e=>{if(wheel?.touch===e.pointerId)closeRing()};
+ window.addEventListener('pointerup',e=>{if(wheel&&e.button===1)releaseRing('middle')});
  const shortcuts={KeyR:'reload',KeyF:'smoke',KeyG:'frag',KeyQ:'shell',Digit1:'pistol',Digit2:'smg',Digit3:'ar',Digit4:'shotgun',Digit5:'mg'};
  window.addEventListener('keydown',e=>{
   if(screen!=='signal'||e.ctrlKey||e.altKey||e.metaKey)return;
@@ -14913,17 +15287,19 @@ const chapter4=(()=>{
   if(!active())return;
   e.preventDefault();if(e.repeat)return;
   const k=e.code;
-  if(k==='Escape'||k==='KeyP'){if(wheel)ring(false);else pause4();return}
-  if(k==='Tab'){ring(true);return}
+  if(k==='Escape'||k==='KeyP'){if(wheel)closeRing();else pause4();return}
+  if(k==='Tab'){openRing('Tab');return}
   if(wheel){
-   if(k==='Enter'||k==='Space')ring(true);
-   else if(k==='ArrowLeft'||k==='ArrowUp')pickAt(ringIndex-1);
-   else if(k==='ArrowDown'||k==='ArrowRight')pickAt(ringIndex+1);
+   if(k==='Enter'||k==='Space')acceptRing();
+   else if(k==='ArrowLeft'||k==='ArrowUp')cycleRing(-1);
+   else if(k==='ArrowDown'||k==='ArrowRight')cycleRing(1);
+   else if(/^Digit[1-5]$/.test(k)){pickAt(+k.at(-1)-1);acceptRing()}
+   else if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(k))hold.add(k);
    return
   }
   hold.add(k);action(shortcuts[k])
  });
- window.addEventListener('keyup',e=>hold.delete(e.code));
+ window.addEventListener('keyup',e=>{hold.delete(e.code);if(e.code==='Tab')releaseRing('Tab')});
  function point(e){
   const r=canvas.getBoundingClientRect();g.input.px=(e.clientX-r.left)*g.w/r.width;g.input.py=(e.clientY-r.top)*g.h/r.height;g.input.pointer=true
  }
@@ -14933,7 +15309,7 @@ const chapter4=(()=>{
   if(e.pointerType==='touch'){touch=true;root.classList.add('touch')}
   point(e);e.preventDefault();
   if(e.button===2){if(!g.vehicle){g.data.p.ang=Math.atan2(g.input.py-g.data.sy,g.input.px-g.data.sx);action('shell')}return}
-  if(e.button===1){ring(false);return}
+  if(e.button===1){openRing('middle');return}
   mouse=trigger=true;canvas.setPointerCapture(e.pointerId)
  };
  canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=e=>{
@@ -14942,7 +15318,7 @@ const chapter4=(()=>{
  };
  canvas.onpointerleave=e=>{if(g&&!mouse&&!trigger&&e.pointerType==='mouse')g.input.pointer=false};
  root.oncontextmenu=e=>e.preventDefault();
- root.onwheel=e=>{if(!active())return;e.preventDefault();if(wheel)pickAt(ringIndex+Math.sign(e.deltaY));else action(e.deltaY>0?'cycle':'prev')};
+ root.onwheel=e=>{if(!active())return;e.preventDefault();if(wheel)cycleRing(Math.sign(e.deltaY));else if(e.deltaY)action(e.deltaY>0?'cycle':'prev')};
  for(const [id,aim] of [['cMove',false],['cFire',true]]){
   const el=$(id);let pid=null;
   el.onpointerdown=e=>{
@@ -14962,18 +15338,19 @@ const chapter4=(()=>{
  }
  $('cHelp').onpointerdown=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);stick.use=true};
  $('cHelp').onlostpointercapture=()=>stick.use=false;
- $('cPause').onclick=pause4;$('cSwitch').onclick=()=>ring(false);
+ $('cPause').onclick=pause4;$('cSwitch').onclick=()=>openRing('button');
  for(const [id,k] of [['cReload','reload'],['cSmoke','smoke'],['cFrag','frag'],['cShell','shell']])$(id).onclick=()=>action(k);
  function pad(press,down,left,right){
   if(!active())return;
   if(press(9)){pause4();return}
-  if(press(11)&&!g.vehicle){ring(false);return}
+  if(press(11)&&!g.vehicle){openRing('pad');return}
   if(wheel){
-   if(press(1))ring(false);
-   else if(press(0))ring(true);
-   else if(right)pickAt(Math.round((Math.atan2(right.y,right.x)+Math.PI/2)*wheel.length/TAU));
-   else if(press(12)||press(14))pickAt(ringIndex-1);
-   else if(press(13)||press(15))pickAt(ringIndex+1);
+   if(press(1)){closeRing();return}
+   if(right&&Math.hypot(right.x,right.y)>.42){
+    const n=slots.length;pickAt((Math.round((Math.atan2(right.y,right.x)+Math.PI/2)*n/TAU)+n)%n)
+   }else if(press(12)||press(14))cycleRing(-1);
+   else if(press(13)||press(15))cycleRing(1);
+   if(press(0))acceptRing();
    return
   }
   joypad={x:left?.x||0,y:left?.y||0,ax:right?.x||0,ay:right?.y||0,fire:down(7),run:down(10),use:down(0)};
@@ -14988,6 +15365,479 @@ const chapter4=(()=>{
  return {refresh,frame,pad,pause:pause4,brief}
 })();
 ;
+// Arena • independent session, no chapter saves or equipment tasks.
+function makeArena(diff,emit=()=>{},rnd=Math.random){
+ const T=48,W=37,H=27,wall=new Uint8Array(W*H),flow=new Int16Array(W*H),route=new Int16Array(W*H),q=new Int16Array(W*H);
+ const exits=[],px=(i)=>i%W*T+24,py=(i)=>Math.floor(i/W)*T+24,cell=(x,y)=>Math.floor(x/T)+W*Math.floor(y/T);
+ const solid=(x,y)=>x<0||y<0||x>=W*T||y>=H*T||!!wall[cell(x,y)],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const inGap=(v,centers)=>centers.some(c=>Math.abs(v-c)<=1+(c===18||c===13?1:0));
+  if(!x||!y||x===W-1||y===H-1||([9,27].includes(x)&&!inGap(y,[4,13,22]))||([7,19].includes(y)&&!inGap(x,[5,18,31])))wall[y*W+x]=1;
+ }
+ for(const y of [2,13,24])for(const x of [2,18,34])if(x!==18||y!==13)exits.push({x:x*T+24,y:y*T+24});
+ const p={x:px(13*W+18),y:py(13*W+18),a:0,hp:100,immune:0,walking:false};
+ const gun=(cap,time)=>({cap,n:cap,time,left:0,cd:0});
+ const s={p,wall,W,H,T,exits,diff,time:0,wave:0,cleared:0,kills:0,total:0,pending:0,delay:1.55,next:0,scene:0,over:false,won:false,
+  gun:0,guns:[gun(12,2.5),gun(150,3),gun(150,3)],shell:0,gr:0,cola:0,mint:0,grCD:0,bottleCD:0,shield:false,
+  mobs:[],drops:[],shots:[],tick,reload,select,advance,solid,visible,nearest,grenade,dist};
+ let last=-1,sp=0;
+ function guide(){
+  const target=cell(p.x,p.y);if(target===last)return;last=target;
+  flow.fill(-1);flow[target]=0;route[target]=target;q[0]=target;let n=1;
+  for(let k=0;k<n;k++){const a=q[k];for(const b of [a-1,a+1,a-W,a+W])if(!wall[b]&&flow[b]<0){q[n++]=b;flow[b]=flow[a]+1;route[b]=a}}
+ }
+ function visible(a,b,r=0){
+  let n=Math.ceil(dist(a,b)/14);
+  for(let i=1;i<=n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(solid(x,y)||r&&!fits(x,y,r))return false}
+  return true
+ }
+ function fits(x,y,r){return !solid(x-r,y-r)&&!solid(x-r,y+r)&&!solid(x+r,y-r)&&!solid(x+r,y+r)}
+ function move(a,dx,dy,r){if(fits(a.x+dx,a.y,r))a.x+=dx;if(fits(a.x,a.y+dy,r))a.y+=dy}
+ function nearest(){let u=null,d=Infinity;for(let e of s.mobs){const l=dist(p,e);if(l<d&&e.hp>0&&visible(p,e)){u=e;d=l}}return u}
+ function spawn(){
+  let a;for(let t=0;t<8;t++){a=exits[(sp++*3)%8];if(dist(a,p)>390)break}
+  const big=s.wave===50&&s.pending===s.total,roll=rnd(),type=big?'spider':s.wave>5&&roll<.105?'boss':s.wave>2&&roll<.31?'ghost':roll<.6?'dog':'bug';
+  const base={bug:[26,75],dog:[42,89],ghost:[32,107],boss:[90,65],spider:[2650,76]}[type];
+  const hp=Math.ceil(base[0]*(1+.013*(s.wave-1))*[.87,1,1.14,1.27][diff]);
+  const e={...a,x:a.x+rnd()*40-20,y:a.y+rnd()*40-20,type,max:hp,hp,r:big?21:type==='boss'?17:12,dir:1,ouch:0,speed:base[1]*(1+.003*s.wave),big,phase:'walk',face:0,stride:0,wait:3,hit:0};
+  s.mobs.push(e);s.pending--;emit('appear',e)
+ }
+ function chase(e,dt){
+  e.ouch-=dt;e.hit-=dt;e.stride+=dt*8;
+  const r=e.r,idx=cell(e.x,e.y);let target=p;
+  if(!visible(e,p,r)){
+   let a=route[idx];target={x:px(a),y:py(a)};
+   if(!visible(e,target,r)&&flow[idx]>0)target={x:px(idx),y:py(idx)}
+  }
+  let angle=Math.atan2(target.y-e.y,target.x-e.x),v=e.speed;
+  if(e.big){
+   e.enraged=e.hp<e.max*.45;e.wait-=dt;
+   if(e.phase==='walk'&&e.wait<0&&visible(e,p,r)&&dist(e,p)<525){e.phase='wind';e.wait=.78;e.lock=angle;emit('warn',e)}
+   if(e.phase==='wind'&&e.wait<0){e.phase='rush';e.wait=.63}
+   if(e.phase==='rush'&&e.wait<0){e.phase='walk';e.wait=e.enraged?1.5:3}
+   if(e.phase!=='walk'){angle=e.lock;v=e.phase==='wind'?0:525}
+  }
+  e.face=angle;e.dir=Math.cos(angle)<0?-1:1;
+  if(dist(e,p)>r+8||e.phase==='rush')move(e,v*dt*Math.cos(angle),v*dt*Math.sin(angle),r);
+  if(e.hit<=0&&p.immune<=0&&dist(e,p)<r+15&&visible(e,p)){
+   const raw=[4,6,8,11][diff]*(1+.012*(s.wave-1))*(e.big?2.4:e.type==='boss'?1.5:1);
+   p.hp=Math.max(0,p.hp-Math.ceil(raw*(s.shield?.53:1)));p.immune=.72;e.hit=1.1;emit('hurt',p);
+   if(p.hp===0)s.over=true
+  }
+ }
+ function paint(x,y,c,r){emit('ink',{x,y,c,r})}
+ function hit(e,d){
+  if(e.hp<=0)return;
+  e.hp=Math.max(0,e.hp-d);e.ouch=.14;
+  if(e.hp)return;
+  s.kills++;paint(e.x,e.y,'#69df39',e.big?48:20);emit('pop',e);
+  if(s.cleared>=10&&rnd()<.03)s.drops.push({x:e.x,y:e.y,type:'gr'});
+  if(s.cleared>=50&&rnd()<.03)s.drops.push({x:e.x+12,y:e.y,type:rnd()<.5?'cola':'mint'})
+ }
+ function blast(a){
+  const red=a.kind==='gr',radius=red?160:196;
+  paint(a.x,a.y,red?'#ff263f':'#642e19',red?88:97);emit('boom',a);
+  for(let e of s.mobs)if(dist(a,e)<=radius&&visible(a,e))hit(e,red?290:480)
+ }
+ function launch(kind,c,damage,v,spread,side=0,len=960){
+  let a=p.a+spread,x=p.x-Math.sin(p.a)*side,y=p.y+Math.cos(p.a)*side;
+  s.shots.push({x,y,a,v,dx:Math.cos(a),dy:Math.sin(a),kind,c,damage,len,through:kind==='cola'&&rnd()<.7?2:0,passed:[],foam:0})
+ }
+ function grenade(range=290){
+  if(!s.gr||s.grCD>0||s.scene||s.over)return;
+  s.gr--;s.grCD=.5;launch('gr','#ff3340',0,520,0,0,Math.max(32,Math.min(range,490)));emit('fire','gr')
+ }
+ function advanceShot(b,dt){
+  const splash=b.kind==='cola'||b.kind==='gr',rad=splash?6:3;
+  for(let travel=b.v*dt;travel>0;){
+   const u=Math.min(8,travel);travel-=u;b.len-=u;b.foam-=u;
+   const x=b.x+b.dx*u,y=b.y+b.dy*u,stop=solid(x,y);
+   if(!stop){b.x=x;b.y=y}
+   if(b.kind==='cola'&&b.foam<=0){paint(b.x,b.y,'#af7650',8);paint(b.x,b.y,'#fff6db',4);b.foam=7}
+   let done=stop||b.len<=0;
+   if(!stop)for(let e of s.mobs)if(e.hp>0&&!b.passed.includes(e)&&Math.abs(e.x-x)<e.r+rad&&dist(b,e)<e.r+rad){
+    if(b.kind==='cola'&&b.through>0&&['dog','bug','ghost'].includes(e.type)){b.passed.push(e);b.through--;hit(e,220);continue}
+    if(!splash)hit(e,b.damage);done=true;break
+   }
+   if(done){if(splash)blast(b);else paint(x,y,b.c,b.kind==='ball'?12:9);return false}
+  }
+  return true
+ }
+ function select(i){if(i>=0&&i<=(s.cleared>=50?2:1))s.gun=i}
+ function refill(g){if(g.n<g.cap&&g.left<=0){g.left=g.time;emit('reload',g)}}
+ function reload(){
+  if(s.gun===0)refill(s.guns[0]);else if(s.gun===1){
+   const a=s.guns[1],b=s.guns[2];if(s.cleared>=40&&b.n<b.cap&&!b.left&&(a.n>=b.n||a.left))refill(b);else refill(a)
+  }
+ }
+ function fire(primary,alt){
+  if(!primary&&!alt)return;
+  if(s.gun===0){
+   const g=s.guns[0],quad=alt&&s.cleared>=30,count=quad?4:1;
+   if(g.cd>0||g.left>0||(!quad&&!primary))return;
+   if(g.n<count){refill(g);return}
+   for(let j=0;j<count;j++){
+    const c=s.cleared<20?'#060710':['#04cffa','#fc239e','#ffda1b','#060710'][s.shell++%4];
+    for(let k=-4;k<=4;k++)launch('toner',c,s.cleared<30?16:21,850,(k*.044+(rnd()-.5)*.043)+(quad?(j-1.5)*.085:0),quad?(j-1.5)*4:0,555+rnd()*160)
+   }
+   g.n-=count;g.cd=quad?.67:.36;if(!g.n)refill(g);emit('fire',quad?'quad':'toner')
+  }else if(s.gun===1){
+   for(let i=1;i<=(s.cleared>=40?2:1);i++){
+    const g=s.guns[i],up=s.cleared>=70;
+    if(!(i===1?primary:alt)||g.cd>0||g.left>0)continue;
+    launch('ball',i===1?'#ff8616':'#994aff',up?47:26,915,(rnd()-.5)*.051,s.cleared<40?0:i===1?9:-9);
+    g.cd=up?.055:.105;if(!--g.n)refill(g);emit('fire','ball')
+   }
+  }else if(primary&&s.bottleCD<=0&&s.cola&&s.mint){
+   s.cola--;s.mint--;s.bottleCD=.75;launch('cola','#f6d69a',0,610,0);emit('fire','cola')
+  }
+ }
+ function advance(){
+  const m=s.scene;if(!m)return;s.scene=0;
+  if(m===10)s.gr++;
+  if(m===20){s.shell=0;s.guns[0]=gun(12,2.5);s.gun=0}
+  if(m===30){s.guns[0]=gun(30,2.5);s.gun=0}
+  if(m===40)s.gun=1;
+  if(m===50){s.cola++;s.mint++;s.gun=2}
+  if(m===60)s.shield=true;
+  if(m===70){s.guns[1]=gun(400,3);s.guns[2]=gun(400,3);s.gun=1}
+ }
+ function tick(dt,input){
+  if(s.scene||s.over)return;
+  s.time+=dt;p.immune-=dt;s.grCD-=dt;s.bottleCD-=dt;
+  for(const g of s.guns){g.cd-=dt;if(g.left>0){g.left=Math.max(0,g.left-dt);if(!g.left){g.n=g.cap;emit('loaded',g)}}}
+  let {x=0,y=0,aim,fire:primary,alt,run}=input;const l=Math.hypot(x,y);
+  p.walking=l>.04;
+  if(p.walking){const speed=dt*(run?247:179)/Math.max(1,l);move(p,x*speed,y*speed,12)}
+  guide();
+  if(input.auto){const m=nearest();if(m)aim=Math.atan2(m.y-p.y,m.x-p.x)}
+  if(Number.isFinite(aim))p.a=aim;
+  if(s.delay>0){
+   s.delay-=dt;if(s.delay<=0){s.wave++;s.total=s.pending=5+s.wave;s.next=0;sp=Math.floor(rnd()*8);emit('wave',s.wave)}
+  }
+  if(s.pending&&s.mobs.length<22){s.next-=dt;if(s.next<=0){spawn();s.next=s.wave===50&&s.pending===s.total-1?2.5:Math.max(.21,.62-.005*s.wave)}}
+  fire(primary,alt);s.shots=s.shots.filter(b=>advanceShot(b,dt));s.mobs=s.mobs.filter(e=>e.hp>0);
+  for(const e of s.mobs){
+   chase(e,dt);if(s.over)return;
+   for(const f of s.mobs)if(f!==e){
+    const dx=e.x-f.x,dy=e.y-f.y,d=Math.hypot(dx,dy);
+    if(d>0&&d<e.r+f.r-1){const push=Math.min(dt*74,(e.r+f.r-d)*.36)/d;move(e,dx*push,dy*push,e.r)}
+   }
+  }
+  s.drops=s.drops.filter(a=>{if(dist(p,a)>65&&(s.pending||s.mobs.length))return true;s[a.type]++;emit('pickup',a);return false});
+  if(!s.pending&&!s.mobs.length&&s.delay<=0){
+   s.cleared=s.wave;
+   if(s.wave>=60)p.hp=Math.min(100,p.hp+[5,3,2,1][diff]);
+   if(s.wave===80){s.won=s.over=true;return}
+   s.delay=2.3;if(s.wave%10===0)s.scene=s.wave;
+   emit('clear',s.cleared)
+  }
+ }
+ return s
+}
+
+const arenaMode=(()=>{
+ const art=["./assets/vr11-e782128899.webp","./assets/vr11-a66db856f4.webp","./assets/vr11-75e1530834.webp","./assets/vr11-ebb22fbc3e.webp","./assets/vr11-d9acc63ec3.webp","./assets/vr11-a9793fcf14.webp","./assets/vr11-61a4c73e43.webp","./assets/vr11-618d844f1f.webp","./assets/vr11-36f4b26162.webp","./assets/vr11-eff3ae20d3.webp","./assets/vr11-7d0565a3c2.webp","./assets/vr11-90c7222d37.webp","./assets/vr11-2e84ebb397.webp","./assets/vr11-4aea1897bb.webp","./assets/vr11-6500377f2b.webp","./assets/vr11-de0de8ceed.webp","./assets/vr11-ff994cd6b0.webp","./assets/vr11-806015dfa9.webp","./assets/vr11-d72ffff90e.webp","./assets/vr11-dfe10d7493.webp","./assets/vr11-78d2afb8e7.webp","./assets/vr11-baa13c8a3a.webp"],cv=$('aMap'),g=cv.getContext('2d'),world=$('aWorld');
+ const script=[
+  ['В кабинете','Рыжий едва открыл дверь, а бесперебойники уже пищат хором.'],
+  ['Есть контакт','Вилка еле держится в розетке. Один щелчок лапой…'],
+  ['Тишина','Индикаторы снова зелёные. «Опять уборщица порядок наводила…»'],
+  ['План на сегодня','На доске осталось одно дело. Провести инвентаризацию на складе.'],
+  ['Ответный ход','«Пора и мне наведением порядка заняться!»'],
+  ['Склад','За дверью девять секций, полных серверных шкафов. В дальнем углу что-то шуршит.'],
+  ['Находка','Пейнтбольный маркер! Сто пятьдесят оранжевых шариков. Рыжий закидывает его за спину.'],
+  ['Старый знакомый','А в лапах уже тот самый тонерный дробовик. «К уборке готов!»'],
+  ['Дальняя полка','Рыжий открыл шкаф в поисках тряпки. «О, а это у нас что?»'],
+  ['Красная краска','Пейнтбольная граната! Первая уже в кармане. Теперь у каждого врага есть шанс 3% оставить ещё одну.'],
+  ['Цветной тонер','«Запоминайте! CMYK — Cyan, Magenta, Yellow и blacK».'],
+  ['«Цветные стены в каждый дом!»','Дробовик меняет цвет после каждого выстрела. В магазине по три заряда каждого цвета.'],
+  ['Рационализатор','Трубки, скотч, изолента, клей… «Хорошо, что мы тут ничего не выкидываем».'],
+  ['Четыре ствола','Теперь в магазине 30 зарядов. Вторая кнопка даёт залп всеми четырьмя цветами сразу.'],
+  ['По маркеру в лапу','Второй стреляет фиолетовым. Жми обе кнопки сразу или чередуй их. Пока один маркер заряжается, второй стреляет. К 50-й волне прибереги гранаты.'],
+  ['После паука','На столе остались бутылка Coca-Cola и пачка Mentos. Рыжий замер.'],
+  ['Идея','«А ведь если направить всю эту пену в одну сторону…»'],
+  ['Пенная базука','Бутылка летит дном вперёд и может прошить двух слабых врагов. На выстрел нужны кола и Mentos. Первый комплект уже заряжен!'],
+  ['Пора надеть защиту','Капа, шлем, наплечники и остальная экипировка. Теперь удары слабее, а после каждой волны восстанавливается здоровье.'],
+  ['Два по четыреста','Маркеры стреляют быстрее и мощнее. В каждом теперь по 400 шариков. Ещё десять волн!'],
+  ['Месть удалась!','Все 80 волн позади. «Вот теперь на складе действительно есть что убирать!»'],
+  ['Весь в тонере','«Пожалуй, хватит на сегодня уборки…»']
+ ];
+ const paths={10:[9,10],20:[11,12],30:[13,14],40:[15],50:[16,17,18],60:[19],70:[20]};
+ const keys=new Set(),sticks={},cache={},rim='#060d1b',orange='#ff8927',purple='#b680ff',paints=['#04cffa','#fc239e','#ffda1b','#32303b'];
+ let s=null,base,ink,pulses=[],mouse=null,joy={},infoUntil=0,altId=null,diff=1,zoom=1,ox=0,oy=0;
+ function textAt(id,value){if(cache[id]!==value){cache[id]=value;set(id,value)}}
+ function announce(msg,time=1.5){textAt('aBanner',msg);infoUntil=s.time+time}
+ function spill({x,y,r,c}){
+  ink.save();ink.globalAlpha=.88;
+  function dab(x,y,n){for(let j=-n;j<=n;j+=3){let w=Math.ceil(Math.sqrt(n*n-j*j)/2)*2;rect(ink,Math.round((x-w)/2)*2,Math.floor(y+j),2*w,4,c)}}
+  dab(x,y,Math.ceil(r*.71));
+  for(let i=0;i<13;i++){let a=Math.random()*TAU,d=(.25+Math.random()*1.23)*r;dab(x+Math.cos(a)*d,y+Math.sin(a)*d,Math.ceil(r*(i<5?.19+Math.random()*.23:.055+Math.random()*.079)))}
+  ink.restore()
+ }
+ function event(k,b){
+  if(k==='ink')return spill(b);
+  if(k==='wave'){announce(b===50?'Волна 50  ·  Паук на складе!':'Волна '+b+'  ·  '+'Враги · '+s.total,1.25);fx(360,640,150,.13)}
+  if(k==='clear'){announce(b===49?'Приготовь гранаты! На складе огромный паук.':'Волна '+b+' пройдена',b===49?2.3:1.48);fx(530,945,220,.15)}
+  if(k==='fire'){
+   if(b==='ball')fx(408,87,67,.08,'triangle');
+   else fx(b==='gr'?520:158,28,b==='quad'?235:131,.14,'sawtooth')
+  }
+  if(k==='boom'||k==='pop'||k==='appear'){pulses.push({x:b.x,y:b.y,t:s.time,max:k==='boom'?153:29,c:k==='boom'?b.c:k==='pop'?'#adf976':'#ff584b'});if(k==='boom')fx(92,23,450,.27,'sawtooth')}
+  if(k==='warn')fx(160,790,590,.15,'triangle');
+  if(k==='hurt')fx(191,46,242,.21,'square');
+  if(k==='pickup'){announce('+1  '+({cola:'Coca-Cola',mint:'Mentos',gr:'Граната'})[b.type],.85);fx(560,1060,85,.12)}
+  if(k==='loaded')fx(250,620,97,.11,'square');
+  if(k==='reload')fx(305,101,80,.11,'square')
+ }
+ function floor(){
+  base=document.createElement('canvas');base.width=s.W*s.T;base.height=s.H*s.T;ink=base.getContext('2d');
+  for(let k=0;k<s.wall.length;k++){
+   let x=(k%s.W)*48,y=Math.floor(k/s.W)*48;
+   rect(ink,x,y,48,48,'#101d2c');rect(ink,x+1,y+1,46,46,['#263f53','#263d50','#203b4f','#233d52','#284256'][(k*7+Math.floor(k/8))%5]);rect(ink,x+1,y+1,45,1,'#354f60');
+   for(let i=0;i<4;i++){rect(ink,x+4+38*(i%2),y+4+(i>1?38:0),2,2,'#14273a');rect(ink,x+7+((k*17+i*23)%32),y+7+((k*7+i*19)%31),3,1,'#11253655')}
+   if(k%17===0){rect(ink,x+8,y+9,32,30,'#314e5e');for(let j=0;j<6;j++)rect(ink,x+10,y+11+j*5,28,3,'#13283a')}
+   if([9,27].includes(k%s.W)||[7,19].includes(Math.floor(k/s.W)))for(let i=0;i<6;i++)line(ink,[x+i*8,y+28,x+i*8+7,y+21],'#bb8949',4);
+  }
+  for(const a of s.exits){
+   rect(ink,a.x-25,a.y-25,50,50,'#091527');
+   for(let j=0;j<6;j++)rect(ink,a.x-22,a.y-21+j*8,44,4,'#653943');rect(ink,a.x-21,a.y-23,42,3,'#ec644b');light(ink,a.x,a.y,74,'#fa572932')
+  }
+  for(let k=0;k<s.wall.length;k++)if(s.wall[k]){
+   let x=(k%s.W)*48+24,y=Math.floor(k/s.W)*48+24;
+   rect(ink,x-21,y-20,51,55,'#02091b72');tile(ink,k%6?'R':'X',x,y,k);
+   if(k%7===1)light(ink,x,y,63,'#38d4c126')
+  }
+  for(let i=0;i<4;i++){
+   const x=base.width/2+(i%2?1:-1)*260,y=base.height/2+(i>1?1:-1)*158;
+   line(ink,[x+(i%2?-1:1)*56,y,x,y,x,y+(i>1?-1:1)*47],'#69838d',4)
+  }
+  ink.save();ink.textAlign='center';ink.font='bold 80px Plex, sans-serif';ink.fillStyle='#77939e4d';ink.fillText('СКЛАД  05',base.width/2,base.height/2+26);ink.restore()
+ }
+ function hero(){
+  const p=s.p,t=s.time,flip=Math.cos(p.a)<0,x=p.x,y=p.y,bob=p.walking?Math.round(Math.sin(21*t)*2):0;
+  oval(g,x,y+12,18,7,'#0207199a');tail(g,x,y,flip,t);sprite(g,'cat',x,y-7+bob,2,flip);
+  g.save();g.translate(x,y+bob);if(flip)g.scale(-1,1);
+  if(s.shield){
+   rect(g,-12,1,24,10,rim);rect(g,-10,2,20,7,'#43557c');rect(g,-6,3,13,2,'#7dcdd9');
+   for(let d of [-1,1]){rect(g,d*13-4,0,8,7,rim);rect(g,d*13-3,1,6,4,'#7690b6')}
+   rect(g,-14,-22,28,9,rim);rect(g,-11,-25,22,6,rim);rect(g,-10,-24,20,6,'#587698');rect(g,-13,-20,26,6,'#395476');rect(g,-9,-23,14,2,'#acd9f1');rect(g,1,-5,9,3,'#a5e0dc')
+  }else{
+   rect(g,-13,-19,26,4,'#f8f6ea');rect(g,-11,-23,22,4,'#ff453d');rect(g,-10,-26,15,4,'#c92636');rect(g,-15,-24,6,5,'#c92636');rect(g,-19,-22,7,7,'#fff6e8')
+  }
+  g.restore();g.save();g.translate(x,y+1);g.rotate(p.a);
+  const two=s.gun===1&&s.cleared>=40;
+  for(let i=0;i<=(two?1:0);i++){
+   const dy=two?(i?-9:9):0,c=s.gun===1?i?purple:orange:s.gun===2?'#d64c32':s.cleared>=20?paints[s.shell%4]:'#7a97b8';
+   const w=s.gun===2?40:s.gun?26:33;
+   rect(g,9,dy-6,w,12,rim);rect(g,12,dy-4,w-6,8,c);rect(g,16,dy-4,w-14,3,'#ffffff8e');rect(g,w+5,dy-5,3,10,'#bacbd6');
+   if(s.gun===1)rect(g,18,dy+(i?5:-9),10,5,c);
+   if(!s.gun&&s.cleared>=30)for(let j=0;j<4;j++)rect(g,25,dy-5+j*3,11,2,paints[j]);
+   rect(g,10,dy-3,7,7,'#f58925')
+  }
+  g.restore()
+ }
+ function bullet(b){
+  g.save();g.translate(b.x,b.y);g.rotate(b.a);
+  if(b.kind==='cola'){
+   rect(g,-16,-3,9,6,'#a5c9d2');rect(g,-10,-5,6,10,'#8a4c24');rect(g,-5,-7,19,14,'#401f18');rect(g,-3,-7,10,14,'#e73630');rect(g,12,-7,4,14,'#b77141');rect(g,-4,-5,17,2,'#ffffff89')
+  }else if(b.kind==='gr'){rect(g,-7,-7,14,14,rim);rect(g,-5,-5,10,10,b.c);rect(g,-4,-4,4,3,'#fff')}
+  else{rect(g,-10,-3,14,6,'#ffffe18f');rect(g,-9,-2,13,4,b.c);rect(g,2,-2,2,4,'#fff')}
+  g.restore()
+ }
+ function draw(){
+  const p=s.p,t=s.time,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  const scale=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(w*scale)||cv.height!==Math.round(h*scale)){cv.width=Math.round(w*scale);cv.height=Math.round(h*scale)}
+  g.setTransform(scale,0,0,scale,0,0);g.imageSmoothingEnabled=false;
+  zoom=Math.max(Math.min(w/1040,h/640),Math.max(w/base.width,h/base.height),.43);
+  ox=Math.round(clamp(p.x*zoom-w/2,0,Math.max(0,base.width*zoom-w)));oy=Math.round(clamp(p.y*zoom-h/2,0,Math.max(0,base.height*zoom-h)));
+  g.save();g.translate(-ox,-oy);g.scale(zoom,zoom);g.drawImage(base,0,0);
+  for(let a of s.drops){
+   const c={gr:'#ff4254',cola:'#af653c',mint:'#59dafa'}[a.type];light(g,a.x,a.y,32,c+'9a');oval(g,a.x,a.y,12,12,rim);oval(g,a.x,a.y,10,10,c);
+   g.font='bold 13px Plex';g.textAlign='center';g.fillStyle='white';g.fillText({gr:'Г',mint:'M',cola:'C'}[a.type],a.x,a.y+5)
+  }
+  for(let e of s.mobs){
+   if(e.big){if(e.phase==='wind')line(g,[e.x,e.y,e.x+330*Math.cos(e.lock),e.y+330*Math.sin(e.lock)],'#ff4b3b99',10);drawSpider(g,e,t)}
+   else enemyDraw(g,e,t)
+  }
+  hero();for(let b of s.shots)bullet(b);
+  pulses=pulses.filter(b=>t-b.t<.27);for(let b of pulses){let u=(t-b.t)/.27;g.globalAlpha=1-u;g.beginPath();g.strokeStyle=b.c;g.lineWidth=5;g.arc(b.x,b.y,b.max*u,0,TAU);g.stroke()}g.globalAlpha=1;
+  g.restore();
+  if(s.mobs.length<=3&&!s.pending||s.wave===50)for(const e of s.mobs){
+   if(s.mobs.length>3&&!e.big)continue;
+   const ex=e.x*zoom-ox,ey=e.y*zoom-oy;
+   if(ex>=0&&ex<=w&&ey>=0&&ey<=h)continue;
+   const x0=w/2,y0=h/2,dx=ex-x0,dy=ey-y0,k=Math.min((x0-23)/Math.abs(dx),(y0-23)/Math.abs(dy));
+   g.save();g.translate(x0+dx*k,y0+dy*k);g.rotate(Math.atan2(dy,dx));
+   line(g,[-6,-7,4,0,-6,7],rim,8);line(g,[-6,-7,4,0,-6,7],e.big?'#ff3e51':'#ffb24a',4);g.restore()
+  }
+  if(p.immune>.4){g.strokeStyle='#ff5344ab';g.lineWidth=14;g.strokeRect(0,0,w,h)}
+  const boss=s.mobs.find(e=>e.big);
+  if(boss){rect(g,w*.27,5,w*.46,9,rim);rect(g,w*.27+1,6,(w*.46-2)*boss.hp/boss.max,7,'#ff4864')}
+  if(!dialog){
+   const x=mouse?mouse.x:p.x*zoom-ox+Math.cos(p.a)*76,y=mouse?mouse.y:p.y*zoom-oy+Math.sin(p.a)*76;
+   for(let size of [5,2]){for(let i of [-1,1]){line(g,[x+i*5,y,x+i*15,y],size===5?rim:'#fff',size);line(g,[x,y+i*5,x,y+i*15],size===5?rim:'#fff',size)}oval(g,x,y,size-1,size-1,size===5?rim:'#ffdf4f')}
+  }
+ }
+ function hud(){
+  if(s.time>infoUntil)textAt('aBanner','');
+  textAt('aWave','Волна '+(s.wave||1)+' / 80');textAt('aCount','Враги '+(s.wave?s.pending+s.mobs.length:6)+' / '+(s.total||6));
+  textAt('aHP',(s.shield?'⛨ ':'♥ ')+s.p.hp);const bar=$('aTrack').firstElementChild;bar.style.width=s.p.hp+'%';bar.style.background=s.p.hp>35?'#77df9d':'#ff6558';
+  const dual=s.cleared>=40,quad=s.cleared>=30,ammo=i=>{const a=s.guns[i];return a.left?'↻ '+a.left.toFixed(1)+' с':a.n+' / '+a.cap};
+  textAt('aGun',s.gun===2?'Пенная базука':s.gun===1?dual?'Два маркера':'Маркер':quad?'4 ствола':s.cleared>=20?'Тонер CMYK':'Дробовик');
+  textAt('aAmmo',s.gun===2?'Кола '+s.cola+' · Mentos '+s.mint:s.gun===1?(dual?'🟠 '+ammo(1)+'  🟣 '+ammo(2):ammo(1)):ammo(0)+(s.cleared>=20?' · '+'CMYK'[s.shell%4]:''));
+  $('aG').hidden=s.cleared<10;textAt('aG','Г '+s.gr);$('aReload').hidden=s.gun===2;
+  $('aAlt').hidden=!(s.gun===1&&dual||s.gun===0&&quad);textAt('aAlt',s.gun?'Второй':'Залп');
+  textAt('aInfo',s.gun===2&&(!s.cola||!s.mint)?'Нужны кола и Mentos  ·  Q сменить оружие':joy.pad?'RT огонь   ·   LT второй   ·   Y оружие   ·   X зарядить   ·   RB граната':'Q оружие   ·   R зарядить   ·   Пробел автоогонь'+(!gAltHidden()?'   ·   ПКМ '+(s.gun?'второй':'залп'):'')+(s.cleared>=10?'   ·   G граната':''))
+ }
+ function gAltHidden(){return $('aAlt').hidden}
+
+ function clear(){
+  keys.clear();mouse=null;joy={};altId=null;
+  for(let id of ['aMove','aAim']){delete sticks[id];$(id).firstElementChild.style.transform=''}
+ }
+ function active(){return s&&screen==='arena'&&!dialog&&!s.over&&!s.scene}
+ function menu(){clear();s=null;base=ink=null;returnHome()}
+ function slide(list,done,after=0){
+  clear();roomSound(false,false);let i=0;
+  function show(){
+   let n=list[i],item=script[n-1],last=i===list.length-1;
+   modal('aSlide','Арена','<img class="aScene" src="'+art[n-1]+'" alt="'+item[0].replaceAll('"','')+'"><div class="aStrip"><div><strong>'+(after?'Волна '+after:'Арена')+' · '+(i+1)+'/'+list.length+' &nbsp; '+item[0]+'</strong>'+item[1]+'</div>'+(i?button('aBack','Назад'):'')+(!after&&!last&&load('arena-intro',false)?button('aSkip','К игре'):'')+button('aNext',last?(after?'В бой':'Начать'):'Дальше',true)+'</div>',true);
+   $('close').hidden=true;$('aNext').focus({preventScroll:true});
+   if(i)$('aBack').onclick=()=>{i--;show()};
+   if($('aSkip'))$('aSkip').onclick=done;
+   $('aNext').onclick=()=>{if(last){if(!after)save('arena-intro',true);done()}else{i++;show()}}
+  }
+  show()
+ }
+ function manual(back){
+  modal('aHelp','Арена · Как играть','<p>Выдержи 80 волн. Восемь боковых секций ведут на центральную площадку. Шкафы остановят выстрел. Чинить здесь нечего!</p>'+
+   '<p><b>Клавиатура и мышь.</b> WASD или стрелки — движение, Shift — бег. ЛКМ — огонь, пробел — стрельба по ближайшей видимой цели. Q, колесо или 1–3 — оружие. R перезаряжает один магазин. G бросает гранату к курсору. Esc — пауза.</p>'+
+   '<p><b>Сенсорный экран.</b> Левый стик — бег, правый — прицел и огонь. Нажми на оружие для смены, на ↻ для перезарядки. Удерживай вторую кнопку для залпа или фиолетовых шариков.</p>'+
+   '<p><b>Геймпад.</b> Стики — движение и прицел. RT и LT — огонь, Y — смена, X — перезарядка, RB — граната, Start — пауза.</p>'+
+   '<p>Каждые десять волн — новая находка. После 30-й ПКМ выпускает четыре заряда тонера, после 40-й стреляет из второго маркера. Подбирай припасы на бегу. Остатки соберутся в конце волны. С 60-й волны за каждую победу возвращается '+[5,3,2,1][diff]+' ед. здоровья. Забег проходит без сохранений.</p>'+button('aReturn','Назад',true),true,back);
+  $('aReturn').onclick=close
+ }
+ function brief(){
+  const watched=load('arena-intro',false);
+  const cards=raidNames.map((title,i)=>'<button class="catChoice" id="aDiff'+i+'" aria-pressed="false"><span style="background-position:'+i%2*100+'% '+(i>1?100:0)+'%"></span><b>'+title+'</b><small>'+raidQuips[i]+'</small></button>').join('');
+  modal('brief','Арена','<div class="chapterLead"><span>80 волн</span>Склад · Тонер и пейнтбол</div><div class="catGrid" role="group" aria-label="Сложность">'+cards+'</div><div id="diffNote"></div><div class="row">'+button('aHow','Как играть')+(watched?button('aWatch','Показать вступление'):'')+button('aBegin',watched?'Начать игру':'Начать со вступления',true)+'</div>',true);
+  function choose(i){diff=i;raidNames.forEach((v,k)=>$('aDiff'+k).setAttribute('aria-pressed',String(i===k)));set('diffNote',raidNames[diff]+' · Без ремонта и сохранений')}
+  raidNames.forEach((_,i)=>$('aDiff'+i).onclick=()=>choose(i));choose(diff);
+  const intro=()=>slide([1,2,3,4,5,6,7,8],startRun);
+  $('aHow').onclick=()=>manual(brief);if(watched)$('aWatch').onclick=intro;
+  $('aBegin').onclick=watched?startRun:intro;$('aBegin').focus({preventScroll:true})
+ }
+ function startRun(){
+  if(dialog)hide();view('arena');resetInput();clear();enableAudio();game=null;
+  s=makeArena(diff,event);pulses=[];floor();$('arena').classList.toggle('touch',!!coarse);
+  announce('Склад  ·  '+raidNames[diff],1.4);hud();draw();frameTime=performance.now()
+ }
+ function resumeArena(){if(dialog)hide();clear();frameTime=performance.now();enableAudio()}
+ function pauseArena(){
+  if(!s||s.scene||s.over||screen!=='arena')return;
+  clear();roomSound(false,false);
+  modal('aPauseDialog','Арена · Пауза','<p>'+raidNames[diff]+' · Пройдено волн '+s.cleared+'/80 · Уничтожено '+s.kills+'</p>'+button('aContinue','Продолжить',true)+'<div class="row">'+button('aManual','Как играть')+button('aSound',sound?'Выключить звук':'Включить звук')+button('aFull','На весь экран')+'</div>'+button('aQuit','Завершить забег'),false,resumeArena);
+  $('aContinue').onclick=close;$('aManual').onclick=()=>manual(pauseArena);$('aSound').onclick=()=>{toggleAudio();pauseArena()};$('aFull').onclick=full;
+  $('aQuit').onclick=()=>{modal('aQuitNow','Завершить забег?','<p>Вернуться к текущей волне будет нельзя.</p>'+button('aStay','Остаться',true)+button('aLeave','Выйти в меню'),false,pauseArena);$('aStay').onclick=close;$('aLeave').onclick=menu};
+  $('aContinue').focus({preventScroll:true})
+ }
+ function finish(){
+  clear();roomSound(false,false);
+  const n=s.won?21:22,item=script[n-1],row={id:Date.now().toString(36)+'-ar-'+Math.random().toString(36).slice(2,12),won:s.won,mode:'arena'+(diff||''),seconds:Math.floor(s.time),kills:s.kills,repairs:s.cleared,points:25*s.kills+100*s.cleared+(s.won?500:0),custom:false};
+  let saved='',busy=false;
+  fx(s.won?405:262,s.won?1020:54,475,.23,'triangle');
+  function result(){
+   modal('aResult',item[0],'<img class="aScene" id="aFinal" src="'+art[n-1]+'" alt="'+item[0]+'"><p>'+item[1]+'</p><div class="result"><b>'+s.cleared+'/80 волн</b><b>'+'Враги · '+s.kills+'</b><b>'+row.points+' очк.</b></div>'+
+    '<form id="aScore"><div class="row"><input aria-label="Имя для рекорда" id="nickname" autocomplete="nickname" maxlength="18" placeholder="Твоё имя" required><button class="btn" type="submit" id="aSave">Записать</button></div><small id="saveInfo" aria-live="polite"></small></form><div class="row">'+button('aRetry','Сыграть ещё раз',true)+button('aTable','Рекорды')+button('aHome','Выйти в меню')+'</div>',true);
+   $('close').hidden=true;$('aHome').onclick=menu;$('aTable').onclick=()=>records(row.mode,result);$('aRetry').onclick=startRun;
+   const field=$('nickname'),form=$('aScore'),submit=$('aSave');field.value=row.name||load('name','');
+   if(busy||saved){submit.disabled=field.disabled=true;set('saveInfo',saved||'Записываю…')}
+   form.onsubmit=async e=>{
+    e.preventDefault();if(busy||saved)return;
+    const name=field.value.trim();
+    if(!/^[\p{L}\p{M}\p{N} ._-]{1,18}$/u.test(name)){set('saveInfo','Укажи имя до 18 знаков. Подойдут буквы, цифры, пробел, точка, дефис и подчёркивание.');field.focus();return}
+    busy=true;field.disabled=submit.disabled=true;set('saveInfo','Записываю…');row.name=name;save('name',name);
+    const local=rememberScore(row)?'Записано в этом браузере.':'Результат останется до закрытия страницы.';
+    if(online){try{await requestScore(row.mode,row);saved='Результат отправлен в общий рейтинг.'}catch{saved='Рейтинг недоступен. '+local}}else saved=local;
+    busy=false;if($('aScore')===form)set('saveInfo',saved)
+   };
+   $('aRetry').focus({preventScroll:true})
+  }
+  result()
+ }
+ function cycle(delta=1){let n=s.cleared>=50?3:2;s.select((s.gun+n+delta)%n)}
+ function aimHere(){
+  const p=s.p,stick=sticks.aAim;
+  if(stick&&Math.hypot(stick.x,stick.y)>.15)return Math.atan2(stick.y,stick.x);
+  if(joy.ax||joy.ay)return Math.atan2(joy.ay,joy.ax);
+  if(mouse)return Math.atan2(mouse.y+oy-p.y*zoom,mouse.x+ox-p.x*zoom)
+ }
+ function toss(){
+  if(!active())return;const p=s.p,a=aimHere(),u=s.nearest();let r=270;
+  if(mouse)r=Math.hypot(mouse.x+ox-p.x*zoom,mouse.y+oy-p.y*zoom)/zoom;
+  if(Number.isFinite(a))p.a=a;else if(u){p.a=Math.atan2(u.y-p.y,u.x-p.x);r=s.dist(u,p)}
+  s.grenade(r)
+ }
+ function frame(dt){
+  if(!active())return;
+  const key=(a,b)=>Number(keys.has(a)||keys.has(b)),stick=sticks.aMove||{},aim=aimHere();
+  const input={x:key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')+(stick.x||0)+(joy.x||0),y:key('KeyS','ArrowDown')-key('KeyW','ArrowUp')+(stick.y||0)+(joy.y||0),
+   aim,fire:!!((mouse?.b&1)||keys.has('Space')||joy.fire||sticks.aAim),alt:!!((mouse?.b&2)||joy.alt||altId!==null),
+   run:key('ShiftLeft','ShiftRight')||joy.run||!!stick.id,auto:keys.has('Space')||(!Number.isFinite(aim)&&(joy.fire||joy.alt||altId!==null||!!sticks.aAim))};
+  roomSound(sound,true);
+  while(dt>.000001&&!s.scene&&!s.over){let chunk=Math.min(1/60,dt);s.tick(chunk,input);dt-=chunk}
+  draw();hud();
+  if(s.over){finish();return}
+  if(s.scene)slide(paths[s.scene],()=>{s.advance();resumeArena();announce('Следующая волна  ·  '+(s.wave+1),1.85)},s.scene)
+ }
+ function pad(press,down,left,right){
+  if(!active())return;if(press(9)){pauseArena();return}
+  if(left||right||down(6)||down(7))mouse=null;
+  joy={x:left?.x||0,y:left?.y||0,ax:right?.x||0,ay:right?.y||0,fire:down(7),alt:down(6),run:down(10),pad:true};
+  if(press(3)||press(15))cycle();if(press(14))cycle(-1);if(press(2))s.reload();if(press(5))toss()
+ }
+ $('arenaBtn').onclick=()=>{diff=raidChoice;brief()};
+ $('aPause').onclick=pauseArena;$('aSwap').onclick=()=>{if(active())cycle()};$('aG').onclick=toss;$('aReload').onclick=()=>{if(active())s.reload()};
+ window.addEventListener('keydown',e=>{
+  if(e.defaultPrevented&&e.code==='Escape')return;
+  if(dialog==='aSlide'||dialog==='aResult'){
+   if((e.code==='Space'&&document.activeElement?.tagName!=='INPUT')||(e.repeat&&e.code==='Enter'))e.preventDefault();
+   return
+  }
+  if(dialog==='aPauseDialog'&&!e.repeat&&e.code==='KeyP'){close();return}
+  if(!active()||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.code;keys.add(k);if(['Space','Tab','ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(k))e.preventDefault();
+  if(e.repeat)return;
+  if(k==='Escape'||k==='KeyP'){e.preventDefault();pauseArena()}
+  else if(k==='KeyR')s.reload();else if(k==='KeyG')toss();
+  else if(k==='KeyQ'||k==='Tab')cycle();else if(/^Digit[123]$/.test(k))s.select(Number(k[5])-1)
+ });
+ window.addEventListener('keyup',e=>keys.delete(e.code));
+ function point(e){
+  if(!active())return;
+  if(e.pointerType==='touch'){$('arena').classList.add('touch');return}
+  let b=cv.getBoundingClientRect();mouse={x:e.clientX-b.left,y:e.clientY-b.top,b:e.buttons};joy={}
+ }
+ cv.onpointerdown=e=>{if(active()&&e.pointerType!=='touch'){cv.setPointerCapture(e.pointerId);e.preventDefault();point(e)}};
+ cv.onmousedown=e=>{if(e.buttons===3)point(e)};cv.onmouseup=e=>{if(e.buttons)point(e)};cv.onpointermove=point;cv.onpointerup=point;cv.onpointercancel=()=>{mouse=null};
+ cv.oncontextmenu=e=>e.preventDefault();
+ cv.addEventListener('wheel',e=>{if(active()){e.preventDefault();cycle(e.deltaY<0?-1:1)}},{passive:false});
+ for(const id of ['aMove','aAim']){
+  const el=$(id);
+  function update(e){
+   if(sticks[id]?.id!==e.pointerId)return;let r=el.getBoundingClientRect(),u=(e.clientX-r.left-r.width/2)/(r.width*.34),v=(e.clientY-r.top-r.height/2)/(r.height*.34),l=Math.max(1,Math.hypot(u,v));
+   sticks[id]={id:e.pointerId,x:u/l,y:v/l};el.firstElementChild.style.transform='translate('+u/l*67+'%,'+v/l*67+'%)'
+  }
+  el.onpointerdown=e=>{if(!active())return;e.preventDefault();el.setPointerCapture(e.pointerId);mouse=null;joy={};sticks[id]={id:e.pointerId};update(e)};
+  el.onpointermove=update;el.onpointercancel=el.onlostpointercapture=el.onpointerup=e=>{if(sticks[id]?.id===e.pointerId){el.firstElementChild.style.transform='';delete sticks[id]}}
+ }
+ $('aAlt').onpointerdown=e=>{e.preventDefault();$('aAlt').setPointerCapture(e.pointerId);altId=e.pointerId};
+ $('aAlt').onpointerup=$('aAlt').onpointercancel=$('aAlt').onlostpointercapture=()=>{altId=null};
+ window.addEventListener('blur',()=>{if(active())pauseArena()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&active())pauseArena()});
+ return {frame,pad,pause:pauseArena}
+})();
+
 })();
 </script>
 <!--
@@ -15086,61 +15936,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-<script type="module">
-// Only viewers who opened this game under a specific player get a match reminder.
-const matchId = new URLSearchParams(location.search).get('match');
-if (matchId && /^[a-z0-9-]+$/.test(matchId)) {
-  import('../assets/js/match-selection.js?v=20261227-live').then(() => {
-    const schedule = window.RugbyMatchSelection;
-    let match, timer, busy = false, done = false;
-    function stop() {
-      done = true;
-      clearTimeout(timer);
-      document.removeEventListener('visibilitychange', check);
-      window.removeEventListener('online', check);
-    }
-    function display() {
-      if (!match || done || document.hidden) return;
-      const state = schedule.state(match);
-      if (state === 'finished' || state === 'cancelled') return stop();
-      if (state !== 'started' && state !== 'live') return;
-      stop();
-      const notice = document.createElement('div');
-      notice.setAttribute('role','status');
-      notice.style.cssText = 'position:fixed;z-index:100;pointer-events:none;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;color:#fff;background:#081826ee;border:1px solid #8ee1b3;border-radius:12px;padding:8px 16px;text-align:center;font-size:clamp(14px,2vw,17px);box-shadow:0 6px 20px #0007';
-      const title = document.createElement('strong');
-      title.style.cssText = 'display:block;color:#c8f66d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-      title.textContent = match.sessionTitle || match.home.name+' — '+match.away.name;
-      notice.append(title, state === 'live' ? 'Эфир начался! Открой вкладку Матч-центра.' : 'Пора на матч! Открой вкладку Матч-центра.');
-      document.body.append(notice);
-      setTimeout(() => notice.remove(), 18000);
-    }
-    async function check() {
-      if (busy || done || document.hidden) return;
-      clearTimeout(timer);
-      busy = true;
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      try {
-        const response = await fetch('/data/matches.json',{cache:'no-cache',signal:controller.signal});
-        if (response.ok) {
-          const data = await response.json();
-          if (schedule.validSchedule(data)) {
-            match = data.matches.find(m => m.id === matchId);
-            if (!match) stop();
-          }
-        }
-      } catch { /* Continue with the last known schedule if the network drops. */ }
-      finally { clearTimeout(timeout); busy = false; }
-      display();
-      if (done || document.hidden) return;
-      const left = match && Date.parse(match.start) - Date.now();
-      timer = setTimeout(check, left > 0 ? Math.min(left + 10, 30000) : 30000);
-    }
-    document.addEventListener('visibilitychange', check);
-    window.addEventListener('online', check);
-    check();
-  }).catch(() => { /* The game also works without the schedule. */ });
-}
-</script>
 </body></html>
