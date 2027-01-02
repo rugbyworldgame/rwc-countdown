@@ -12011,13 +12011,61 @@
         "name": "Байонна",
         "color": "#6baec9",
         "badge": "AB",
-        "players": []
+        "players": [
+          "Andy Bordelai",
+          "Guillaume Cramont",
+          "Emerick Setiano",
+          "Matthieu Uhila",
+          "Ewan Johnson",
+          "Alexandre Fischer",
+          "Esteban Capilla",
+          "Rodrigo Bruni",
+          "Baptiste Jules Tilloles",
+          "Joris Segonds",
+          "Madosha Tambwe",
+          "Etuale Manusamoa Tuilagi (капитан)",
+          "Sireli Maqala",
+          "Cheikh Saliou Tiberghien",
+          "Yohan Orabe",
+          "Lucas Martin",
+          "Ignacio Calles",
+          "Killian Geraci",
+          "Manus Van Leeuwen",
+          "Baptiste Heguy",
+          "Léo Coly",
+          "Robert James Du Preez",
+          "Tevita Tatafu"
+        ]
       },
       "away": {
         "name": "Тулуза",
         "color": "#b52132",
         "badge": "ST",
-        "players": []
+        "players": [
+          "Benjamin Bertrand",
+          "Julien Marchand (капитан)",
+          "Dorian Aldegheri",
+          "Efrain Elias",
+          "Romeo Bonnard Martin",
+          "Francois Cros",
+          "Léo Banos",
+          "Theo Ntamack Muyenga",
+          "Paul Graou",
+          "Juan Cruz Mallia",
+          "Blair Kinghorn",
+          "Lukas Amati",
+          "Kalvin Gourgues",
+          "Celian Pouzelgues",
+          "Matias Remue",
+          "Peato Mauvaka",
+          "Cyril Baille",
+          "Joel Merkler Perez",
+          "Mathis Castro Ferreira",
+          "Jack Willis",
+          "Simon Daroque",
+          "Teddy Thomas",
+          "Tomas Rapetti"
+        ]
       }
     },
     {
